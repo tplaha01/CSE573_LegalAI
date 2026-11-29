@@ -36,7 +36,13 @@ def _build_runtime_services():
             retriever = DenseRetriever(index_path, metadata_path, cases_path=cases_path)
             retriever_status = retriever.retrieval_mode
         else:
-            retriever = MockRetriever()
+            from app.services.bm25_retriever import BM25Retriever
+            chunks_path = root / "data" / "processed" / "chunks.jsonl"
+            if chunks_path.is_file():
+                retriever = BM25Retriever(chunks_path, cases_path=cases_path)
+                retriever_status = retriever.retrieval_mode
+            else:
+                retriever = MockRetriever()
     except (FileNotFoundError, RuntimeError, ValueError, OSError) as exc:
         retriever = MockRetriever()
         retriever_status = f"mock-logic-aware (dense unavailable: {exc})"
