@@ -36,6 +36,18 @@ class RAGService:
         )
 
         graph_candidates = self.graph_rag.expand(passages) if request.use_graph else []
+        graph_passages = []
+        if graph_candidates and hasattr(self.retriever, "retrieve_for_doc_ids"):
+            graph_doc_ids = {candidate.doc_id for candidate in graph_candidates}
+            graph_passages = self.retriever.retrieve_for_doc_ids(
+                legal_query, graph_doc_ids, top_k_per_doc=2
+            )
+            evidence_ids = {passage.doc_id for passage in graph_passages}
+            graph_candidates = [candidate.model_copy(update={
+                "has_passage_evidence": candidate.doc_id in evidence_ids,
+                "provenance": candidate.provenance + (["supporting passage retrieved"] if candidate.doc_id in evidence_ids else []),
+            }) for candidate in graph_candidates]
+            passages = passages + graph_passages
 
         if not passages:
 
@@ -48,7 +60,7 @@ class RAGService:
                 precedents=[],
                 citations=[],
                 graph_candidates=graph_candidates,
-                retrieval_mode="mock-logic-aware",
+                retrieval_mode=self.retriever.retrieval_mode,
             )
 
         citations = []
@@ -120,5 +132,5 @@ class RAGService:
             precedents=precedents,
             citations=citations,
             graph_candidates=graph_candidates,
-            retrieval_mode="mock-logic-aware",
+            retrieval_mode=self.retriever.retrieval_mode,
         )

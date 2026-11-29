@@ -49,6 +49,8 @@ MOCK_PASSAGES = [
 
 class MockRetriever(Retriever):
 
+    retrieval_mode = "mock-logic-aware"
+
     def retrieve(
         self,
         query: LegalQuery,

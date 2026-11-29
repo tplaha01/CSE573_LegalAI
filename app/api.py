@@ -21,6 +21,35 @@ from app.services.rag import RAGService
 from app.services.graph_rag import GraphRAGService
 
 
+def _build_runtime_services():
+    """Prefer Jhon's artifacts, with an explicit mock fallback for local dev."""
+    root = Path(__file__).resolve().parent.parent
+    index_path = Path(__import__("os").environ.get("LEGALAI_DENSE_INDEX", root / "inlegalbert_faiss.index"))
+    metadata_path = Path(__import__("os").environ.get("LEGALAI_DENSE_METADATA", root / "chunk_metadata.json"))
+    cases_path = root / "data" / "processed" / "cases.jsonl"
+
+    retriever_status = "mock-logic-aware"
+    try:
+        from app.services.dense_retriever import DenseRetriever
+        if index_path.is_file() and metadata_path.is_file():
+            retriever = DenseRetriever(index_path, metadata_path, cases_path=cases_path)
+            retriever_status = retriever.retrieval_mode
+        else:
+            retriever = MockRetriever()
+    except (FileNotFoundError, RuntimeError, ValueError, OSError) as exc:
+        retriever = MockRetriever()
+        retriever_status = f"mock-logic-aware (dense unavailable: {exc})"
+
+    graph = None
+    graph_dir = Path(__import__("os").environ.get("LEGALAI_GRAPH_DIR", root / "data" / "processed" / "graph"))
+    if (graph_dir / "graph.json").is_file():
+        import sys
+        sys.path.insert(0, str(root / "src"))
+        from agentic_law_data.graph import Graph
+        graph = Graph.from_directory(graph_dir)
+    return retriever, GraphRAGService(graph), retriever_status, graph_dir
+
+
 app = FastAPI(
     title="Agentic Law API",
     description=(
@@ -31,9 +60,8 @@ app = FastAPI(
 )
 
 
-retriever = MockRetriever()
-
-rag_service = RAGService(retriever=retriever, graph_rag=GraphRAGService())
+retriever, graph_rag, retrieval_status, graph_dir = _build_runtime_services()
+rag_service = RAGService(retriever=retriever, graph_rag=graph_rag)
 
 
 frontend_dir = (
@@ -65,8 +93,8 @@ def health():
     return {
         "status": "ok",
         "version": "0.2.0",
-        "retrieval": "mock-logic-aware",
-        "graph": "not configured; graph expansion is optional",
+        "retrieval": retrieval_status,
+        "graph": "configured" if graph_rag.graph is not None else f"not configured ({graph_dir})",
     }
 
 

@@ -6,6 +6,8 @@ from app.schemas import LegalQuery, Passage
 
 class Retriever(ABC):
 
+    retrieval_mode = "unknown"
+
     @abstractmethod
     def retrieve(
         self,
