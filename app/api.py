@@ -18,6 +18,7 @@ from app.services.mock_retriever import (
 )
 
 from app.services.rag import RAGService
+from app.services.graph_rag import GraphRAGService
 
 
 app = FastAPI(
@@ -32,9 +33,7 @@ app = FastAPI(
 
 retriever = MockRetriever()
 
-rag_service = RAGService(
-    retriever=retriever,
-)
+rag_service = RAGService(retriever=retriever, graph_rag=GraphRAGService())
 
 
 frontend_dir = (
@@ -67,6 +66,7 @@ def health():
         "status": "ok",
         "version": "0.2.0",
         "retrieval": "mock-logic-aware",
+        "graph": "not configured; graph expansion is optional",
     }
 
 
@@ -89,7 +89,7 @@ def analyze(
 
     if not valid:
 
-        raise ValueError(
+        raise RuntimeError(
             "Citation validation failed."
         )
 

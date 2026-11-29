@@ -5,6 +5,7 @@ from app.schemas import (
     PrecedentResult,
 )
 
+from app.services.graph_rag import GraphRAGService
 from app.services.query_builder import LegalQueryBuilder
 from app.services.retriever import Retriever
 
@@ -14,9 +15,11 @@ class RAGService:
     def __init__(
         self,
         retriever: Retriever,
+        graph_rag: GraphRAGService | None = None,
     ):
         self.retriever = retriever
         self.query_builder = LegalQueryBuilder()
+        self.graph_rag = graph_rag or GraphRAGService()
 
     def analyze(
         self,
@@ -32,6 +35,8 @@ class RAGService:
             top_k=request.top_k,
         )
 
+        graph_candidates = self.graph_rag.expand(passages) if request.use_graph else []
+
         if not passages:
 
             return CaseAnalysisResponse(
@@ -42,12 +47,13 @@ class RAGService:
                 ),
                 precedents=[],
                 citations=[],
+                graph_candidates=graph_candidates,
                 retrieval_mode="mock-logic-aware",
             )
 
         citations = []
 
-        precedents = []
+        precedents_by_doc = {}
 
         for index, passage in enumerate(
             passages,
@@ -66,15 +72,15 @@ class RAGService:
                 )
             )
 
-            precedents.append(
-                PrecedentResult(
-                    doc_id=passage.doc_id,
-                    case_name=passage.case_name,
-                    score=passage.combined_score,
-                    reasons=passage.relevance_reasons,
-                    passages=[passage],
-                )
-            )
+            precedent = precedents_by_doc.setdefault(passage.doc_id, PrecedentResult(
+                doc_id=passage.doc_id, case_name=passage.case_name,
+                score=passage.combined_score, reasons=passage.relevance_reasons,
+                passages=[]))
+            precedent.passages.append(passage)
+            precedent.score = max(precedent.score or 0, passage.combined_score or 0)
+            precedent.reasons = list(dict.fromkeys(precedent.reasons + passage.relevance_reasons))
+
+        precedents = list(precedents_by_doc.values())
 
         analysis_lines = [
             (
@@ -113,5 +119,6 @@ class RAGService:
             analysis="\n".join(analysis_lines),
             precedents=precedents,
             citations=citations,
+            graph_candidates=graph_candidates,
             retrieval_mode="mock-logic-aware",
         )
