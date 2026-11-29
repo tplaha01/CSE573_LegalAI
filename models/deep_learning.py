@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import torch
 import numpy as np
@@ -9,8 +10,9 @@ from transformers import AutoTokenizer, AutoModel
 # Define absolute paths relative to repository root
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CHUNKS_JSONL_PATH = ROOT_DIR / "data" / "processed" / "chunks.jsonl"
-VECTOR_STORE_DIR = ROOT_DIR / "vector_store"
 MODEL_NAME = "law-ai/InLegalBERT"
+MODEL_DIR = ROOT_DIR / "models"
+INDEX_DIR = MODEL_DIR / "deep_learning_index"
 
 def read_jsonl(path):
     """Safely stream chunks from jsonl."""
@@ -43,7 +45,6 @@ def main():
 
     print(f"Loaded {len(chunks)} text chunks for dense indexing.")
 
-    # Setup device (GPU if available, else CPU)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
@@ -71,10 +72,8 @@ def main():
 
             model_output = model(**encoded_input)
             
-            # Perform pooling
             sentence_embeddings = mean_pooling(model_output, encoded_input['attention_mask'])
             
-            # Normalize embeddings for cosine similarity search via Inner Product index
             sentence_embeddings = torch.nn.functional.normalize(sentence_embeddings, p=2, dim=1)
             
             all_embeddings.append(sentence_embeddings.cpu().numpy())
@@ -94,13 +93,13 @@ def main():
     print(f"Total vectors indexed in FAISS: {index.ntotal}")
 
    
-   
-    
+    os.makedirs(INDEX_DIR, exist_ok=True)
     # 1. Save FAISS binary index
-    faiss.write_index(index, "inlegalbert_faiss.index")
+    index_path = os.path.join(INDEX_DIR, "inlegalbert_faiss.index")
+    faiss.write_index(index, index_path)
 
 
-    # 2. Save metadata mapping (links FAISS integer IDs back to chunk_id, doc_id, and text)
+    # 2. Save metadata mapping
     
     metadata = [
     {
@@ -113,8 +112,10 @@ def main():
     for idx, c in enumerate(chunks)
 ]
 
-    with open("chunk_metadata.json", "w", encoding="utf-8") as f:
-        json.dump(metadata, f, indent=2)
+    metadata_path = os.path.join(INDEX_DIR, "chunk_metadata.json")
+
+    with open(metadata_path, "w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=2, ensure_ascii=False)
    
 
 if __name__ == "__main__":
