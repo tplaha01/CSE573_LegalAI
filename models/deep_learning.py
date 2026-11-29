@@ -33,6 +33,8 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, default=VECTOR_STORE_DIR)
     parser.add_argument("--model-name", default=MODEL_NAME)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--max-length", type=int, default=256,
+                        help="Tokenizer sequence length used for both index and query embeddings")
     args = parser.parse_args(argv)
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
@@ -56,7 +58,12 @@ def main(argv=None):
     print(f"Loaded {len(chunks)} text chunks for dense indexing.")
 
     # Setup device (GPU if available, else CPU)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if torch.cuda.is_available():
+        device = torch.device("cuda")
+    elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        device = torch.device("mps")
+    else:
+        device = torch.device("cpu")
     print(f"Using device: {device}")
 
     print(f"Initializing tokenizer and model: {args.model_name}...")
@@ -77,7 +84,7 @@ def main(argv=None):
                 batch_texts,
                 padding=True,
                 truncation=True,
-                max_length=512,
+                max_length=args.max_length,
                 return_tensors='pt'
             ).to(device)
 
@@ -142,6 +149,7 @@ def main(argv=None):
         "source_chunks": str(args.chunks),
         "vector_count": int(index.ntotal),
         "embedding_dimension": int(dimension),
+        "max_length": args.max_length,
         "metric": "inner_product_on_l2_normalized_embeddings",
         "files": [index_path.name, metadata_path.name],
     }

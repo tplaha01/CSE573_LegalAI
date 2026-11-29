@@ -6,6 +6,8 @@ development environments that do not have torch, transformers, or faiss.
 from __future__ import annotations
 
 import json
+import os
+import platform
 from pathlib import Path
 from typing import Any
 
@@ -22,10 +24,12 @@ class DenseRetriever(Retriever):
         metadata_path: str | Path,
         model_name: str = "law-ai/InLegalBERT",
         cases_path: str | Path | None = None,
+        max_length: int = 256,
     ):
         self.index_path = Path(index_path)
         self.metadata_path = Path(metadata_path)
         self.model_name = model_name
+        self.max_length = max_length
         self.cases_path = Path(cases_path) if cases_path else None
 
         if not self.index_path.is_file():
@@ -33,6 +37,10 @@ class DenseRetriever(Retriever):
         if not self.metadata_path.is_file():
             raise FileNotFoundError(f"Dense metadata not found: {self.metadata_path}")
 
+        # macOS Conda environments can load separate OpenMP runtimes through
+        # PyTorch and FAISS. Keep the API process alive when both are used.
+        if platform.system() == "Darwin":
+            os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
         try:
             import faiss
             import torch
@@ -46,7 +54,12 @@ class DenseRetriever(Retriever):
         self._torch = torch
         self._tokenizer = AutoTokenizer.from_pretrained(model_name)
         self._model = AutoModel.from_pretrained(model_name)
-        self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if torch.cuda.is_available():
+            self._device = torch.device("cuda")
+        elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+            self._device = torch.device("mps")
+        else:
+            self._device = torch.device("cpu")
         self._model.to(self._device)
         self._model.eval()
         self._index = faiss.read_index(str(self.index_path))
@@ -81,7 +94,7 @@ class DenseRetriever(Retriever):
 
     def _embed(self, text: str):
         encoded = self._tokenizer(
-            [text], padding=True, truncation=True, max_length=512, return_tensors="pt"
+            [text], padding=True, truncation=True, max_length=self.max_length, return_tensors="pt"
         ).to(self._device)
         with self._torch.no_grad():
             output = self._model(**encoded)

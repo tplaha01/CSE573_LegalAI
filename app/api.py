@@ -27,13 +27,19 @@ def _build_runtime_services():
     import os
     index_path = Path(os.environ.get("LEGALAI_DENSE_INDEX", root / "vector_store" / "inlegalbert_faiss.index"))
     metadata_path = Path(os.environ.get("LEGALAI_DENSE_METADATA", root / "vector_store" / "chunk_metadata.json"))
+    local_model = root / "vector_store" / "inlegalbert_model"
+    model_name = os.environ.get("LEGALAI_DENSE_MODEL", str(local_model) if local_model.is_dir() else "law-ai/InLegalBERT")
+    max_length = int(os.environ.get("LEGALAI_DENSE_MAX_LENGTH", "256"))
     cases_path = root / "data" / "processed" / "cases.jsonl"
 
     retriever_status = "mock-logic-aware"
     try:
         from app.services.dense_retriever import DenseRetriever
         if index_path.is_file() and metadata_path.is_file():
-            retriever = DenseRetriever(index_path, metadata_path, cases_path=cases_path)
+            retriever = DenseRetriever(
+                index_path, metadata_path, model_name=model_name,
+                cases_path=cases_path, max_length=max_length,
+            )
             retriever_status = retriever.retrieval_mode
         else:
             from app.services.bm25_retriever import BM25Retriever
