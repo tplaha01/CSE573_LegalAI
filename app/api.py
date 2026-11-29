@@ -24,8 +24,9 @@ from app.services.graph_rag import GraphRAGService
 def _build_runtime_services():
     """Prefer Jhon's artifacts, with an explicit mock fallback for local dev."""
     root = Path(__file__).resolve().parent.parent
-    index_path = Path(__import__("os").environ.get("LEGALAI_DENSE_INDEX", root / "inlegalbert_faiss.index"))
-    metadata_path = Path(__import__("os").environ.get("LEGALAI_DENSE_METADATA", root / "chunk_metadata.json"))
+    import os
+    index_path = Path(os.environ.get("LEGALAI_DENSE_INDEX", root / "vector_store" / "inlegalbert_faiss.index"))
+    metadata_path = Path(os.environ.get("LEGALAI_DENSE_METADATA", root / "vector_store" / "chunk_metadata.json"))
     cases_path = root / "data" / "processed" / "cases.jsonl"
 
     retriever_status = "mock-logic-aware"
@@ -41,7 +42,7 @@ def _build_runtime_services():
         retriever_status = f"mock-logic-aware (dense unavailable: {exc})"
 
     graph = None
-    graph_dir = Path(__import__("os").environ.get("LEGALAI_GRAPH_DIR", root / "data" / "processed" / "graph"))
+    graph_dir = Path(os.environ.get("LEGALAI_GRAPH_DIR", root / "data" / "processed" / "graph"))
     if (graph_dir / "graph.json").is_file():
         import sys
         sys.path.insert(0, str(root / "src"))

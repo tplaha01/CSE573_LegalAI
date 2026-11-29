@@ -1,10 +1,6 @@
+import argparse
 import json
 from pathlib import Path
-import torch
-import numpy as np
-import faiss
-from tqdm import tqdm
-from transformers import AutoTokenizer, AutoModel
 
 # Define absolute paths relative to repository root
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -24,19 +20,35 @@ def read_jsonl(path):
 
 def mean_pooling(model_output, attention_mask):
     """Apply mean pooling to get sentence/chunk dense embeddings from token hidden states."""
+    import torch
     token_embeddings = model_output[0]
     input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
     sum_embeddings = torch.sum(token_embeddings * input_mask_expanded, 1)
     sum_mask = torch.clamp(input_mask_expanded.sum(1), min=1e-9)
     return sum_embeddings / sum_mask
 
-def main():
-    print(f"Loading chunks from {CHUNKS_JSONL_PATH}...")
-    if not CHUNKS_JSONL_PATH.exists():
-        print("Error: chunks.jsonl not found. Run PDF extraction pipeline first.")
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build the InLegalBERT FAISS chunk index.")
+    parser.add_argument("--chunks", type=Path, default=CHUNKS_JSONL_PATH)
+    parser.add_argument("--output-dir", type=Path, default=VECTOR_STORE_DIR)
+    parser.add_argument("--model-name", default=MODEL_NAME)
+    parser.add_argument("--batch-size", type=int, default=16)
+    args = parser.parse_args(argv)
+    if args.batch_size < 1:
+        parser.error("--batch-size must be positive")
+
+    import faiss
+    import numpy as np
+    import torch
+    from tqdm import tqdm
+    from transformers import AutoTokenizer, AutoModel
+
+    print(f"Loading chunks from {args.chunks}...")
+    if not args.chunks.exists():
+        print("Error: chunks.jsonl not found. Run the data pipeline first.")
         return
 
-    chunks = list(read_jsonl(CHUNKS_JSONL_PATH))
+    chunks = list(read_jsonl(args.chunks))
     if not chunks:
         print("Error: chunks.jsonl is empty.")
         return
@@ -47,13 +59,13 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
-    print(f"Initializing tokenizer and model: {MODEL_NAME}...")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-    model = AutoModel.from_pretrained(MODEL_NAME).to(device)
+    print(f"Initializing tokenizer and model: {args.model_name}...")
+    tokenizer = AutoTokenizer.from_pretrained(args.model_name)
+    model = AutoModel.from_pretrained(args.model_name).to(device)
     model.eval()
 
     texts = [c["text"] for c in chunks]
-    batch_size = 16
+    batch_size = args.batch_size
     all_embeddings = []
 
     print("Generating dense embeddings using InLegalBERT...")
@@ -96,8 +108,11 @@ def main():
    
    
     
-    # 1. Save FAISS binary index
-    faiss.write_index(index, "inlegalbert_faiss.index")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    index_path = args.output_dir / "inlegalbert_faiss.index"
+    metadata_path = args.output_dir / "chunk_metadata.json"
+    manifest_path = args.output_dir / "index_manifest.json"
+    faiss.write_index(index, str(index_path))
 
 
     # 2. Save metadata mapping (links FAISS integer IDs back to chunk_id, doc_id, and text)
@@ -107,14 +122,31 @@ def main():
         "faiss_id": idx,
         "chunk_id": c.get("chunk_id"),
         "doc_id": c.get("doc_id"),
-        "page": c.get("page"),
+        "page": c.get("page", c.get("page_start")),
+        "page_start": c.get("page_start"),
+        "page_end": c.get("page_end"),
+        "section": c.get("section"),
+        "source_file": c.get("source_file"),
+        "case_name": c.get("case_name"),
         "text": c["text"]
     }
     for idx, c in enumerate(chunks)
 ]
 
-    with open("chunk_metadata.json", "w", encoding="utf-8") as f:
+    with metadata_path.open("w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2)
+
+    manifest = {
+        "schema_version": "1.0",
+        "model_name": args.model_name,
+        "source_chunks": str(args.chunks),
+        "vector_count": int(index.ntotal),
+        "embedding_dimension": int(dimension),
+        "metric": "inner_product_on_l2_normalized_embeddings",
+        "files": [index_path.name, metadata_path.name],
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved index artifacts to {args.output_dir}")
    
 
 if __name__ == "__main__":

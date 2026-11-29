@@ -1,0 +1,5 @@
+# Jhon's InLegalBERT + FAISS runtime dependencies.
+torch
+transformers
+faiss-cpu
+tqdm
