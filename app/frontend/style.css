@@ -118,6 +118,18 @@ textarea {
     font-size: 14px;
 }
 
+.graph-option {
+    width: auto !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.graph-option input {
+    width: auto;
+}
+
 button {
     background: #14213d;
     color: white;
@@ -225,6 +237,27 @@ button:disabled {
     font-weight: 650;
     color: #66758e;
     margin-bottom: 5px;
+}
+
+.graph-candidates {
+    margin-top: 28px;
+    border-top: 1px solid #e5e8ee;
+    padding-top: 18px;
+}
+
+.candidate-card {
+    background: #fff8e6;
+    border: 1px solid #ead7a0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.candidate-warning {
+    color: #765b16;
+    font-size: 12px;
+    line-height: 1.45;
 }
 
 .hidden {
