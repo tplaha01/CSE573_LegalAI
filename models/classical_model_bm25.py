@@ -140,12 +140,12 @@ def main():
 
 
     # Replace with real rhetorical_role labels once ground truth is populated
-    y_train = [s.get("rhetorical_role", "FACTS" if i % 2 == 0 else "UNKNOWN") for i, s in enumerate(train_sentences)]
-    y_test = [s.get("rhetorical_role", "FACTS" if i % 2 == 0 else "UNKNOWN") for i, s in enumerate(test_sentences)]
+    #y_train = [s.get("rhetorical_role", "FACTS" if i % 2 == 0 else "UNKNOWN") for i, s in enumerate(train_sentences)]
+    #y_test = [s.get("rhetorical_role", "FACTS" if i % 2 == 0 else "UNKNOWN") for i, s in enumerate(test_sentences)]
 
     # Extract actual texts and silver/gold labels from dataset
-    #y_train = [s.get("rhetorical_role", "UNKNOWN") for s in train_sentences]
-    #y_test = [s.get("rhetorical_role", "UNKNOWN") for s in test_sentences]
+    y_train = [s.get("rhetorical_role", "UNKNOWN") for s in train_sentences]
+    y_test = [s.get("rhetorical_role", "UNKNOWN") for s in test_sentences]
 
 
     # 3. Train TF-IDF + Linear SVM
