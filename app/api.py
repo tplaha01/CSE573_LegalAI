@@ -29,7 +29,15 @@ def _build_runtime_services():
     metadata_path = Path(os.environ.get("LEGALAI_DENSE_METADATA", root / "vector_store" / "chunk_metadata.json"))
     local_model = root / "vector_store" / "inlegalbert_model"
     model_name = os.environ.get("LEGALAI_DENSE_MODEL", str(local_model) if local_model.is_dir() else "law-ai/InLegalBERT")
-    max_length = int(os.environ.get("LEGALAI_DENSE_MAX_LENGTH", "256"))
+    manifest_path = index_path.parent / "index_manifest.json"
+    manifest_length = 256
+    if manifest_path.is_file():
+        try:
+            import json
+            manifest_length = int(json.loads(manifest_path.read_text(encoding="utf-8")).get("max_length", 256))
+        except (ValueError, OSError, json.JSONDecodeError):
+            pass
+    max_length = int(os.environ.get("LEGALAI_DENSE_MAX_LENGTH", str(manifest_length)))
     cases_path = root / "data" / "processed" / "cases.jsonl"
 
     retriever_status = "mock-logic-aware"
