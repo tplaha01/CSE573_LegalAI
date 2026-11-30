@@ -1,0 +1,36 @@
+{
+  "num_queries": 2,
+  "reciprocal_rank": 1.0,
+  "recall_at_1": 0.5,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "ndcg_at_1": 1.0,
+  "ndcg_at_3": 1.0,
+  "ndcg_at_5": 1.0,
+  "per_query": [
+    {
+      "query_id": "Q001",
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "ndcg_at_1": 1.0,
+      "ndcg_at_3": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "query_id": "Q002",
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "ndcg_at_1": 1.0,
+      "ndcg_at_3": 1.0,
+      "ndcg_at_5": 1.0
+    }
+  ],
+  "experiment": {
+    "retrieval_method": "lexical-tf-idf-lite",
+    "k": 3
+  }
+}
