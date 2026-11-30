@@ -385,7 +385,7 @@ def configured_retriever():
     if configured_path and not configured_path.is_absolute():
         configured_path = workspace / configured_path
     sources = [configured_path] if configured_path else []
-    sources += [workspace / "supreme_court_judgments-20261128T034915Z-1-003" / "supreme_court_judgments" / "dataset_land_dispute" / "case_years_with_text.csv"]
+    sources += [workspace / "data" / "raw" / "case_years_with_text.csv"]
     for source in sources:
         if not source.is_file():
             continue
