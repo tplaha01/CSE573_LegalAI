@@ -1,9 +1,11 @@
 from pathlib import Path
 import os
+from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 
 from fastapi import FastAPI
 from fastapi import HTTPException
+from fastapi import Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -99,6 +101,18 @@ def _build_runtime_services():
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 issue_extraction_service = build_issue_extraction_service(Path(__file__).resolve().parents[1])
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Load required corpus artifacts when serving, not while importing routes."""
+    retriever, graph_rag, component_errors = _build_runtime_services()
+    app.state.retriever = retriever
+    app.state.graph_rag = graph_rag
+    app.state.retrieval_component_errors = component_errors
+    app.state.rag_service = RAGService(retriever=retriever, graph_rag=graph_rag)
+    yield
+
+
 app = FastAPI(
     title="Legal AI",
     description=(
@@ -106,14 +120,7 @@ app = FastAPI(
         "Indian Supreme Court land and property judgments."
     ),
     version="0.2.0",
-)
-
-
-retriever, graph_rag, retrieval_component_errors = _build_runtime_services()
-
-rag_service = RAGService(
-    retriever=retriever,
-    graph_rag=graph_rag,
+    lifespan=lifespan,
 )
 
 
@@ -141,7 +148,11 @@ def home():
 
 
 @app.get("/health")
-def health():
+def health(request: Request):
+    retriever = request.app.state.retriever
+    graph_rag = request.app.state.graph_rag
+    rag_service = request.app.state.rag_service
+    retrieval_component_errors = request.app.state.retrieval_component_errors
 
     return {
         "status": "ok",
@@ -207,9 +218,10 @@ def extract_issues(request: IssueExtractionRequest):
 )
 def analyze(
     request: CaseAnalysisRequest,
+    http_request: Request,
 ):
 
-    response = rag_service.analyze(
+    response = http_request.app.state.rag_service.analyze(
         request
     )
 
