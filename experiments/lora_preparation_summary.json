@@ -1,0 +1,12 @@
+{
+  "train": {
+    "examples": 1224,
+    "skipped_no_party_input": 442,
+    "skipped_no_target": 0
+  },
+  "test": {
+    "examples": 73,
+    "skipped_no_party_input": 1,
+    "skipped_no_target": 0
+  }
+}

@@ -1,3 +1,5 @@
+﻿> Data-contract reference from the original pipeline snapshot. The statement below that the supplied attachments contained no judgment text describes the original input package, not the later GitHub runtime release. For current artifact setup, see [Reproducibility](REPRODUCIBILITY.md).
+
 # Team handoff
 
 This document defines how the other workstreams can build on Yashwardhan's data pipeline without changing document identity, losing provenance, or contaminating evaluation.
@@ -60,7 +62,7 @@ Core fields in `references.jsonl`:
 | `occurrences` | Raw observations merged into this directed pair |
 | `source_records` | Exact input file/record/list indices and original labels |
 
-For `cited_by`, an entry under document A saying B cited A becomes **B → A**. It must never be exported as A → B. The edge alone expresses no legal treatment or support judgment.
+For `cited_by`, an entry under document A saying B cited A becomes **B â†’ A**. It must never be exported as A â†’ B. The edge alone expresses no legal treatment or support judgment.
 
 ## 4. Connect the PDF corpus
 

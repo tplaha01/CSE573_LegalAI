@@ -1,10 +1,38 @@
 __pycache__/
 *.py[cod]
 .venv/
-.env
+venv/
 *.egg-info/
+
+# Local credentials and environment-specific configuration
+.env
+.env.*
+!.env.example
+
+# Judgment inputs and reproducible generated snapshots are distributed as
+# controlled release assets, not committed alongside source code.
 data/raw/
 data/processed/
 data/pdfs/
+datasets/
+vector_store/
+models/*.joblib
+models/*.pkl
+models/*.safetensors
+models/*.bin
+models/bm25_index/
+models/deep_learning_index/
+
+# Runtime and operating-system artifacts
+*.log
+*.out
+*.Zone.Identifier
+.DS_Store
 neo4j/data/
 neo4j/logs/
+
+# Private or locked review inputs and generated evaluation rows
+experiments/**/locked*queries*.jsonl
+experiments/**/*reviewer*.jsonl
+experiments/**/*.adjudication.jsonl
+experiments/**/*run*.jsonl

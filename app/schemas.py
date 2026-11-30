@@ -1,6 +1,7 @@
-from typing import List, Optional
+from datetime import date
+from typing import List, Optional, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, validator
 
 
 class CaseAnalysisRequest(BaseModel):
@@ -11,10 +12,45 @@ class CaseAnalysisRequest(BaseModel):
     evidence: str = ""
     statutes: str = ""
     question: str = ""
+    query_date: Optional[str] = None
+    query_doc_id: Optional[str] = None
+    use_llm: bool = True
+    include_raw_output: bool = False
 
     top_k: int = Field(default=5, ge=1, le=20)
 
     use_graph: bool = True
+
+    @validator("query_date")
+    def query_date_must_be_iso_date(cls, value):
+        if value in (None, ""):
+            return None
+        try:
+            date.fromisoformat(value)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("query_date must use YYYY-MM-DD format") from exc
+        return value
+
+
+class IssueExtractionRequest(BaseModel):
+    """Only party-attributed text may enter the issue-only adapter."""
+    case_title: str = Field(default="", max_length=500)
+    petitioners_arguments: str = Field(default="", max_length=10000)
+    respondents_arguments: str = Field(default="", max_length=10000)
+
+    class Config:
+        extra = "forbid"
+
+
+class SuggestedLegalIssue(BaseModel):
+    legal_issue: str
+
+
+class IssueExtractionResponse(BaseModel):
+    suggested_issues: List[SuggestedLegalIssue]
+    model: str
+    adapter_revision: str
+    review_status: Literal["review_required"] = "review_required"
 
 
 class LegalQuery(BaseModel):
@@ -25,6 +61,9 @@ class LegalQuery(BaseModel):
     arguments_query: str = ""
     evidence_query: str = ""
     statutes_query: str = ""
+    question_query: str = ""
+    query_date: Optional[str] = None
+    query_doc_id: Optional[str] = None
 
 
 class Passage(BaseModel):
@@ -32,6 +71,10 @@ class Passage(BaseModel):
     doc_id: str
 
     case_name: str
+    source_url: Optional[str] = None
+    decision_date: Optional[date] = None
+    decision_date_source: Optional[str] = None
+    decision_date_conflict: bool = False
 
     page: Optional[int] = None
     section: Optional[str] = None
@@ -43,7 +86,7 @@ class Passage(BaseModel):
     graph_score: Optional[float] = None
     combined_score: Optional[float] = None
 
-    relevance_reasons: List[str] = Field(default_factory=list)
+    relevance_reasons: List[str] = []
 
 
 class Citation(BaseModel):
@@ -53,6 +96,7 @@ class Citation(BaseModel):
     doc_id: str
 
     case_name: str
+    source_url: Optional[str] = None
 
     page: Optional[int] = None
     section: Optional[str] = None
@@ -63,25 +107,26 @@ class Citation(BaseModel):
 class PrecedentResult(BaseModel):
     doc_id: str
     case_name: str
+    source_url: Optional[str] = None
 
     score: Optional[float] = None
 
-    reasons: List[str] = Field(default_factory=list)
+    reasons: List[str] = []
 
-    passages: List[Passage] = Field(default_factory=list)
+    passages: List[Passage] = []
 
 
 class GraphCandidate(BaseModel):
-    """A graph-discovered case, not evidence until passages are retrieved."""
-
+    """Citation-graph neighbor; an edge is discovery provenance, not proof of reliance."""
     doc_id: str
     case_name: Optional[str] = None
+    source_url: Optional[str] = None
     relationship: str = "CITES"
     source_seed_ids: List[str] = Field(default_factory=list)
     graph_distance: int = 1
-    has_passage_evidence: bool = False
     metadata_verified: Optional[bool] = None
     has_text: Optional[bool] = None
+    has_passage_evidence: bool = False
     provenance: List[str] = Field(default_factory=list)
 
 
@@ -95,3 +140,8 @@ class CaseAnalysisResponse(BaseModel):
     graph_candidates: List[GraphCandidate] = Field(default_factory=list)
 
     retrieval_mode: str
+    warnings: List[str] = Field(default_factory=list)
+    court_comparison: Optional[str] = None
+    generation_mode: str = "extractive"
+    run_metadata: dict = Field(default_factory=dict)
+    raw_model_output: Optional[str] = None

@@ -1,0 +1,106 @@
+{
+  "dataset_root": "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\supreme_court_judgments-20261128T034915Z-1-003\\supreme_court_judgments",
+  "land_records": {
+    "rows": 6954,
+    "unique_doc_ids": 6954,
+    "duplicate_doc_id_rows": 0,
+    "statuses": {
+      "ok": 6454,
+      "empty": 500
+    },
+    "explicit_splits": {
+      "not_provided": 6954
+    },
+    "nonempty_fields": {
+      "facts": 5456,
+      "issues": 6215,
+      "respondents_arguments": 3704,
+      "analysis_of_the_law": 5211,
+      "precedent_analysis": 6040,
+      "courts_reasoning": 5713,
+      "conclusion": 6145,
+      "petitioners_arguments": 4436
+    },
+    "mean_chars_when_present": {
+      "facts": 3913,
+      "issues": 1803,
+      "respondents_arguments": 2072,
+      "analysis_of_the_law": 7785,
+      "precedent_analysis": 9445,
+      "courts_reasoning": 6308,
+      "conclusion": 1597,
+      "petitioners_arguments": 2263
+    }
+  },
+  "irac": {
+    "json_files": {
+      "train": 1666,
+      "test": 74
+    },
+    "unique_ids": {
+      "train": 1666,
+      "test": 74
+    },
+    "train_test_id_overlap": 0,
+    "statuses": {
+      "ok": 1666,
+      "missing": 74
+    },
+    "nonempty_top_level_fields": {
+      "doc_id": 1740,
+      "model": 1666,
+      "effort": 1666,
+      "status": 1666
+    },
+    "issue_counts": {
+      "train_cases_with_issues": 1666,
+      "train_issue_items": 4714,
+      "test_cases_with_issues": 74,
+      "test_issue_items": 294
+    },
+    "nonempty_issue_fields": {
+      "legal_issue": 5008,
+      "material_facts": 4714,
+      "conclusion": 4714,
+      "legal_principle": 4714,
+      "rule": 4714,
+      "predicates": 4714,
+      "definition": 4713
+    },
+    "potential_target_coverage": {
+      "conclusion": 4714,
+      "legal_principle": 4714,
+      "rule": 4714,
+      "predicates": 4714
+    },
+    "automatic_target_shape_checks": {
+      "issue_objects": 5008,
+      "has_legal_issue": 5008,
+      "has_conclusion": 4714,
+      "has_legal_principle": 4714,
+      "has_rule": 4714,
+      "has_predicates": 4714,
+      "rule_shape_valid": 4714,
+      "predicates_shape_valid": 4714,
+      "empty_or_short_conclusion_lt_40": 304
+    }
+  },
+  "irac_index": {
+    "rows": 6954,
+    "split_counts": {
+      "train": 6668,
+      "test": 286
+    },
+    "duplicate_doc_ids": 0,
+    "annotation_id_coverage": {
+      "train_annotations_in_index_train": 1666,
+      "train_annotations_in_index_test": 0,
+      "test_annotations_in_index_test": 74,
+      "test_annotations_in_index_train": 0
+    }
+  },
+  "training_readiness": {
+    "task": "pending audit and label review",
+    "fine_tuned_model_created": false
+  }
+}

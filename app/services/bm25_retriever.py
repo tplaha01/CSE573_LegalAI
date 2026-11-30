@@ -1,15 +1,17 @@
-"""Dependency-light BM25 retriever over the pipeline's processed chunks."""
+﻿"""Dependency-light BM25 retriever over the pipeline's processed chunks."""
 from __future__ import annotations
 
 import json
 import math
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Iterable
 
 from app.schemas import LegalQuery, Passage
 from app.services.retriever import Retriever
+from app.services.query_terms import query_term_weights
 
 
 TOKEN = re.compile(r"[a-z0-9]+")
@@ -18,7 +20,7 @@ TOKEN = re.compile(r"[a-z0-9]+")
 class BM25Retriever(Retriever):
     retrieval_mode = "bm25-processed-chunks"
 
-    def __init__(self, chunks_path: str | Path, cases_path: str | Path | None = None):
+    def __init__(self, chunks_path: str | Path, cases_path: str | Path | None = None, *, query_mode: str = "field_weighted"):
         self.chunks_path = Path(chunks_path)
         if not self.chunks_path.is_file():
             raise FileNotFoundError(f"Processed chunks not found: {self.chunks_path}")
@@ -26,6 +28,7 @@ class BM25Retriever(Retriever):
         if not self.rows:
             raise ValueError(f"Processed chunks are empty: {self.chunks_path}")
         self.cases = self._read_cases(Path(cases_path) if cases_path else None)
+        self.query_mode = query_mode
         self.documents = [self._tokens(row.get("text", "")) for row in self.rows]
         self.lengths = [len(document) for document in self.documents]
         self.avgdl = sum(self.lengths) / max(len(self.lengths), 1)
@@ -50,39 +53,58 @@ class BM25Retriever(Retriever):
     def _tokens(text: str) -> list[str]:
         return TOKEN.findall(str(text).lower())
 
-    def _score(self, query_tokens: list[str], index: int) -> float:
+    def _score(self, query_terms: dict[str, float], index: int) -> float:
         document = self.documents[index]
         counts = Counter(document)
         score = 0.0
-        for token in query_tokens:
+        for token, query_weight in query_terms.items():
             frequency = counts.get(token, 0)
             if not frequency:
                 continue
             df = self.doc_frequency.get(token, 0)
             idf = math.log(1 + (len(self.documents) - df + 0.5) / (df + 0.5))
             normalization = 1 - self.b + self.b * self.lengths[index] / max(self.avgdl, 1)
-            score += idf * frequency * (self.k1 + 1) / (frequency + self.k1 * normalization)
+            score += query_weight * idf * frequency * (self.k1 + 1) / (frequency + self.k1 * normalization)
         return score
 
     def _retrieve_indexes(self, query: LegalQuery, indexes: Iterable[int], top_k: int) -> list[Passage]:
-        query_tokens = self._tokens(query.full_query)
-        if not query_tokens:
+        query_terms = query_term_weights(query, mode=self.query_mode)
+        if not query_terms:
             return []
-        ranked = sorted(((self._score(query_tokens, i), i) for i in indexes), reverse=True)
+        ranked = sorted(((self._score(query_terms, i), i) for i in indexes), reverse=True)
+        cutoff = date.fromisoformat(query.query_date) if query.query_date else None
         results = []
-        for score, index in ranked[:top_k]:
+        used_cases = set()
+        for score, index in ranked:
             if score <= 0:
                 continue
             row = self.rows[index]
             doc_id = str(row.get("doc_id", ""))
             case = self.cases.get(doc_id, {})
+            if not doc_id or doc_id == str(query.query_doc_id or ""):
+                continue
+            if doc_id in used_cases:
+                continue
+            if cutoff:
+                case_date = case.get("decision_date")
+                if not case_date or case.get("metadata_conflicts"):
+                    continue
+                try:
+                    if date.fromisoformat(str(case_date)) >= cutoff:
+                        continue
+                except ValueError:
+                    continue
             text = str(row.get("text", "")).strip()
             if not doc_id or not text:
                 continue
+            used_cases.add(doc_id)
             results.append(Passage(
                 chunk_id=str(row.get("chunk_id") or f"bm25-{index}"),
                 doc_id=doc_id,
                 case_name=str(row.get("case_name") or case.get("case_name") or f"Document {doc_id}"),
+                source_url=case.get("url") or f"https://indiankanoon.org/doc/{doc_id}/",
+                decision_date=case.get("decision_date"),
+                decision_date_source=case.get("date_source"),
                 page=self._int_or_none(row.get("page", row.get("page_start"))),
                 section=row.get("section") or None,
                 text=text,
@@ -90,6 +112,8 @@ class BM25Retriever(Retriever):
                 combined_score=float(score),
                 relevance_reasons=["BM25 lexical similarity over processed judgment chunks"],
             ))
+            if len(results) >= top_k:
+                break
         return results
 
     def retrieve(self, query: LegalQuery, top_k: int = 5) -> list[Passage]:

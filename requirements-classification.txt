@@ -1,0 +1,8 @@
+# Optional training dependencies for models/classical_model_bm25.py.
+# Install only after reviewing sentence labels and the case-level split.
+numpy>=1.26
+scikit-learn>=1.5
+sklearn-crfsuite>=0.5
+bm25s>=0.2
+PyStemmer>=2.2
+joblib>=1.4

@@ -1,3 +1,5 @@
+﻿> Historical workstream report, measured against the inputs available on November 6, 2026. Its statement that no judgment text was attached describes that snapshot only; the integrated application now loads a separate released corpus/runtime bundle. See [Architecture](ARCHITECTURE.md), [Reproducibility](REPRODUCIBILITY.md), and the current [component inventory](../README.md#what-is-integrated).
+
 # Implementation: data pipeline and citation knowledge graph
 
 **Project:** G12-P15, Legal AI - Agentic Law  
@@ -48,13 +50,13 @@ The PDF ingestion module uses `pdfplumber` for text extraction. Its processing p
 
 Chunks remain within page and section boundaries. Each chunk carries a stable identifier and the document/page/source information needed to attach provenance to retrieval results. Character offsets refer to the final cleaned page text. Sentence records support the later classification workstream.
 
-Explicit section headings can supply silver rhetorical-role labels. Text without a defensible section heading remains `UNKNOWN`. A generic opening “JUDGMENT” heading is not sufficient to label an entire judgment as its final decision. These labels require manual spot-checking before supervised use.
+Explicit section headings can supply silver rhetorical-role labels. Text without a defensible section heading remains `UNKNOWN`. A generic opening â€œJUDGMENTâ€ heading is not sufficient to label an entire judgment as its final decision. These labels require manual spot-checking before supervised use.
 
 The limited redaction rules do not constitute complete anonymization. Names, addresses, and other sensitive material may remain, and extracted text requires review before broad sharing. OCR and comprehensive entity-based de-identification are outside the completed extraction path.
 
 ## Citation graph construction
 
-Every edge is oriented from the citing document to the cited resource. Standard precedent entries directly create this direction. A `cited_by` entry is reversed: when B appears in A's cited-by list, the relationship is B → A.
+Every edge is oriented from the citing document to the cited resource. Standard precedent entries directly create this direction. A `cited_by` entry is reversed: when B appears in A's cited-by list, the relationship is B â†’ A.
 
 The graph distinguishes known dataset cases from external references. Reference lists contain statutes, sections, articles, rules, and unresolved resources as well as judgments. Therefore, treating every citation target as a case would misrepresent the data. External resource typing uses conservative metadata rules and retains uncertainty; outside courts, dates, and text availability are not assumed.
 

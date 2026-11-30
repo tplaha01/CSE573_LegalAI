@@ -1,0 +1,6 @@
+# Optional local issue-only inference. Install only in an environment prepared
+# for Qwen3-8B; use a CUDA-matched PyTorch build for the available GPU.
+torch>=2.8
+transformers>=4.51
+peft>=0.15
+accelerate>=1.0

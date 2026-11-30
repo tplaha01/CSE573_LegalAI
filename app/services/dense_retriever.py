@@ -1,4 +1,4 @@
-"""Adapter for Jhon's InLegalBERT + FAISS artifact format.
+﻿"""Adapter for Jhon's InLegalBERT + FAISS artifact format.
 
 The model/index dependencies are imported lazily so the API can still start in
 development environments that do not have torch, transformers, or faiss.
@@ -9,6 +9,7 @@ import json
 import os
 import platform
 from pathlib import Path
+from datetime import date
 from typing import Any
 
 from app.schemas import LegalQuery, Passage
@@ -106,8 +107,11 @@ class DenseRetriever(Retriever):
     def retrieve(self, query: LegalQuery, top_k: int = 5) -> list[Passage]:
         if not query.full_query.strip():
             return []
-        scores, ids = self._index.search(self._embed(query.full_query), top_k)
-        return self._passages_from_search(scores[0], ids[0])
+        # Search the full compact index before temporal filtering so recent or
+        # undated cases cannot crowd out eligible older cases.
+        scores, ids = self._index.search(self._embed(query.full_query), self._index.ntotal)
+        results = self._passages_from_search(scores[0], ids[0], query)
+        return results[:top_k]
 
     def retrieve_for_doc_ids(
         self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 2
@@ -116,7 +120,7 @@ class DenseRetriever(Retriever):
         if not query.full_query.strip() or not doc_ids:
             return []
         scores, ids = self._index.search(self._embed(query.full_query), self._index.ntotal)
-        passages = self._passages_from_search(scores[0], ids[0])
+        passages = self._passages_from_search(scores[0], ids[0], query)
         counts: dict[str, int] = {}
         selected = []
         for passage in passages:
@@ -129,21 +133,36 @@ class DenseRetriever(Retriever):
             selected.append(passage)
         return selected
 
-    def _passages_from_search(self, scores, ids) -> list[Passage]:
+    def _passages_from_search(self, scores, ids, query: LegalQuery) -> list[Passage]:
         results = []
+        cutoff = date.fromisoformat(query.query_date) if query.query_date else None
+        used_cases = set()
         for score, row_id in zip(scores, ids):
             if row_id < 0 or row_id >= len(self._metadata):
                 continue
             row = self._metadata[int(row_id)]
             doc_id = str(row.get("doc_id", ""))
             case = self._cases.get(doc_id, {})
+            if not doc_id or doc_id == str(query.query_doc_id or "") or doc_id in used_cases:
+                continue
+            if cutoff:
+                case_date = case.get("decision_date")
+                try:
+                    if not case_date or case.get("metadata_conflicts") or date.fromisoformat(str(case_date)) >= cutoff:
+                        continue
+                except ValueError:
+                    continue
             text = str(row.get("text", "")).strip()
             if not doc_id or not text:
                 continue
+            used_cases.add(doc_id)
             results.append(Passage(
                 chunk_id=str(row.get("chunk_id") or f"faiss-{row_id}"),
                 doc_id=doc_id,
                 case_name=str(row.get("case_name") or case.get("case_name") or f"Document {doc_id}"),
+                source_url=case.get("url") or f"https://indiankanoon.org/doc/{doc_id}/",
+                decision_date=case.get("decision_date"),
+                decision_date_source=case.get("date_source"),
                 page=self._int_or_none(row.get("page", row.get("page_start"))),
                 section=row.get("section") or None,
                 text=text,

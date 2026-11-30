@@ -12,8 +12,44 @@
 #SBATCH --export=ALL
 
 set -eo pipefail
+
 module load mamba/latest
-cd "$HOME/legalai-Lora"
-source activate legalai-lora
+cd "${SLURM_SUBMIT_DIR:-$HOME/legalai-Lora}"
+
+# Match the known-good training job: create the pinned environment once,
+# then activate it so system Python/modules cannot shadow its packages.
+ENV_PREFIX="$HOME/.conda/envs/legalai-lora"
+if [[ ! -x "$ENV_PREFIX/bin/python" ]]; then
+    mamba env create --yes --file environment-sol-lora.yml
+fi
+ENV_PYTHON="$ENV_PREFIX/bin/python"
+if [[ ! -x "$ENV_PYTHON" ]]; then
+    echo "Mamba Python not found at $ENV_PYTHON" >&2
+    exit 1
+fi
 export PYTHONNOUSERSITE=1
-python -s -u scripts/generate_heldout.py
+
+echo "Job: ${SLURM_JOB_ID:-unknown}"
+echo "Host: $(hostname)"
+echo "Python executable: $ENV_PYTHON"
+"$ENV_PYTHON" --version
+nvidia-smi
+
+"$ENV_PYTHON" -s - <<'PY'
+import torch
+import torchvision
+import transformers
+import peft
+import accelerate
+print("PyTorch:", torch.__version__)
+print("Torch CUDA build:", torch.version.cuda)
+print("Torchvision:", torchvision.__version__)
+print("Transformers:", transformers.__version__)
+print("PEFT:", peft.__version__)
+print("CUDA available:", torch.cuda.is_available())
+if not torch.cuda.is_available():
+    raise SystemExit("CUDA is unavailable; refusing to start generation on CPU.")
+print("GPU:", torch.cuda.get_device_name(0))
+PY
+
+"$ENV_PYTHON" -s -u generate_heldout.py

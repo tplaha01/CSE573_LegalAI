@@ -1,3 +1,5 @@
+﻿> Historical validation record from November 6, 2026 for the metadata pipeline snapshot described below. It does not validate the current retrieval runtime, generated answers, or released corpus. Run the current checks documented in the repository README and capture `/health` for runtime evidence.
+
 # Validation record
 
 Validation date: November 6, 2026. Runtime: Python 3.12, pandas 2.2.3,

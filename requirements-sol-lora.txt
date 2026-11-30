@@ -1,0 +1,2 @@
+# Do not install this training environment with pip.
+# Use: mamba env create --yes --file environment-sol-lora.yml

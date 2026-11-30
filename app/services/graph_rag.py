@@ -1,4 +1,4 @@
-"""Citation-graph orchestration for evidence-aware retrieval.
+﻿"""Citation-graph orchestration for evidence-aware retrieval.
 
 The graph supplies discovery provenance only. A candidate is never promoted to
 RAG evidence merely because an edge exists.
@@ -21,7 +21,7 @@ class GraphRAGService:
         self.graph = graph
         self.hops = hops
 
-    def expand(self, passages: list[Passage]) -> list[GraphCandidate]:
+    def expand(self, passages: list[Passage], *, query_date: str | None = None, query_doc_id: str | None = None) -> list[GraphCandidate]:
         if self.graph is None or not passages:
             return []
 
@@ -32,7 +32,9 @@ class GraphRAGService:
             hops=self.hops,
             case_only=True,
             require_text=False,
-            exclude_ids=seeds,
+            as_of_date=query_date,
+            exclude_ids=seeds + ([str(query_doc_id)] if query_doc_id else []),
+            max_nodes=100,
         )
 
         by_doc: dict[str, dict] = {}
@@ -53,6 +55,7 @@ class GraphRAGService:
             candidates.append(GraphCandidate(
                 doc_id=doc_id,
                 case_name=raw.get("case_name") or raw.get("title") or None,
+                source_url=raw.get("url"),
                 relationship=raw.get("relationship", "CITES"),
                 source_seed_ids=sorted(seed_ids_by_doc[doc_id] or set(seeds)),
                 graph_distance=int(raw.get("hop", 1)),
