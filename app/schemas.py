@@ -62,6 +62,7 @@ class LegalQuery(BaseModel):
     evidence_query: str = ""
     statutes_query: str = ""
     question_query: str = ""
+    case_context_query: str = ""
     query_date: Optional[str] = None
     query_doc_id: Optional[str] = None
 
@@ -69,6 +70,7 @@ class LegalQuery(BaseModel):
 class Passage(BaseModel):
     chunk_id: str
     doc_id: str
+    citation_id: Optional[int] = None
 
     case_name: str
     source_url: Optional[str] = None
@@ -116,6 +118,26 @@ class PrecedentResult(BaseModel):
     passages: List[Passage] = []
 
 
+class ComparisonEvidence(BaseModel):
+    citation_id: int
+    quote: str
+
+
+class ComparisonField(BaseModel):
+    text: str
+    evidence: List[ComparisonEvidence] = Field(default_factory=list)
+
+
+class CaseComparison(BaseModel):
+    doc_id: str
+    case_name: str
+    material_facts: ComparisonField
+    outcome: ComparisonField
+    governing_point: ComparisonField
+    alignment_or_distinction: ComparisonField
+    limits: ComparisonField
+
+
 class GraphCandidate(BaseModel):
     """Citation-graph neighbor; an edge is discovery provenance, not proof of reliance."""
     doc_id: str
@@ -142,6 +164,7 @@ class CaseAnalysisResponse(BaseModel):
     retrieval_mode: str
     warnings: List[str] = Field(default_factory=list)
     court_comparison: Optional[str] = None
+    case_comparisons: List[CaseComparison] = Field(default_factory=list)
     generation_mode: str = "extractive"
     run_metadata: dict = Field(default_factory=dict)
     raw_model_output: Optional[str] = None

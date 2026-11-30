@@ -89,3 +89,28 @@ class HybridRetriever(Retriever):
         if self.full_text and hasattr(self.full_text, "retrieve_for_doc_ids"):
             result_sets.append(("Full-text BM25", self.full_text.retrieve_for_doc_ids(query, doc_ids, top_k_per_doc)))
         return self._fuse(result_sets, len(doc_ids))
+
+    def retrieve_case_context(self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 1) -> list[Passage]:
+        """Retrieve multiple distinct passages for already-ranked cases.
+
+        Prefer full judgment text for case facts and disposition; processed
+        chunks and dense passages are fallbacks when full text is unavailable.
+        """
+        gathered = []
+        for retriever in (self.full_text, self.lexical, self.dense):
+            if not retriever:
+                continue
+            if hasattr(retriever, "retrieve_case_context"):
+                gathered.extend(retriever.retrieve_case_context(query, doc_ids, top_k_per_doc))
+            elif hasattr(retriever, "retrieve_for_doc_ids"):
+                gathered.extend(retriever.retrieve_for_doc_ids(query, doc_ids, top_k_per_doc))
+        selected, seen_chunks, counts = [], set(), {}
+        for passage in gathered:
+            if passage.doc_id not in doc_ids or passage.chunk_id in seen_chunks:
+                continue
+            if counts.get(passage.doc_id, 0) >= top_k_per_doc:
+                continue
+            selected.append(passage)
+            seen_chunks.add(passage.chunk_id)
+            counts[passage.doc_id] = counts.get(passage.doc_id, 0) + 1
+        return selected

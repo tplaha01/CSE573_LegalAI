@@ -127,6 +127,9 @@ button span { margin-left: 10px; font-size: 18px; vertical-align: -1px; }
 .comparison-label { margin: 0 0 6px; color: #50627a; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .comparison-claim { margin: 0; color: #27364a; font-size: 14px; line-height: 1.6; }
 .case-comparison .alignment-quote { margin-bottom: 0; }
+.comparison-field { padding: 9px 0; border-top: 1px solid #e5e9ee; }
+.comparison-field > strong { color: #34465c; font-size: 12px; }
+.comparison-field > p { margin: 4px 0 0; color: #263548; line-height: 1.55; }
 .comparison-missing { margin: 14px 0 0; color: #68768a; font-size: 13px; font-style: italic; }
 .inline-citation { color: #315d88; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .inline-citation:hover { text-decoration: underline; }

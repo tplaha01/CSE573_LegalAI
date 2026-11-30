@@ -99,6 +99,31 @@ class RAGService:
                 already_retrieved.add(passage.doc_id)
             passages = sorted(passages, key=lambda item: item.combined_score or 0.0, reverse=True)[:request.top_k]
 
+        selected_doc_ids = {p.doc_id for p in passages}
+        if selected_doc_ids and hasattr(self.retriever, "retrieve_case_context"):
+            targeted_contexts = (
+                ("facts and procedural context", "material facts background procedural history pleadings evidence trial court findings possession parties"),
+                ("outcome and disposition", "court outcome judgment order decree appeal allowed dismissed affirmed reversed remanded relief findings"),
+            )
+            known_chunks = {p.chunk_id for p in passages}
+            for label, terms in targeted_contexts:
+                context_query = legal_query.model_copy(update={
+                    "full_query": f"{legal_query.full_query}\n{terms}".strip(),
+                    "facts_query": "", "issues_query": "", "arguments_query": "",
+                    "evidence_query": "", "statutes_query": "", "question_query": "",
+                    "case_context_query": f"{legal_query.case_context_query} {terms}".strip(),
+                })
+                candidates = self.retriever.retrieve_case_context(context_query, selected_doc_ids, top_k_per_doc=2)
+                already_by_case = set()
+                for candidate in candidates:
+                    if candidate.chunk_id in known_chunks or candidate.doc_id in already_by_case:
+                        continue
+                    passages.append(candidate.model_copy(update={
+                        "relevance_reasons": list(dict.fromkeys(candidate.relevance_reasons + [f"Retrieved for {label}"]))
+                    }))
+                    known_chunks.add(candidate.chunk_id)
+                    already_by_case.add(candidate.doc_id)
+
         if not passages:
 
             return CaseAnalysisResponse(
@@ -117,7 +142,7 @@ class RAGService:
                     "created_at_utc": created_at,
                     "adapter": "not-integrated",
                     "retrieval": retrieval_method,
-                    "retrieval_config": {"algorithm": "BM25", "k1": 1.2, "b": 0.75, "one_passage_per_case": True},
+                    "retrieval_config": {"algorithm": "BM25", "k1": 1.2, "b": 0.75, "primary_passages_per_case": 1, "targeted_context_passages_per_case": 2},
                     "corpus_kind": getattr(self.retriever, "corpus_kind", "unknown"),
                     "corpus_sha256": getattr(self.retriever, "corpus_sha256", None),
                     "query_date": query_request.query_date,
@@ -125,6 +150,7 @@ class RAGService:
                     "top_k": request.top_k,
                     "generation_mode": "none",
                     "claim_anchor_validation": "not-run",
+                    "comparison_field_validation": "not-run",
                     "human_support_review": "not-reviewed",
                 },
                 court_comparison=(
@@ -143,6 +169,9 @@ class RAGService:
             start=1,
         ):
 
+            passage = passage.model_copy(update={"citation_id": index})
+            passages[index - 1] = passage
+
             citations.append(
                 Citation(
                     citation_id=index,
@@ -156,39 +185,35 @@ class RAGService:
                 )
             )
 
-            precedents.append(
-                PrecedentResult(
+            existing = next((item for item in precedents if item.doc_id == passage.doc_id), None)
+            if existing:
+                existing.passages.append(passage)
+                existing.reasons = list(dict.fromkeys(existing.reasons + passage.relevance_reasons))
+            else:
+                precedents.append(PrecedentResult(
                     doc_id=passage.doc_id,
                     case_name=passage.case_name,
                     source_url=passage.source_url,
                     score=passage.combined_score,
                     reasons=passage.relevance_reasons,
                     passages=[passage],
-                )
-            )
+                ))
 
         analysis_lines = [
             "Retrieved evidence (extractive mode; no LLM-generated legal conclusion):",
             "",
         ]
 
-        for citation, precedent in zip(
-            citations,
-            precedents,
-        ):
-
-            reasons = ", ".join(
-                precedent.reasons
-            )
+        for citation in citations:
 
             analysis_lines.append(
                 f"[{citation.citation_id}] "
                 f"{citation.case_name}"
             )
 
-            if reasons:
+            if citation.chunk_id:
                 analysis_lines.append(
-                    f"Why relevant: {reasons}"
+                    f"Why relevant: {next((p.relevance_reasons for p in passages if p.chunk_id == citation.chunk_id), [])}"
                 )
 
             analysis_lines.append(
@@ -210,7 +235,15 @@ class RAGService:
         if request.use_llm and self.llm.available:
             try:
                 generated = self.llm.answer(
-                    legal_query.full_query,
+                    {
+                        "facts": query_request.facts,
+                        "legal_issues": query_request.legal_issues,
+                        "petitioner_arguments": query_request.petitioner_arguments,
+                        "respondent_arguments": query_request.respondent_arguments,
+                        "evidence": query_request.evidence,
+                        "statutes": query_request.statutes,
+                        "question": query_request.question,
+                    },
                     [p.model_dump() for p in passages],
                 )
                 analysis = generated.text
@@ -259,7 +292,8 @@ class RAGService:
                     "algorithm": retrieval_mode,
                     "rank_fusion": "reciprocal_rank_fusion" if self.retriever.__class__.__name__ == "HybridRetriever" else None,
                     "graph_expansion": bool(request.use_graph and self.graph_rag.graph is not None),
-                    "one_passage_per_case": True,
+                    "primary_passages_per_case": 1,
+                    "targeted_context_passages_per_case": 2,
                 },
                 "corpus_kind": getattr(self.retriever, "corpus_kind", "unknown"),
                 "corpus_sha256": getattr(self.retriever, "corpus_sha256", None),
@@ -268,11 +302,13 @@ class RAGService:
                 "top_k": request.top_k,
                 "generation_mode": generation_mode,
                 "claim_anchor_validation": claim_anchor_validation,
+                "comparison_field_validation": claim_anchor_validation,
                 "provider_metadata": provider_metadata,
                 "generation_failure": generation_failure,
                 "human_support_review": "not-reviewed",
             },
             raw_model_output=raw_model_output if request.include_raw_output else None,
+            case_comparisons=getattr(generated, "case_comparisons", []) if generation_mode == "llm" else [],
         )
 
     @staticmethod

@@ -69,6 +69,7 @@ class BM25Retriever(Retriever):
         indexes: Iterable[int] | None,
         top_k: int,
         doc_ids: set[str] | None = None,
+        max_per_case: int = 1,
     ) -> list[Passage]:
         query_terms = query_term_weights(query, mode=self.query_mode)
         if not query_terms:
@@ -94,7 +95,7 @@ class BM25Retriever(Retriever):
                 scores[index] = scores.get(index, 0.0) + score
 
         cutoff = date.fromisoformat(query.query_date) if query.query_date else None
-        best_by_case: dict[str, tuple[float, int]] = {}
+        ranked_by_case: dict[str, list[tuple[float, int]]] = {}
         for index, score in scores.items():
             if score <= 0:
                 continue
@@ -115,11 +116,12 @@ class BM25Retriever(Retriever):
             text = str(row.get("text", "")).strip()
             if not text:
                 continue
-            previous = best_by_case.get(doc_id)
-            if previous is None or (score, index) > previous:
-                best_by_case[doc_id] = (score, index)
+            ranked_by_case.setdefault(doc_id, []).append((score, index))
 
-        ranked_cases = sorted(best_by_case.items(), key=lambda item: item[1], reverse=True)
+        selected = []
+        for doc_id, ranked in ranked_by_case.items():
+            selected.extend((doc_id, pair) for pair in sorted(ranked, reverse=True)[:max(1, max_per_case)])
+        ranked_cases = sorted(selected, key=lambda item: item[1], reverse=True)
         results = []
         for doc_id, (score, index) in ranked_cases[:top_k]:
             row = self.rows[index]
@@ -148,10 +150,13 @@ class BM25Retriever(Retriever):
 
     def retrieve_for_doc_ids(self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 2) -> list[Passage]:
         indexes = [index for doc_id in doc_ids for index in self.case_indexes.get(doc_id, [])]
-        passages = self._retrieve_indexes(query, indexes, len(doc_ids) * top_k_per_doc, doc_ids)
+        passages = self._retrieve_indexes(query, indexes, len(doc_ids) * top_k_per_doc, doc_ids, max_per_case=top_k_per_doc)
         for passage in passages:
             passage.relevance_reasons.append("Retrieved after citation-graph expansion")
         return passages
+
+    def retrieve_case_context(self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 1) -> list[Passage]:
+        return self.retrieve_for_doc_ids(query, doc_ids, top_k_per_doc)
 
     @staticmethod
     def _int_or_none(value):

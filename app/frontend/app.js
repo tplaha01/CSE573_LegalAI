@@ -293,7 +293,7 @@ function renderResults(data, request) {
     }
     systemWarnings.textContent = notices.join(" ");
     systemWarnings.classList.toggle("hidden", notices.length === 0);
-    const comparisons = llmUsed ? parseComparisons(data.analysis || "") : new Map();
+    const comparisons = new Map((llmUsed && Array.isArray(data.case_comparisons) ? data.case_comparisons : []).map((item) => [String(item.doc_id), item]));
 
     precedents.replaceChildren();
     if (!items.length) {
@@ -302,7 +302,7 @@ function renderResults(data, request) {
         empty.innerHTML = "<strong>No matching passages found</strong>Try describing the property, legal issue, or procedural point with more specific terms.";
         precedents.appendChild(empty);
     } else {
-        items.forEach((item, index) => precedents.appendChild(createCaseCard(item, index, comparisons.get(index + 1))));
+        items.forEach((item, index) => precedents.appendChild(createCaseCard(item, index, comparisons.get(String(item.doc_id)))));
     }
 
     const meta = data.run_metadata || {};
@@ -324,7 +324,8 @@ function createCaseCard(item, index, comparison) {
     card.className = "case-card";
     card.id = `case-card-${index + 1}`;
 
-    const passage = Array.isArray(item.passages) ? item.passages[0] : null;
+    const passages = Array.isArray(item.passages) ? item.passages : [];
+    const passage = passages[0] || null;
     const header = document.createElement("div");
     header.className = "case-card-header";
 
@@ -368,15 +369,36 @@ function createCaseCard(item, index, comparison) {
         const label = document.createElement("p");
         label.className = "comparison-label";
         label.textContent = "Comparison to your query";
-        const claim = document.createElement("p");
-        claim.className = "comparison-claim";
-        claim.textContent = comparison.text;
-        section.append(label, claim);
-        if (comparison.quote) {
-            const quote = document.createElement("blockquote");
-            quote.className = "alignment-quote";
-            quote.textContent = `Retrieved passage: “${comparison.quote}”`;
-            section.appendChild(quote);
+        label.textContent = "Case comparison · passage-grounded draft";
+        section.appendChild(label);
+        const fieldLabels = [
+            ["material_facts", "Material facts"], ["outcome", "Outcome"],
+            ["governing_point", "Governing point"], ["alignment_or_distinction", "Alignment or distinction"],
+            ["limits", "Limits of comparison"],
+        ];
+        for (const [key, fieldLabel] of fieldLabels) {
+            const value = comparison[key];
+            if (!value) continue;
+            const row = document.createElement("div");
+            row.className = "comparison-field";
+            const heading = document.createElement("strong");
+            heading.textContent = fieldLabel;
+            const text = document.createElement("p");
+            text.textContent = value.text;
+            row.append(heading, text);
+            for (const anchor of (Array.isArray(value.evidence) ? value.evidence : [])) {
+                const evidence = document.createElement("blockquote");
+                evidence.className = "alignment-quote";
+                evidence.append(document.createTextNode(`“${anchor.quote}” `));
+                const link = document.createElement("a");
+                link.className = "inline-citation";
+                link.href = `#source-passage-${anchor.citation_id}`;
+                link.textContent = `[${anchor.citation_id}]`;
+                link.setAttribute("aria-label", `View supporting passage ${anchor.citation_id}`);
+                evidence.appendChild(link);
+                row.appendChild(evidence);
+            }
+            section.appendChild(row);
         }
         card.appendChild(section);
     } else if (document.body.dataset.llmUsed === "true") {
@@ -386,14 +408,17 @@ function createCaseCard(item, index, comparison) {
         card.appendChild(note);
     }
 
-    if (passage && passage.text) {
+    for (const sourcePassage of passages) {
+        if (!sourcePassage.text) continue;
         const disclosure = document.createElement("details");
         disclosure.className = "passage-details";
+        disclosure.id = `source-passage-${sourcePassage.citation_id}`;
         const summary = document.createElement("summary");
-        summary.textContent = "View matching passage";
+        const reason = (sourcePassage.relevance_reasons || []).find((entry) => entry.startsWith("Retrieved for "));
+        summary.textContent = reason ? `View ${reason.toLowerCase()} passage [${sourcePassage.citation_id}]` : `View matching passage [${sourcePassage.citation_id}]`;
         const text = document.createElement("div");
         text.className = "passage-text";
-        text.textContent = passage.text;
+        text.textContent = sourcePassage.text;
         disclosure.append(summary, text);
         card.appendChild(disclosure);
     }

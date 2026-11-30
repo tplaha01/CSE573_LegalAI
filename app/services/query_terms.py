@@ -26,6 +26,7 @@ FIELD_WEIGHTS = (
     ("facts_query", 1.25),
     ("arguments_query", 1.0),
     ("question_query", 0.75),
+    ("case_context_query", 1.5),
 )
 
 

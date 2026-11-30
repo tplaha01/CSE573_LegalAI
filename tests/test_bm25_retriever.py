@@ -47,6 +47,14 @@ class BM25RetrieverTests(unittest.TestCase):
         )
         self.assertEqual({passage.doc_id for passage in results}, {"2", "3"})
 
+    def test_targeted_context_returns_multiple_passages_per_case(self):
+        results = self.retriever.retrieve_case_context(
+            LegalQuery(full_query="adverse possession owner"), {"1"}, top_k_per_doc=2
+        )
+        self.assertEqual({passage.doc_id for passage in results}, {"1"})
+        self.assertEqual(len(results), 2)
+        self.assertEqual({passage.chunk_id for passage in results}, {"1-a", "1-b"})
+
 
 if __name__ == "__main__":
     unittest.main()

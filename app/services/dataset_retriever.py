@@ -314,7 +314,7 @@ class DatasetRetriever(Retriever):
                 self.postings[term].append((index, count))
         self.average_length = sum(self.lengths) / max(1, len(self.lengths))
 
-    def _retrieve(self, query: LegalQuery, top_k: int = 5, doc_ids: set[str] | None = None) -> list[Passage]:
+    def _retrieve(self, query: LegalQuery, top_k: int = 5, doc_ids: set[str] | None = None, max_per_case: int = 1) -> list[Passage]:
         terms = query_term_weights(query, mode=self.query_mode)
         scores = defaultdict(float)
         matched_terms = defaultdict(list)
@@ -349,19 +349,19 @@ class DatasetRetriever(Retriever):
                 length = self.lengths[index]
                 denom = tf + 1.2 * (1 - 0.75 + 0.75 * length / max(1, self.average_length))
                 scores[index] += query_weight * idf * tf * 2.2 / denom
-        # Keep the best evidence passage per case before ranking cases. This
-        # avoids sorting a potentially large set of matching chunks when the
-        # UI only displays a handful of decisions.
-        best_by_case = {}
+        # Primary retrieval selects one best passage per case. Targeted
+        # context retrieval can request several distinct passages per case.
+        ranked_by_case = defaultdict(list)
         for index, score in scores.items():
             passage = self.passages[index]
             if score <= 0:
                 continue
-            previous = best_by_case.get(passage.doc_id)
-            if previous is None or score > previous[0]:
-                best_by_case[passage.doc_id] = (score, index)
+            ranked_by_case[passage.doc_id].append((score, index))
 
-        ranked_cases = sorted(best_by_case.values(), key=lambda item: item[0], reverse=True)
+        selected = []
+        for doc_id, ranked in ranked_by_case.items():
+            selected.extend(sorted(ranked, key=lambda item: item[0], reverse=True)[:max(1, max_per_case)])
+        ranked_cases = sorted(selected, key=lambda item: item[0], reverse=True)
         output = []
         for score, index in ranked_cases[:top_k]:
             passage = self.passages[index]
@@ -381,7 +381,10 @@ class DatasetRetriever(Retriever):
         return self._retrieve(query, top_k)
 
     def retrieve_for_doc_ids(self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 1) -> list[Passage]:
-        return self._retrieve(query, max(1, len(doc_ids) * top_k_per_doc), doc_ids)
+        return self._retrieve(query, max(1, len(doc_ids) * top_k_per_doc), doc_ids, max_per_case=top_k_per_doc)
+
+    def retrieve_case_context(self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 1) -> list[Passage]:
+        return self.retrieve_for_doc_ids(query, doc_ids, top_k_per_doc)
 
 
 def configured_retriever():

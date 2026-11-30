@@ -72,6 +72,7 @@ class LegalQueryBuilder:
             evidence_query=evidence,
             statutes_query=statutes,
             question_query=question,
+            case_context_query=" ".join(part for part in (facts, issues, petitioner, respondent) if part),
             query_date=request.query_date,
             query_doc_id=request.query_doc_id,
         )
