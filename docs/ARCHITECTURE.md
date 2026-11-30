@@ -17,7 +17,7 @@
 
 The offline pipeline in `src/agentic_law_data/` produces normalized case records, extracted page text, chunks and sentences with provenance, split/benchmark artifacts, and graph exports. Indian Kanoon document IDs are preserved as strings. Citation direction is citing case to cited resource; `cited_by` observations are reversed during graph construction. Resources that are not known cases remain typed as external/uncertain references.
 
-The app can load the runtime artifact bundle from `data/processed/`, `vector_store/`, and an optional full-text CSV configured by `LEGAL_AI_CORPUS_FILE`. `GET /health` describes components that loaded in this process. Missing dense dependencies or artifacts should be reported and lead to the documented lexical fallback; missing all real corpora must not activate mock retrieval unless explicitly enabled for development.
+The app can load the runtime artifact bundle from `data/processed/`, `vector_store/`, and an optional full-text CSV configured by `LEGAL_AI_CORPUS_FILE`. `GET /health` describes components that loaded in this process. Missing dense dependencies or artifacts should be reported and lead to the documented lexical fallback. Startup fails when no real corpus is available.
 
 ## Component boundary and evidence
 

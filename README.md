@@ -30,7 +30,7 @@ Copy-Item .env.example .env
 .venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. The release bundle is large and intentionally not committed to Git. If it is unavailable, the API requires configured retrieval corpus/index artifacts and will not silently substitute mock data. For a lexical-only run, provide the processed chunks or a full-text CSV and set `LEGAL_AI_ENABLE_DENSE=false`.
+Open <http://127.0.0.1:8000>. The release bundle is large and intentionally not committed to Git. If it is unavailable, the API requires a configured real retrieval corpus; startup fails when no corpus is available. For a lexical-only run, provide the processed chunks or a full-text CSV and set `LEGAL_AI_ENABLE_DENSE=false`.
 
 The full-text fallback is optional. Set `LEGAL_AI_CORPUS_FILE` to an absolute or repository-relative CSV path, or to an approved JSONL only when `LEGAL_AI_ALLOW_ANNOTATION_CORPUS=true`. The default `.env.example` leaves this unset to avoid a machine-specific path. Keep `.env`, credentials, datasets, model weights, and generated indexes out of Git.
 

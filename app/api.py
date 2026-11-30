@@ -18,7 +18,6 @@ from app.services.citation_validator import (
     validate_citations,
 )
 
-from app.services.mock_retriever import MockRetriever
 from app.services.dataset_retriever import configured_retriever
 from app.services.bm25_retriever import BM25Retriever
 from app.services.dense_retriever import DenseRetriever
@@ -93,10 +92,7 @@ def _build_runtime_services():
     graph_rag_service = GraphRAGService(graph)
 
     if active_retriever is None:
-        allow_mock = os.getenv("LEGAL_AI_ALLOW_MOCK_RETRIEVER", "false").strip().lower() in {"1", "true", "yes"}
-        if not allow_mock:
-            raise RuntimeError("No judgment corpus or processed retrieval artifacts were loaded.")
-        active_retriever = MockRetriever()
+        raise RuntimeError("No judgment corpus or processed retrieval artifacts were loaded.")
     return active_retriever, graph_rag_service, component_errors
 
 
@@ -151,7 +147,7 @@ def health():
         "status": "ok",
         "version": "0.2.0",
         "retrieval": getattr(retriever, "retrieval_mode", retriever.__class__.__name__.replace("Retriever", "").lower()),
-        "corpus_kind": getattr(retriever, "corpus_kind", "mock"),
+        "corpus_kind": getattr(retriever, "corpus_kind", "judgment_corpus"),
         "corpus_source": Path(getattr(retriever, "source_path", "")).name if getattr(retriever, "source_path", None) else None,
         "corpus_passages": (
             len(getattr(retriever, "passages", getattr(retriever, "rows", [])))

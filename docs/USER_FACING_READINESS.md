@@ -16,7 +16,7 @@ The current preparation scripts follow this boundary: `prepare_lora_data.py` put
 
 ## Readiness gates
 
-1. **Verified corpus:** Serve only a configured judgment corpus with stable case and passage identifiers. Mock precedent data is allowed only through an explicit development setting.
+1. **Verified corpus:** Serve only a configured judgment corpus with stable case and passage identifiers. The app must not serve synthetic precedent data.
 2. **Temporal eligibility:** Validate query dates, exclude the query case, and exclude cases that cannot be shown to predate the query date.
 3. **No answer leakage:** Build query input from user material and party-attributed arguments. Keep court findings and outcomes out of generation input. Enable court-comparison output only in an isolated evaluation setting.
 4. **Claim-level evidence anchors:** Every generated claim must cite one or more retrieved passages and include an excerpt present in the cited passage. Reject malformed responses and fall back to retrieved evidence only.
@@ -29,7 +29,7 @@ The current preparation scripts follow this boundary: `prepare_lora_data.py` put
 - The local `case_years_with_text.csv` audit found 6,954 rows, 6,954 unique document IDs, and 6,954 records with at least 40 characters of extracted judgment text. This establishes text coverage for that snapshot, not page-level provenance, source-date correctness, or legal accuracy.
 - The application loaded that CSV in a runtime smoke check and built 228,442 passages for 6,954 cases. All passages received a source-document URL. A sample extractive retrieval returned five linked judgments. The initial runtime check exposed and fixed CSV's default 128 KiB field-size limit.
 - A full date audit found 10 conflicting records: nine title/header disagreements, with one of those also conflicting with the corpus year. Those records now have no eligible date and are excluded from time-bounded retrieval. The other 6,944 cases have consistent parsed dates; this includes 640 year-only dates, which remain conservatively ineligible for queries in the same year.
-- The query-builder and mock-retriever unit tests passed, and a request-level check confirmed that AI drafting is off by default. The configured remote model endpoint has not been exercised or legally evaluated.
+- The query-builder and retriever unit tests passed, and a request-level check confirmed that AI drafting is off by default. The configured remote model endpoint has not been exercised or legally evaluated.
 - Passage records now retain corpus decision-date/year metadata when available; date-eligible retrieval still depends on validating the export's date fields and title parsing against source judgments. Unknown dates are excluded for time-bounded searches.
 - The issue-only LoRA is not integrated into the application and is not trained for full legal analysis.
 - Its latest held-out run produced 30/73 schema-valid outputs; 43/73 hit the 512-token limit. A preliminary comparison of the 30 valid outputs found 11 partial alignments and 19 material mismatches or contradictions against silver references. This is diagnostic, not a legal-accuracy score.
@@ -47,7 +47,7 @@ The current preparation scripts follow this boundary: `prepare_lora_data.py` put
 - Prefer full judgment text over annotated-section JSONL; chunk source text and provide a source-document link.
 - Display generated output as unverified research leads, with a visible reminder that quote presence does not establish legal support.
 - The user interface requests AI comparison notes on each search. Queries and retrieved passages are sent to the configured LLM endpoint when available; use only public or synthetic research inputs.
-- Hide held-out court reasoning by default and disable mock retrieval unless explicitly enabled for development.
+- Hide held-out court reasoning by default and require real corpus artifacts for app startup.
 - Attach a run ID and capture model, prompt version, token cap, retrieval mode, query date, corpus hash, generated-output validation, and citation-metadata validation to each response. Raw provider output is returned only when explicitly requested for evaluation.
 
 These safeguards reduce avoidable failure modes. They do not establish that cited passages support the generated legal propositions or that the system is ready for legal reliance.
