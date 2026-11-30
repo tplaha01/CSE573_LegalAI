@@ -1,0 +1,9 @@
+Install Local Ollama
+python generate_ollama_queries.py -m {ollama_model:llama3.1} -n {number of queries}
+
+python eval_deep_learning -k {list top rank k}
+
+Cons - 
+LLM only sees isolated paragraph  and write a question based on that paragraph
+Single-Chunk Ground Truth - It only pairs single ground truth however we can manually add more
+LLM Limitation - LLM can only create narrow questions 
