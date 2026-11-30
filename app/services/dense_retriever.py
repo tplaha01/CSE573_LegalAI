@@ -107,11 +107,18 @@ class DenseRetriever(Retriever):
     def retrieve(self, query: LegalQuery, top_k: int = 5) -> list[Passage]:
         if not query.full_query.strip():
             return []
-        # Search the full compact index before temporal filtering so recent or
-        # undated cases cannot crowd out eligible older cases.
-        scores, ids = self._index.search(self._embed(query.full_query), self._index.ntotal)
-        results = self._passages_from_search(scores[0], ids[0], query)
-        return results[:top_k]
+        # Start with a bounded candidate pool. Widen it only if temporal
+        # filtering or duplicate chunks leave too few eligible cases.
+        vector = self._embed(query.full_query)
+        limit = self._index.ntotal
+        candidate_count = min(limit, max(64, top_k * 20))
+        while candidate_count:
+            scores, ids = self._index.search(vector, candidate_count)
+            results = self._passages_from_search(scores[0], ids[0], query)
+            if len(results) >= top_k or candidate_count == limit:
+                return results[:top_k]
+            candidate_count = min(limit, candidate_count * 2)
+        return []
 
     def retrieve_for_doc_ids(
         self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 2
@@ -119,19 +126,19 @@ class DenseRetriever(Retriever):
         """Retrieve query-relevant passages restricted to graph candidates."""
         if not query.full_query.strip() or not doc_ids:
             return []
-        scores, ids = self._index.search(self._embed(query.full_query), self._index.ntotal)
-        passages = self._passages_from_search(scores[0], ids[0], query)
-        counts: dict[str, int] = {}
-        selected = []
-        for passage in passages:
-            if passage.doc_id not in doc_ids:
-                continue
-            if counts.get(passage.doc_id, 0) >= top_k_per_doc:
-                continue
-            counts[passage.doc_id] = counts.get(passage.doc_id, 0) + 1
-            passage.relevance_reasons.append("Retrieved after citation-graph expansion")
-            selected.append(passage)
-        return selected
+        vector = self._embed(query.full_query)
+        limit = self._index.ntotal
+        candidate_count = min(limit, max(128, len(doc_ids) * top_k_per_doc * 20))
+        while candidate_count:
+            scores, ids = self._index.search(vector, candidate_count)
+            passages = self._passages_from_search(scores[0], ids[0], query)
+            selected = [p for p in passages if p.doc_id in doc_ids]
+            if len(selected) >= len(doc_ids) * top_k_per_doc or candidate_count == limit:
+                for passage in selected:
+                    passage.relevance_reasons.append("Retrieved after citation-graph expansion")
+                return selected
+            candidate_count = min(limit, candidate_count * 2)
+        return []
 
     def _passages_from_search(self, scores, ids, query: LegalQuery) -> list[Passage]:
         results = []

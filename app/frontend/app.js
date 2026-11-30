@@ -84,6 +84,7 @@ form.addEventListener("submit", async (event) => {
         }
         renderResults(data, request);
         results.classList.remove("hidden");
+        results.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
         showError(error.message || "The search could not be completed. Please try again.");
     } finally {
