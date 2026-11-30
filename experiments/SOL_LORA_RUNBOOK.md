@@ -4,7 +4,7 @@ This pilot fine-tunes Qwen3-8B with LoRA on party-attributed arguments and TA-ge
 
 ## Copy files into Sol
 
-Upload `lora_data.zip`, `scripts/train_lora.py`, `scripts/train_lora.slurm`, and `environment-sol-lora.yml` into `~/legalai-Lora` using the Sol Web Portal Files view. Extract the archive there. `requirements-sol-lora.txt` is retained as a warning not to use pip for this environment; the batch setup uses the Mamba YAML instead.
+Upload `lora_data.zip`, `scripts/train_lora.py`, `scripts/train_lora.slurm`, and `environment-sol-lora.yml` into `~/legalai-Lora` using the Sol Web Portal Files view. Extract the archive there. Use the Mamba environment file for this cluster workflow; do not install its CUDA stack from pip requirements.
 
 ## Prepare environment on Sol
 

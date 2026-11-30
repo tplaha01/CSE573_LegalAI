@@ -1,103 +1,118 @@
 # Legal AI
 
-Legal AI is an evidence-grounded case research application for exploring potentially comparable Indian Supreme Court land and property decisions. It combines lexical and semantic retrieval, optional citation-graph expansion, and cited case-comparison generation. It is an academic software engineering deliverable and research tool; it does not replace legal research or professional judgment.
+Legal AI is a research application for finding and comparing potentially relevant Indian Supreme Court decisions about land and property. It combines lexical retrieval, an optional dense retriever, citation-graph expansion, and evidence-linked answer generation.
 
-## What is integrated
+The project is an academic research tool. Its output needs review against the source judgments and does not establish legal correctness or replace professional advice.
 
-| Component | Current implementation | Runtime status |
-|---|---|---|
-| Dataset pipeline | Case normalization, judgment text extraction and chunking, provenance, temporal splits, citation/reference graph, and validation in `src/agentic_law_data/` and the pipeline entry points | Source included; corpus and runtime artifacts are fetched/generated separately |
-| Lexical retrieval | BM25 over processed chunks and a full-text judgment CSV fallback | Loaded when the corresponding corpus files are configured |
-| Dense retrieval | InLegalBERT embeddings indexed with FAISS; query length follows the index manifest | Loaded when index, metadata, model, and optional dependencies are available |
-| Hybrid retrieval | Reciprocal-rank fusion across available BM25 and dense sources; query-field weighting and per-case result handling | Used when multiple sources load |
-| Citation graph | Bounded graph expansion from reported citation/reference links | Loaded when the processed graph is present; edges indicate reported references, not judicial reliance |
-| Research answer | Existing configured OpenAI-compatible model path (default model name `qwen38-27b`) generates comparisons grounded in retrieved passages, with validation and extractive fallback | Requires endpoint credentials and is reported by `/health`; configure only for approved, non-confidential inputs |
-| Issue extraction | Separate optional Qwen3-8B plus LoRA provider seam, constrained to party arguments | Disabled until adapter weights and a compatible provider/runtime are supplied; it is not the research-answer model |
-| Rhetorical-role classification | TF-IDF/SVM and CRF training code in `models/classical_model_bm25.py` | Training code only; no trained classifier artifact or app inference path is included |
+## What the app does
 
-The application reports its actual loaded retrieval and generation configuration at `GET /health`. A configured model name is not evidence of model quality. The citation validator checks citation/quote presence and output structure; it does not establish legal entailment, correctness, or current treatment of a decision.
+- Searches a configured judgment corpus with BM25. It can use a processed-chunk corpus, a full-text CSV, or both.
+- Optionally adds InLegalBERT/FAISS dense retrieval and combines available retrievers with reciprocal-rank fusion.
+- Optionally expands candidates through a graph of reported citations and mentions. A graph edge does not prove judicial reliance.
+- Returns case comparisons grounded in retrieved passages. When configured, an OpenAI-compatible model drafts the comparison; otherwise, the app returns extractive evidence.
+- Validates citation identifiers and quoted excerpts. These checks do not prove that a source entails a legal claim.
 
-## Quick start
+The app requires a real judgment corpus and stops during startup if none is available. It does not serve synthetic precedent data.
 
-Use Python 3.13 for the application runtime. Install the base and retrieval dependencies, then place the release runtime bundle in the repository root (or configure artifact paths explicitly):
+## Run the app
+
+Use Python 3.13. Install the base dependencies, copy the environment template, and set `LEGAL_AI_CORPUS_FILE` to a local full-text CSV. Use an absolute path; forward slashes work on Windows.
 
 ```powershell
 py -3.13 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-retrieval.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
-# Download and unpack the `runtime-artifacts.tar.gz` asset from the repository's
-# `legalai-runtime-2026-11-29` GitHub release into this repository root.
+```
+
+Edit `.env` and set a path such as:
+
+```dotenv
+LEGAL_AI_CORPUS_FILE=C:/datasets/case_years_with_text.csv
+LEGAL_AI_ENABLE_DENSE=false
+```
+
+Then start the API:
+
+```powershell
 .venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. The release bundle is large and intentionally not committed to Git. If it is unavailable, the API requires a configured real retrieval corpus; startup fails when no corpus is available. For a lexical-only run, provide the processed chunks or a full-text CSV and set `LEGAL_AI_ENABLE_DENSE=false`.
+Open <http://127.0.0.1:8000>. Check <http://127.0.0.1:8000/health> to see which corpus and retrieval components loaded. The startup process builds the lexical index, so its first launch can take time for a large corpus.
 
-The full-text fallback is optional. Set `LEGAL_AI_CORPUS_FILE` to an absolute or repository-relative CSV path, or to an approved JSONL only when `LEGAL_AI_ALLOW_ANNOTATION_CORPUS=true`. The default `.env.example` leaves this unset to avoid a machine-specific path. Keep `.env`, credentials, datasets, model weights, and generated indexes out of Git.
+### Runtime configuration
 
-### Model configuration
+| Setting | Purpose |
+| --- | --- |
+| `LEGAL_AI_CORPUS_FILE` | Full-text CSV path. The app can also use approved annotation JSONL when `LEGAL_AI_ALLOW_ANNOTATION_CORPUS=true`. |
+| `LEGALAI_CHUNKS`, `LEGALAI_CASES` | Processed chunk and case files for BM25 retrieval. |
+| `LEGALAI_DENSE_INDEX`, `LEGALAI_DENSE_METADATA`, `LEGALAI_DENSE_MODEL` | Dense index, passage metadata, and local model paths. |
+| `LEGAL_AI_ENABLE_DENSE` | Enable or disable dense retrieval. Set to `false` for a lexical-only run. |
+| `LEGALAI_GRAPH_DIR` | Processed citation/reference graph directory. |
+| `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `LEGAL_AI_LLM_MODEL` | Optional full-answer model configuration. Leave credentials out of Git. |
 
-Set `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `LEGAL_AI_LLM_MODEL` in `.env` for the full-answer model. The supplied example uses `qwen38-27b`; this stays independent from the Qwen3-8B issue adapter. Without a configured endpoint, the app returns extractive evidence output. Do not submit confidential case material to a hosted model endpoint.
+See [`.env.example`](.env.example) for the complete set of options. A configured model name does not mean the endpoint is reachable or that its output is accurate. Use only approved public or synthetic query material with hosted endpoints; do not submit confidential case information.
 
-The issue-extraction adapter is deliberately disabled by default. See [`docs/ISSUE_EXTRACTION_SETUP.md`](docs/ISSUE_EXTRACTION_SETUP.md) for the required base revision, adapter revision/weights, provider, and validation contract. Its output is a user-reviewed list of suggested issues only.
+## Data pipeline
 
-## Build the data pipeline
+The pipeline in `src/agentic_law_data/` normalizes case metadata, extracts judgment text from PDFs, creates passage chunks, builds citation/reference graphs, and emits split and benchmark artifacts. Keep source data read-only, preserve document IDs as strings, and keep PDFs and generated artifacts out of Git.
 
-Place the approved source metadata/citation inputs under `data/raw/`; keep judgment PDFs outside Git. Run the pipeline with a local PDF directory and, where needed, an explicit PDF manifest:
+Install the development dependencies and run the pipeline with local source files and a PDF directory:
 
 ```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .venv\Scripts\python.exe run_pipeline.py --raw-dir data/raw --out-dir data/processed --pdf-root "D:\datasets\supreme_court_judgments"
 .venv\Scripts\python.exe validate_outputs.py
 ```
 
-Review the emitted quality report, split manifest, and benchmark query set before building model artifacts or reporting results. Keep document identifiers as strings, preserve source provenance, split by case, and apply strict historical eligibility. Citation edges are incomplete silver relevance labels; uncited cases are not necessarily irrelevant. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+Review the quality report, split manifest, and benchmark queries before using generated artifacts. Citation-derived relevance labels are incomplete silver labels; uncited cases are not necessarily irrelevant.
 
-## Build retrieval artifacts
+## Optional components
 
-The processed-chunk BM25 retriever builds from the data pipeline output at app startup. To build the dense InLegalBERT index, install `requirements-retrieval.txt` and run:
+**Dense retrieval:** Install `requirements-retrieval.txt`, then build an InLegalBERT index:
 
 ```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-retrieval.txt
 .venv\Scripts\python.exe models/deep_learning.py --chunks data/processed/chunks.jsonl --output-dir vector_store --max-length 64
 ```
 
-Use the released index and its manifest together when possible. The manifest records index parameters such as tokenizer maximum length; query encoding must match the index. Do not replace a release artifact with a locally rebuilt index without recording its source data hash, model revision, and build configuration.
+Serve an index with its matching manifest, model, and metadata. The manifest records tokenizer settings used by the query encoder.
 
-## Classification status
+**Issue extraction:** A separate Qwen3-8B LoRA provider seam is disabled until compatible adapter weights and an inference runtime are configured. It suggests issues from party arguments only and is not the answer-generation model. See [issue extraction setup](docs/ISSUE_EXTRACTION_SETUP.md).
 
-`models/classical_model_bm25.py` contains the current TF-IDF/LinearSVC and CRF training pipeline plus BM25 index construction. Install its optional dependencies from `requirements-classification.txt` only when running training. The code expects processed sentence records and a case-level split manifest. Its rhetorical-role labels are section-derived silver labels and require review. No trained classifier artifact is committed, and the app does not currently call this classifier; therefore classification predictions are not part of the running product or its legal analysis.
+**Rhetorical-role classification:** Training code is in `models/classical_model_bm25.py`; install `requirements-classification.txt` only for that workflow. The current silver labels need review, and there is no classifier inference path in the app.
 
-## Evaluation and submission evidence
+**Neo4j:** The offline citation graph works without Neo4j. See [`neo4j/README.md`](neo4j/README.md) for the optional local visualization.
 
-Follow [`experiments/MODEL_EVALUATION_PROTOCOL.md`](experiments/MODEL_EVALUATION_PROTOCOL.md). Report separate evidence for:
+## Evaluation
 
-- Data coverage, provenance, temporal eligibility, and pipeline validation.
-- Retrieval quality (for example Recall@K, MRR, nDCG@K) against a frozen, independently reviewed gold set, alongside the limitations of citation-derived silver labels.
-- Classification only if reviewed labels and a trained artifact exist; report macro-F1 and class-level results separately.
-- Citation validity, source passage support, and legal-analysis quality as separate measures. Quote matching alone is not support.
-- End-to-end behavior, unavailable-component fallbacks, and qualitative errors.
+Keep data quality, retrieval, issue extraction, generated-answer support, and end-to-end behavior as separate evaluations. Use independently reviewed labels for final claims and report uncertainty and annotation coverage.
 
-Do not use locked test queries or reviewer materials for model tuning. Do not present diagnostic silver-set results as final evidence. Existing exploratory results and annotation materials are stored under `experiments/`; consult their status and provenance before citing them.
+- [Current metrics scorecard](experiments/CURRENT_ALL_METRICS_SCORECARD.md) summarizes existing diagnostics and their limits.
+- [Model evaluation protocol](experiments/MODEL_EVALUATION_PROTOCOL.md) describes task-specific evaluation and review requirements.
+- [Retrieval annotation guide](experiments/RETRIEVAL_GOLD_ANNOTATION_GUIDE.md) explains how to create independent relevance judgments.
+- [Reproducibility guide](docs/REPRODUCIBILITY.md) lists the run and artifact information to preserve.
+- [Readiness status and review workflow](docs/USER_FACING_READINESS.md) records current app safeguards and remaining evidence gaps.
+
+Do not tune on locked test queries or reviewer materials. Citation presence and quote matching are mechanical checks, not proof of legal support.
 
 ## Checks
-
-Run the repository checks after installing the corresponding dependencies:
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests -v
 git diff --check
 ```
 
-The tests validate software behavior and data contracts. They do not demonstrate legal accuracy, effectiveness, or suitability for unsupervised use.
+These checks cover code behavior and data contracts. They do not establish legal accuracy or suitability for unsupervised use.
 
-## Repository layout
+## Repository map
 
-```text
-app/                 FastAPI service, retrieval/RAG services, and web UI
-src/agentic_law_data/ Dataset normalization, text, graph, and benchmark pipeline
-models/              Current BM25/CRF/SVM training and InLegalBERT index builder
-scripts/              Pipeline, validation, artifact, and evaluation entry points
-data/                Local source and generated data (ignored by Git)
-vector_store/        Local dense indexes and metadata (ignored by Git)
-docs/                Architecture, setup, validation, and handoff notes
-experiments/          Evaluation protocols, annotation guidance, and diagnostics
-tests/               Pipeline and app component tests
-```
+| Path | Contents |
+| --- | --- |
+| `app/` | FastAPI service, retrieval and answer services, and browser UI |
+| `src/agentic_law_data/` | Dataset normalization, PDF text processing, graph construction, and benchmark generation |
+| `models/` | Dense index builder and classification training code |
+| `scripts/` | Data preparation, evaluation, and review tools |
+| `docs/` | Architecture, reproducibility, readiness, and optional issue-extraction setup |
+| `experiments/` | Evaluation protocols, annotation guides, scorecards, and diagnostics |
+| `tests/` | Unit and integration tests |
+| `data/`, `vector_store/` | Local source/generated datasets and retrieval indexes; ignored by Git |

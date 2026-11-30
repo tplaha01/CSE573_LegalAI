@@ -36,3 +36,11 @@ experiments/**/locked*queries*.jsonl
 experiments/**/*reviewer*.jsonl
 experiments/**/*.adjudication.jsonl
 experiments/**/*run*.jsonl
+
+# Retired handoff notes and superseded snapshots
+/HANDOFF.md
+/PROJECT_PLAN.md
+/docs/HANDOFF.md
+/docs/IMPLEMENTATION_REPORT.md
+/docs/VALIDATION.md
+/requirements-sol-lora.txt
