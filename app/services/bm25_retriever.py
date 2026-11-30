@@ -29,12 +29,22 @@ class BM25Retriever(Retriever):
             raise ValueError(f"Processed chunks are empty: {self.chunks_path}")
         self.cases = self._read_cases(Path(cases_path) if cases_path else None)
         self.query_mode = query_mode
-        self.documents = [self._tokens(row.get("text", "")) for row in self.rows]
-        self.lengths = [len(document) for document in self.documents]
-        self.avgdl = sum(self.lengths) / max(len(self.lengths), 1)
+        self.lengths = []
         self.doc_frequency = Counter()
-        for document in self.documents:
-            self.doc_frequency.update(set(document))
+        self.postings: dict[str, list[tuple[int, int]]] = {}
+        self.row_doc_ids = []
+        self.case_indexes: dict[str, list[int]] = {}
+        for index, row in enumerate(self.rows):
+            counts = Counter(self._tokens(row.get("text", "")))
+            self.lengths.append(sum(counts.values()))
+            self.doc_frequency.update(counts.keys())
+            for token, frequency in counts.items():
+                self.postings.setdefault(token, []).append((index, frequency))
+            doc_id = str(row.get("doc_id", ""))
+            self.row_doc_ids.append(doc_id)
+            if doc_id:
+                self.case_indexes.setdefault(doc_id, []).append(index)
+        self.avgdl = sum(self.lengths) / max(len(self.lengths), 1)
         self.k1 = 1.5
         self.b = 0.75
 
@@ -53,37 +63,45 @@ class BM25Retriever(Retriever):
     def _tokens(text: str) -> list[str]:
         return TOKEN.findall(str(text).lower())
 
-    def _score(self, query_terms: dict[str, float], index: int) -> float:
-        document = self.documents[index]
-        counts = Counter(document)
-        score = 0.0
-        for token, query_weight in query_terms.items():
-            frequency = counts.get(token, 0)
-            if not frequency:
-                continue
-            df = self.doc_frequency.get(token, 0)
-            idf = math.log(1 + (len(self.documents) - df + 0.5) / (df + 0.5))
-            normalization = 1 - self.b + self.b * self.lengths[index] / max(self.avgdl, 1)
-            score += query_weight * idf * frequency * (self.k1 + 1) / (frequency + self.k1 * normalization)
-        return score
-
-    def _retrieve_indexes(self, query: LegalQuery, indexes: Iterable[int], top_k: int) -> list[Passage]:
+    def _retrieve_indexes(
+        self,
+        query: LegalQuery,
+        indexes: Iterable[int] | None,
+        top_k: int,
+        doc_ids: set[str] | None = None,
+    ) -> list[Passage]:
         query_terms = query_term_weights(query, mode=self.query_mode)
         if not query_terms:
             return []
-        ranked = sorted(((self._score(query_terms, i), i) for i in indexes), reverse=True)
+        allowed_indexes = set(indexes) if indexes is not None else None
+        scores: dict[int, float] = {}
+        total = len(self.rows)
+        for token, query_weight in query_terms.items():
+            postings = self.postings.get(token)
+            if not postings:
+                continue
+            df = self.doc_frequency[token]
+            idf = math.log(1 + (total - df + 0.5) / (df + 0.5))
+            for index, frequency in postings:
+                if allowed_indexes is not None and index not in allowed_indexes:
+                    continue
+                if doc_ids is not None and self.row_doc_ids[index] not in doc_ids:
+                    continue
+                normalization = 1 - self.b + self.b * self.lengths[index] / max(self.avgdl, 1)
+                score = query_weight * idf * frequency * (self.k1 + 1) / (
+                    frequency + self.k1 * normalization
+                )
+                scores[index] = scores.get(index, 0.0) + score
+
         cutoff = date.fromisoformat(query.query_date) if query.query_date else None
-        results = []
-        used_cases = set()
-        for score, index in ranked:
+        best_by_case: dict[str, tuple[float, int]] = {}
+        for index, score in scores.items():
             if score <= 0:
                 continue
             row = self.rows[index]
-            doc_id = str(row.get("doc_id", ""))
+            doc_id = self.row_doc_ids[index]
             case = self.cases.get(doc_id, {})
             if not doc_id or doc_id == str(query.query_doc_id or ""):
-                continue
-            if doc_id in used_cases:
                 continue
             if cutoff:
                 case_date = case.get("decision_date")
@@ -95,9 +113,18 @@ class BM25Retriever(Retriever):
                 except ValueError:
                     continue
             text = str(row.get("text", "")).strip()
-            if not doc_id or not text:
+            if not text:
                 continue
-            used_cases.add(doc_id)
+            previous = best_by_case.get(doc_id)
+            if previous is None or (score, index) > previous:
+                best_by_case[doc_id] = (score, index)
+
+        ranked_cases = sorted(best_by_case.items(), key=lambda item: item[1], reverse=True)
+        results = []
+        for doc_id, (score, index) in ranked_cases[:top_k]:
+            row = self.rows[index]
+            case = self.cases.get(doc_id, {})
+            text = str(row.get("text", "")).strip()
             results.append(Passage(
                 chunk_id=str(row.get("chunk_id") or f"bm25-{index}"),
                 doc_id=doc_id,
@@ -117,17 +144,14 @@ class BM25Retriever(Retriever):
         return results
 
     def retrieve(self, query: LegalQuery, top_k: int = 5) -> list[Passage]:
-        return self._retrieve_indexes(query, range(len(self.rows)), top_k)
+        return self._retrieve_indexes(query, None, top_k)
 
     def retrieve_for_doc_ids(self, query: LegalQuery, doc_ids: set[str], top_k_per_doc: int = 2) -> list[Passage]:
-        selected = []
-        for doc_id in sorted(doc_ids):
-            indexes = [i for i, row in enumerate(self.rows) if str(row.get("doc_id")) == doc_id]
-            passages = self._retrieve_indexes(query, indexes, top_k_per_doc)
-            for passage in passages:
-                passage.relevance_reasons.append("Retrieved after citation-graph expansion")
-            selected.extend(passages)
-        return selected
+        indexes = [index for doc_id in doc_ids for index in self.case_indexes.get(doc_id, [])]
+        passages = self._retrieve_indexes(query, indexes, len(doc_ids) * top_k_per_doc, doc_ids)
+        for passage in passages:
+            passage.relevance_reasons.append("Retrieved after citation-graph expansion")
+        return passages
 
     @staticmethod
     def _int_or_none(value):

@@ -349,15 +349,24 @@ class DatasetRetriever(Retriever):
                 length = self.lengths[index]
                 denom = tf + 1.2 * (1 - 0.75 + 0.75 * length / max(1, self.average_length))
                 scores[index] += query_weight * idf * tf * 2.2 / denom
-        ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
-        output, used_cases = [], set()
-        for i, score in ranked:
-            passage = self.passages[i]
-            if score <= 0 or passage.doc_id in used_cases:
+        # Keep the best evidence passage per case before ranking cases. This
+        # avoids sorting a potentially large set of matching chunks when the
+        # UI only displays a handful of decisions.
+        best_by_case = {}
+        for index, score in scores.items():
+            passage = self.passages[index]
+            if score <= 0:
                 continue
-            used_cases.add(passage.doc_id)
+            previous = best_by_case.get(passage.doc_id)
+            if previous is None or score > previous[0]:
+                best_by_case[passage.doc_id] = (score, index)
+
+        ranked_cases = sorted(best_by_case.values(), key=lambda item: item[0], reverse=True)
+        output = []
+        for score, index in ranked_cases[:top_k]:
+            passage = self.passages[index]
             terms = sorted(
-                {term for term in matched_terms[i] if term not in MATCH_STOPWORDS},
+                {term for term in matched_terms[index] if term not in MATCH_STOPWORDS},
                 key=lambda term: self.document_frequency.get(term, total),
             )[:6]
             output.append(passage.model_copy(update={

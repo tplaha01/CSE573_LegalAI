@@ -14,6 +14,25 @@ from app.services.dataset_retriever import (
 
 
 class CorpusDateTests(unittest.TestCase):
+    def test_returns_best_matching_passage_per_case_before_case_ranking(self):
+        retriever = DatasetRetriever([
+            Passage(
+                chunk_id="a:1", doc_id="a", case_name="A v B",
+                text="adverse owner possession",
+            ),
+            Passage(
+                chunk_id="a:2", doc_id="a", case_name="A v B",
+                text="adverse possession hostile animus to the knowledge of the owner",
+            ),
+            Passage(
+                chunk_id="b:1", doc_id="b", case_name="C v D",
+                text="adverse possession hostile animus",
+            ),
+        ])
+        results = retriever.retrieve(LegalQuery(full_query="adverse possession hostile animus"), top_k=5)
+        self.assertEqual(len({passage.doc_id for passage in results}), len(results))
+        self.assertEqual(next(p.chunk_id for p in results if p.doc_id == "a"), "a:2")
+
     def test_consistent_title_header_and_year_produce_exact_date(self):
         row = {
             "year": "1950",
