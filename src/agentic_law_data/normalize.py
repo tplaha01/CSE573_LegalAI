@@ -83,6 +83,24 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def read_citation_records(path: Path) -> dict[int, object]:
+    """Preserve physical line indices for JSONL citation provenance."""
+    if path.suffix == ".jsonl":
+        records = {}
+        with path.open(encoding="utf-8-sig") as stream:
+            for line_index, line in enumerate(stream):
+                if line.strip():
+                    try:
+                        records[line_index] = json.loads(line)
+                    except json.JSONDecodeError as error:
+                        raise ValueError(f"Invalid JSON in {path.name} at line {line_index + 1}: {error.msg}") from error
+        return records
+    payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(payload, list):
+        raise ValueError(f"{path.name} must contain a JSON array")
+    return dict(enumerate(payload))
+
+
 def load_metadata(raw_dir: Path):
     import pandas as pd
 
@@ -147,25 +165,23 @@ def load_metadata(raw_dir: Path):
             merge(case, "decision_date", date, workbook.name)
             case["date_source"] = "filename_silver"
 
-    paths = sorted(raw_dir.glob("citations*.json"))
+    paths = sorted([*raw_dir.glob("citations*.json"), *raw_dir.glob("citations*.jsonl")])
     if not paths:
-        raise ValueError(f"No citations*.json files in {raw_dir}")
+        raise ValueError(f"No citations*.json or citations*.jsonl files in {raw_dir}")
     citation_ids = set()
     for path in paths:
-        records = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(records, list):
-            raise ValueError(f"{path.name} must contain a JSON array")
+        records = read_citation_records(path)
         input_files.append({"path": path.name, "sha256": sha256(path), "rows": len(records)})
-        for index, record in enumerate(records):
+        for index, record in records.items():
             counters["citation_rows"] += 1
             if not isinstance(record, dict):
                 issues.append({"reason": "invalid_citation_record", "source": path.name, "row": index})
                 continue
-            source_id = document_id(record.get("source_doc_id"), record.get("source_url") or record.get("url"))
+            source_id = document_id(record.get("source_doc_id", record.get("doc_id")), record.get("source_url") or record.get("url"))
             if not source_id:
                 issues.append({"reason": "invalid_source_id", "source": path.name, "row": index})
                 continue
-            explicit_id = document_id(record.get("source_doc_id"))
+            explicit_id = document_id(record.get("source_doc_id", record.get("doc_id")))
             url_id = document_id(url=record.get("source_url") or record.get("url"))
             if explicit_id and url_id and explicit_id != url_id:
                 issues.append({"reason": "source_id_url_mismatch", "source": path.name, "row": index})
@@ -175,8 +191,12 @@ def load_metadata(raw_dir: Path):
             case = case_for(source_id)
             case["has_citation_metadata"] = True
             case["source_files"].append(path.name)
-            case["source_records"].append({"file": path.name, "json_index": index})
-            title = clean_string(clean_string(record.get("source_name") or record.get("case")).replace("_", " "))
+            source_record = {"file": path.name, "json_index": index}
+            if path.suffix == ".jsonl":
+                source_record["jsonl_line"] = index + 1
+            case["source_records"].append(source_record)
+            raw_title = record.get("source_name") or record.get("case") or record.get("title") or ""
+            title = clean_string(clean_string(raw_title).replace("_", " "))
             if meaningful_name(title):
                 # Workbook filename has consistent complete dates; preserve its title.
                 if not case["case_name"]:
@@ -189,8 +209,8 @@ def load_metadata(raw_dir: Path):
             merge(case, "year", year, path.name)
             if case["year"] is None and case["decision_date"]:
                 case["year"] = int(case["decision_date"][:4])
-            for relation in ("precedents", "cited_by"):
-                targets = record.get(relation, [])
+            for field, relation in (("precedents", "precedents"), ("cites", "precedents"), ("cited_by", "cited_by")):
+                targets = record.get(field, [])
                 if targets is None:
                     targets = []
                 if not isinstance(targets, list):
@@ -202,16 +222,18 @@ def load_metadata(raw_dir: Path):
                     if not isinstance(reference, dict):
                         issues.append({"reason": "invalid_reference", "source": path.name, "row": index})
                         continue
-                    target_id = document_id(reference.get("doc_id"), reference.get("url"))
+                    raw_target_id = reference.get("doc_id", reference.get("tid"))
+                    target_id = document_id(raw_target_id, reference.get("url"))
                     if not target_id:
                         issues.append({"reason": "invalid_reference_id", "source": path.name, "row": index})
                         continue
-                    explicit_target = document_id(reference.get("doc_id"))
+                    explicit_target = document_id(raw_target_id)
                     target_url_id = document_id(url=reference.get("url"))
                     if explicit_target and target_url_id and explicit_target != target_url_id:
                         issues.append({"reason": "reference_id_url_mismatch", "source": path.name, "row": index})
                         continue
-                    name = clean_string(clean_string(reference.get("name") or reference.get("case")).replace("_", " "))
+                    raw_name = reference.get("name") or reference.get("case") or reference.get("title") or ""
+                    name = clean_string(clean_string(raw_name).replace("_", " "))
                     citing, cited = (source_id, target_id) if relation == "precedents" else (target_id, source_id)
                     citing_title, cited_title = (title, name) if relation == "precedents" else (name, title)
                     key = (citing, cited)
@@ -226,10 +248,9 @@ def load_metadata(raw_dir: Path):
                     edge["occurrences"] += 1
                     edge["source_files"].append(path.name)
                     edge["reference_sources"].append(relation)
-                    edge["source_records"].append({"file": path.name, "json_index": index,
-                        "field": relation, "reference_index": ref_index,
-                        "raw_source_label": record.get("source_name") or record.get("case") or "",
-                        "raw_reference_label": reference.get("name") or reference.get("case") or ""})
+                    edge["source_records"].append({**source_record, "field": field,
+                        "reference_index": ref_index, "raw_source_label": raw_title,
+                        "raw_reference_label": raw_name})
                     if not meaningful_name(edge["source_title"]) and meaningful_name(citing_title):
                         edge["source_title"] = citing_title
                     if not meaningful_name(edge["target_title"]) and meaningful_name(cited_title):

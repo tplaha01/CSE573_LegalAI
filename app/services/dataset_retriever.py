@@ -380,12 +380,13 @@ def configured_retriever():
     allow_annotation_corpus = os.getenv(
         "LEGAL_AI_ALLOW_ANNOTATION_CORPUS", "false"
     ).strip().lower() in {"1", "true", "yes"}
-    workspace = Path(__file__).resolve().parents[4]
+    workspace = Path(__file__).resolve().parents[2]
     configured_path = Path(configured).expanduser() if configured else None
     if configured_path and not configured_path.is_absolute():
         configured_path = workspace / configured_path
     sources = [configured_path] if configured_path else []
-    sources += [workspace / "supreme_court_judgments-20261128T034915Z-1-003" / "supreme_court_judgments" / "dataset_land_dispute" / "case_years_with_text.csv"]
+    corpus_relative = Path("supreme_court_judgments-20261128T034915Z-1-003") / "supreme_court_judgments" / "dataset_land_dispute" / "case_years_with_text.csv"
+    sources += [workspace / corpus_relative, workspace.parent.parent / corpus_relative]
     for source in sources:
         if not source.is_file():
             continue

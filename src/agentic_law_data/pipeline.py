@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from .benchmark import build_benchmark
+from .annotations import load_annotations, verify_passages
 from .normalize import (load_metadata, meaningful_name, sha256, write_json, write_jsonl,
                         document_id, canonical_url, title_from_filename, date_from_title)
 
@@ -69,7 +70,8 @@ def resolve_pdfs(cases, pdf_root=None, manifest=None):
 def run(raw_dir: Path, out_dir: Path, pdf_root: Path | None = None,
         pdf_manifest: Path | None = None, cutoff_year: int = 2018,
         chunk_words: int = 350, overlap_words: int = 50,
-        refresh_splits: bool = False) -> dict:
+        refresh_splits: bool = False, annotations: Path | None = None,
+        include_draft_queries: bool = False) -> dict:
     from .graph import export_graph
     from .text import extract_pdf
 
@@ -106,17 +108,27 @@ def run(raw_dir: Path, out_dir: Path, pdf_root: Path | None = None,
     counters["metadata_cases"] = len(cases)
     if pdf_manifest:
         inputs.append({"path": pdf_manifest.name, "sha256": sha256(pdf_manifest), "rows": len(manifest)})
+    source_annotations = load_annotations(annotations) if annotations else {}
+    if annotations:
+        inputs.append({"path": annotations.name, "sha256": sha256(annotations), "rows": len(source_annotations)})
     pdfs, pdf_issues = resolve_pdfs(cases, pdf_root, manifest)
+    unmapped = sorted(source_annotations.keys() - pdfs.keys(), key=int)
+    if unmapped:
+        raise ValueError(f"Annotated cases require mapped PDFs: {', '.join(unmapped)}")
     issues.extend(pdf_issues)
     pages, chunks, sentences = [], [], []
+    verified_annotations = {}
     failed = 0
     for case in cases:
         path = pdfs.get(case["doc_id"])
         if path is None:
             continue
         try:
-            record = extract_pdf(path, case["doc_id"], chunk_words=chunk_words, overlap_words=overlap_words)
+            record = extract_pdf(path, case["doc_id"], chunk_words=chunk_words, overlap_words=overlap_words,
+                                 include_source_pages=case["doc_id"] in source_annotations)
         except Exception as error:
+            if case["doc_id"] in source_annotations:
+                raise ValueError(f"Cannot extract annotated PDF {path}: {error}") from error
             # A corrupt/encrypted PDF does not silently become a complete text record.
             issues.append({"reason": "pdf_extraction_failed", "doc_id": case["doc_id"],
                            "path": str(path), "error": f"{type(error).__name__}: {error}"})
@@ -130,6 +142,10 @@ def run(raw_dir: Path, out_dir: Path, pdf_root: Path | None = None,
         case["has_text"] = bool(record["chunks"])
         case["source_pdf"] = str(path.relative_to(pdf_root)) if pdf_root and path.is_relative_to(pdf_root) else path.name
         case["source_pdf_sha256"] = sha256(path)
+        if case["doc_id"] in source_annotations:
+            verified_annotations[case["doc_id"]] = verify_passages(
+                source_annotations[case["doc_id"]], record["source_pages"],
+                case["source_pdf"], case["source_pdf_sha256"])
         case["extracted_metadata"] = record["metadata"]
         pdf_date = record["metadata"].get("decision_date")
         if pdf_date and not any(c.get("field") in {"year", "decision_date"} for c in case["metadata_conflicts"]):
@@ -152,7 +168,12 @@ def run(raw_dir: Path, out_dir: Path, pdf_root: Path | None = None,
             issues.append({"reason": "pdf_warning", "doc_id": case["doc_id"], "warning": warning})
     out_dir.mkdir(parents=True, exist_ok=True)
     # Validate frozen identity before replacing any previous generated output.
-    benchmark = build_benchmark(cases, references, chunks, inputs, out_dir, cutoff_year, refresh_splits)
+    if annotations:
+        from .pilot_benchmark import build_benchmark as build_attributed_benchmark
+        benchmark = build_attributed_benchmark(cases, references, verified_annotations, inputs,
+                                               out_dir, cutoff_year, refresh_splits, include_draft_queries)
+    else:
+        benchmark = build_benchmark(cases, references, chunks, inputs, out_dir, cutoff_year, refresh_splits)
     write_jsonl(out_dir / "cases.jsonl", cases)
     write_jsonl(out_dir / "references.jsonl", references)
     write_jsonl(out_dir / "pages.jsonl", pages)
@@ -205,6 +226,8 @@ def main(argv=None):
     parser.add_argument("--chunk-words", type=int, default=350)
     parser.add_argument("--overlap-words", type=int, default=50)
     parser.add_argument("--refresh-splits", action="store_true")
+    parser.add_argument("--annotations", type=Path, help="Attributed passages verified against source PDFs")
+    parser.add_argument("--include-draft-queries", action="store_true", help="Emit draft queries for a pilot run")
     args = parser.parse_args(argv)
     try:
         report = run(**vars(args))

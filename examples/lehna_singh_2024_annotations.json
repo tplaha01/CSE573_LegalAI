@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "doc_id": "114018934",
+      "source_pdf_sha256": "6f16f9d2f3950b1164cd7a2457a1de713a3557d654855ae34ee1619c791f0470",
+      "review_status": "draft",
+      "citation_aliases": ["Pankajakshi"],
+      "passages": [
+        {
+          "page": 2,
+          "char_start": 2509,
+          "char_end": 2728,
+          "text": "Shri Patwalia would submit that this Court has set aside the Judgment of High Court terming it as\nbeyond the power under Section 100 CPC which is not legally correct, in view of the law laid down in\nPankajakshi (supra).",
+          "role": "party_argument",
+          "speaker": "petitioner"
+        },
+        {
+          "page": 3,
+          "char_start": 341,
+          "char_end": 484,
+          "text": "It is argued that a finding\nof fact erroneously or perversely recorded by the First Appellate Court can always be interfered by\nthe High Court.",
+          "role": "party_argument",
+          "speaker": "petitioner"
+        },
+        {
+          "page": 3,
+          "char_start": 816,
+          "char_end": 1584,
+          "text": "7. Shri Manoj Swarup, learned senior counsel appearing for the respondents would not dispute the\nlegal position as has been settled by this Court in the matter of Pankajakshi (supra). However, he\nwould submit that even in the case when the High Court would exercise the power under Section 41\nof the Punjab Act, the finding of fact recorded by the First Appellate Court cannot be interfered on\nre-appreciation of evidence to substitute its own decision for that of the First Appellate Court.\nAccording to him, the finding recorded by the First Appellate Court was borne out from the record.\nTherefore, the High Court erred in interfering with the said finding, and this Court rightly set aside\nthe Judgment and decree of the High Court while deciding the Civil Appeal.",
+          "role": "party_argument",
+          "speaker": "respondent"
+        },
+        {
+          "page": 3,
+          "char_start": 1585,
+          "char_end": 1769,
+          "text": "According to Shri\nSwarup, the respondents had proved the Will, which was a registered one, in accordance with law\nand that there were no suspicious circumstances accompanying the Will.",
+          "role": "party_argument",
+          "speaker": "respondent"
+        },
+        {
+          "page": 4,
+          "char_start": 311,
+          "char_end": 652,
+          "text": "10. The provision contained in Section 41 of the Punjab Act, as reproduced above, does not mandate\nframing of a substantial question of law for entertaining the second appeal. Therefore, a second\nappeal under Section 41 of Punjab Act can be entertained by the Punjab and Haryana High Court\neven without framing a substantial question of law.",
+          "role": "court_reasoning",
+          "speaker": "court"
+        },
+        {
+          "page": 7,
+          "char_start": 2586,
+          "char_end": 3077,
+          "text": "14. Regard being had to the settled legal position in Pankajakshi (supra) reiterated in Randhir Kaur\n(supra) and Gurbachan Singh (supra), we are of the view that the Judgment of this Court under\nreview in Civil Appeal No. 6567 of 2014 has been wrongly decided holding that the Punjab and\nHaryana High Court has travelled beyond the jurisdiction under Section 100 CPC by interfering with\nthe finding of fact recorded by the First Appellate Court without framing a substantial question of\nlaw.",
+          "role": "court_reasoning",
+          "speaker": "court"
+        },
+        {
+          "page": 7,
+          "char_start": 3312,
+          "char_end": 3343,
+          "text": "The Review Petition is allowed.",
+          "role": "court_outcome",
+          "speaker": "court"
+        },
+        {
+          "page": 8,
+          "char_start": 278,
+          "char_end": 461,
+          "text": "the plaintiff brought a\nsuit for perpetual injunction on the pleadings, inter alia, that he and his brother Bhagwan Singh\nalias Nikka Singh were owners in possession of the suit land.",
+          "role": "party_allegation",
+          "speaker": "plaintiff"
+        },
+        {
+          "page": 8,
+          "char_start": 1001,
+          "char_end": 1089,
+          "text": "The defendant’s case rested on a Will allegedly executed by Bhagwan Singh on\n17.01.1980.",
+          "role": "party_evidence",
+          "speaker": "defendant"
+        },
+        {
+          "page": 8,
+          "char_start": 1168,
+          "char_end": 1315,
+          "text": "However, the defendant admitted that during the lifetime of Bhagwan Singh, the suit land was\ncultivated jointly by the plaintiff and Bhagwan Singh.",
+          "role": "party_evidence",
+          "speaker": "defendant"
+        },
+        {
+          "page": 8,
+          "char_start": 1316,
+          "char_end": 1539,
+          "text": "In the alternative, the defendant pleaded that\nif plaintiff’s possession over the suit land is proved, the defendant nos. 2 to 6, the beneficiary of the\nWill, are entitled to joint possession of half share of the suit land.",
+          "role": "party_argument",
+          "speaker": "defendant"
+        },
+        {
+          "page": 9,
+          "char_start": 2250,
+          "char_end": 2523,
+          "text": "23. It is settled law that the First Appellate Court, while setting aside the Judgment and decree of\nthe trial court, is required to meet the reasoning given by the trial court in rejecting the Will, which\nin the present case has not been done by the First Appellate Court.",
+          "role": "court_reasoning",
+          "speaker": "court"
+        },
+        {
+          "page": 12,
+          "char_start": 279,
+          "char_end": 434,
+          "text": "Therefore, the High\nCourt has rightly set aside the Judgment and decree of the First Appellate Court to restore the\nJudgment and decree of the trial court.",
+          "role": "court_reasoning",
+          "speaker": "court"
+        },
+        {
+          "page": 12,
+          "char_start": 435,
+          "char_end": 603,
+          "text": "On independent examination also, we have found that the\nfindings recorded by trial court are borne out from the evidence on record and are neither perverse\nnor illegal.",
+          "role": "court_finding",
+          "speaker": "court"
+        },
+        {
+          "page": 12,
+          "char_start": 604,
+          "char_end": 744,
+          "text": "27. Therefore, we find no substance in this appeal which deserves to be and is hereby dismissed.\n28. The parties shall bear their own costs.",
+          "role": "court_outcome",
+          "speaker": "court"
+        }
+      ]
+    }
+  ]
+}

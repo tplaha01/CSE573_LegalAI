@@ -11,17 +11,7 @@ import re
 from pathlib import Path
 
 from .normalize import write_json, write_jsonl
-
-
-def strictly_earlier(candidate: dict, query: dict) -> bool:
-    if candidate["doc_id"] == query["doc_id"]:
-        return False
-    if candidate.get("metadata_conflicts") or query.get("metadata_conflicts"):
-        return False
-    if query.get("decision_date") and candidate.get("decision_date"):
-        return candidate["decision_date"] < query["decision_date"]
-    return (candidate.get("year") is not None and query.get("year") is not None
-            and candidate["year"] < query["year"])
+from .chronology import strictly_earlier
 
 
 def mask_citations(text: str) -> str:

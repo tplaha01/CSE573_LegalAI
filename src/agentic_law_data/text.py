@@ -243,7 +243,7 @@ def _extract_metadata(pages: list[str], doc_id: str, source_file: str) -> dict:
 
 
 def extract_pdf(path: Path, doc_id: str, chunk_words: int = 350,
-                overlap_words: int = 50) -> dict:
+                overlap_words: int = 50, *, include_source_pages: bool = False) -> dict:
     """Extract a supplied judgment PDF; failures are raised for the caller to log.
 
     Scanned or image-only pages are reported for OCR; no synthetic text is added.
@@ -276,5 +276,8 @@ def extract_pdf(path: Path, doc_id: str, chunk_words: int = 350,
         warnings.append("document_has_no_extractable_text")
     if not any(chunk["section"] != "UNKNOWN" for chunk in chunks):
         warnings.append("no_explicit_rhetorical_headings; labels remain UNKNOWN")
-    return {"pages": pages, "chunks": chunks, "sentences": sentences,
-            "metadata": metadata, "warnings": warnings}
+    result = {"pages": pages, "chunks": chunks, "sentences": sentences,
+              "metadata": metadata, "warnings": warnings}
+    if include_source_pages:
+        result["source_pages"] = raw_pages
+    return result
