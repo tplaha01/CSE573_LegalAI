@@ -6,7 +6,7 @@
 
 The application is an Indian Supreme Court land and property precedent-research prototype, matching the documented 6,954-case target corpus. It may retrieve and summarize legal sources for research, but it must not present output as legal advice or as a substitute for a lawyer. A response is usable only when a user can inspect the passages behind its claims.
 
-The current issue-only LoRA is an issue-extraction model. It is not a full legal-analysis model and is not integrated into the application. The application currently calls its configured OpenAI-compatible model when configured; otherwise it displays retrieved evidence without an LLM conclusion.
+The current issue-only LoRA is an issue-extraction model. It is not a full legal-analysis model and is not integrated into the application. Every normal app search requests a comparison from the configured OpenAI-compatible model. If generation is not configured, the provider fails, or the output fails evidence validation after one repair attempt, the API returns an error instead of displaying extractive results as if generation succeeded.
 
 ## Keep party case material separate from the court's decision
 
@@ -46,7 +46,7 @@ The current preparation scripts follow this boundary: `prepare_lora_data.py` put
 - Preserve user-provided query fields, use only party-attributed stored arguments as automatic query context, default missing dates to today, and reject malformed dates.
 - Prefer full judgment text over annotated-section JSONL; chunk source text and provide a source-document link.
 - Display generated output as unverified research leads, with a visible reminder that quote presence does not establish legal support.
-- The user interface requests AI comparison notes on each search. Queries and retrieved passages are sent to the configured LLM endpoint when available; use only public or synthetic research inputs.
+- The user interface requests AI comparison notes on each search. Queries and retrieved passages are sent to the configured LLM endpoint for every search with evidence; use only public or synthetic research inputs. A missing endpoint or invalid response is reported as an error, not an extractive fallback.
 - Hide held-out court reasoning by default and require real corpus artifacts for app startup.
 - Attach a run ID and capture model, prompt version, token cap, retrieval mode, query date, corpus hash, generated-output validation, and citation-metadata validation to each response. Raw provider output is returned only when explicitly requested for evaluation.
 

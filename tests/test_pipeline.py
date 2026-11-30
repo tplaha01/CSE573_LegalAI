@@ -123,7 +123,7 @@ class PdfPipelineIntegrationTests(unittest.TestCase):
         try:
             from reportlab.pdfgen import canvas
         except ImportError:
-            self.skipTest("Install requirements-dev.txt for synthetic PDF integration tests")
+            self.skipTest("Install ReportLab for synthetic PDF integration tests")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             pdf_root = root / "pdfs"

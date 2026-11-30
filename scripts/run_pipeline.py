@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run from a checkout without requiring an editable package installation."""
+"""Run the data pipeline from a checkout without installing the package."""
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from agentic_law_data.pipeline import main
 
 if __name__ == "__main__":

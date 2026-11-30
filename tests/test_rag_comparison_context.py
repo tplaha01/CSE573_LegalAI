@@ -3,8 +3,8 @@ from datetime import date
 from types import SimpleNamespace
 
 from app.schemas import CaseAnalysisRequest, LegalQuery, Passage
-from app.services.llm import LLMAnswer
-from app.services.rag import RAGService
+from app.services.llm import InvalidModelResponse, LLMAnswer
+from app.services.rag import GenerationValidationFailed, RAGService
 
 
 class ContextRetriever:
@@ -34,6 +34,18 @@ class CapturingLLM:
         return LLMAnswer("structured analysis", "{}", {}, [])
 
 
+class RepairingLLM(CapturingLLM):
+    def __init__(self, always_invalid=False):
+        self.calls = []
+        self.always_invalid = always_invalid
+
+    def answer(self, query, evidence, repair_feedback=None):
+        self.calls.append(repair_feedback)
+        if repair_feedback is None or self.always_invalid:
+            raise InvalidModelResponse("quote does not match passage", "{}", {})
+        return LLMAnswer("repaired structured analysis", "{}", {}, [])
+
+
 class RAGComparisonContextTests(unittest.TestCase):
     def test_passes_user_fields_separately_and_supplies_context_passages(self):
         retriever = ContextRetriever()
@@ -57,6 +69,34 @@ class RAGComparisonContextTests(unittest.TestCase):
         self.assertEqual(len(response.precedents[0].passages), 3)
         self.assertEqual(len(response.citations), 3)
         self.assertEqual(len(retriever.context_calls), 2)
+
+    def test_retries_invalid_generation_once_and_returns_llm_result(self):
+        service = RAGService(ContextRetriever())
+        service.llm = RepairingLLM()
+
+        response = service.analyze(CaseAnalysisRequest(
+            facts="Family cultivated land since 2008.",
+            legal_issues="Whether permissive entry became adverse.",
+            use_graph=False,
+        ))
+
+        self.assertEqual(response.generation_mode, "llm")
+        self.assertEqual(response.run_metadata["generation_attempts"], 2)
+        self.assertEqual(len(service.llm.calls), 2)
+        self.assertIn("quote does not match passage", service.llm.calls[1])
+
+    def test_does_not_silently_return_extractive_result_after_failed_repair(self):
+        service = RAGService(ContextRetriever())
+        service.llm = RepairingLLM(always_invalid=True)
+
+        with self.assertRaises(GenerationValidationFailed):
+            service.analyze(CaseAnalysisRequest(
+                facts="Family cultivated land since 2008.",
+                legal_issues="Whether permissive entry became adverse.",
+                use_graph=False,
+            ))
+
+        self.assertEqual(len(service.llm.calls), 2)
 
 
 if __name__ == "__main__":

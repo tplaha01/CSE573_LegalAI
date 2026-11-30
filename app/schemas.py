@@ -17,7 +17,7 @@ class CaseAnalysisRequest(BaseModel):
     use_llm: bool = True
     include_raw_output: bool = False
 
-    top_k: int = Field(default=5, ge=1, le=20)
+    top_k: int = Field(default=3, ge=1, le=20)
 
     use_graph: bool = True
 

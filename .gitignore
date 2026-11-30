@@ -44,3 +44,7 @@ experiments/**/*run*.jsonl
 /docs/IMPLEMENTATION_REPORT.md
 /docs/VALIDATION.md
 /requirements-sol-lora.txt
+/requirements-dev.txt
+/environment-sol-lora.yml
+/run_pipeline.py
+/validate_outputs.py

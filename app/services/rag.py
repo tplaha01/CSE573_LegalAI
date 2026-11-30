@@ -12,8 +12,16 @@ from app.schemas import (
 
 from app.services.query_builder import LegalQueryBuilder
 from app.services.retriever import Retriever
-from app.services.llm import GroundedLLM, MAX_OUTPUT_TOKENS, PROMPT_VERSION
+from app.services.llm import GroundedLLM, InvalidModelResponse, MAX_OUTPUT_TOKENS, PROMPT_VERSION
 from app.services.graph_rag import GraphRAGService
+
+
+class GenerationUnavailable(RuntimeError):
+    """The configured answer model could not be reached for this request."""
+
+
+class GenerationValidationFailed(RuntimeError):
+    """The model response failed grounding validation, including a repair retry."""
 
 
 class RAGService:
@@ -136,7 +144,7 @@ class RAGService:
                 citations=[],
                 graph_candidates=graph_candidates,
                 retrieval_mode=getattr(self.retriever, "retrieval_mode", self.retriever.__class__.__name__.replace("Retriever", "").lower()),
-                warnings=["No passages matched. Try adding a more specific fact, legal issue, or research phrase."],
+                warnings=["No passages matched, so no evidence-grounded AI comparison was generated. Try adding a more specific fact, legal issue, or research phrase."],
                 run_metadata={
                     "run_id": run_id,
                     "created_at_utc": created_at,
@@ -231,42 +239,56 @@ class RAGService:
         raw_model_output = None
         claim_anchor_validation = "not-requested" if not request.use_llm else "not-run"
         provider_metadata = {}
-        generation_failure = None
-        if request.use_llm and self.llm.available:
+        generation_attempts = 0
+        if request.use_llm and not self.llm.configured:
+            raise GenerationUnavailable("AI comparison generation is required, but no model API key is configured.")
+        if request.use_llm and not self.llm.available:
+            raise GenerationUnavailable("AI comparison generation is required, but the model client is unavailable.")
+        if request.use_llm:
+            repair_feedback = None
+            generated = None
             try:
-                generated = self.llm.answer(
-                    {
-                        "facts": query_request.facts,
-                        "legal_issues": query_request.legal_issues,
-                        "petitioner_arguments": query_request.petitioner_arguments,
-                        "respondent_arguments": query_request.respondent_arguments,
-                        "evidence": query_request.evidence,
-                        "statutes": query_request.statutes,
-                        "question": query_request.question,
-                    },
-                    [p.model_dump() for p in passages],
-                )
-                analysis = generated.text
-                raw_model_output = generated.raw_output
-                provider_metadata = generated.provider_metadata
-                generation_mode = "llm"
-                claim_anchor_validation = "passed"
-                warnings.append(
-                    "AI comparison notes are drafts. Quote matching confirms only that excerpts appear in the cited passages; review the full judgment to assess their legal significance and current treatment."
-                )
+                query_payload = {
+                    "facts": query_request.facts,
+                    "legal_issues": query_request.legal_issues,
+                    "petitioner_arguments": query_request.petitioner_arguments,
+                    "respondent_arguments": query_request.respondent_arguments,
+                    "evidence": query_request.evidence,
+                    "statutes": query_request.statutes,
+                    "question": query_request.question,
+                }
+                evidence_payload = [p.model_dump() for p in passages]
+                for attempt in range(2):
+                    generation_attempts += 1
+                    try:
+                        if repair_feedback:
+                            generated = self.llm.answer(query_payload, evidence_payload, repair_feedback=repair_feedback)
+                        else:
+                            generated = self.llm.answer(query_payload, evidence_payload)
+                        break
+                    except InvalidModelResponse as exc:
+                        if attempt == 1:
+                            raise GenerationValidationFailed(
+                                "AI comparison generation failed quote or schema validation after one repair attempt. Please retry the search."
+                            ) from exc
+                        repair_feedback = str(exc)
+                if generated is None:
+                    raise GenerationUnavailable("The AI model returned no comparison. Please retry the search.")
+            except GenerationValidationFailed:
+                raise
             except Exception as exc:
-                raw_model_output = getattr(exc, "raw_output", None)
-                provider_metadata = getattr(exc, "provider_metadata", {})
-                generation_failure = str(exc)
-                claim_anchor_validation = "failed"
-                warnings.append(
-                    "AI comparison notes could not be validated. The retrieved decisions and passages are shown without an AI comparison."
-                )
-        else:
-            if request.use_llm and self.llm.configured:
-                warnings.append("AI drafting is unavailable in this environment. The retrieved decisions and passages are shown without an AI comparison.")
-            elif request.use_llm:
-                warnings.append("AI drafting is not configured. The retrieved decisions and passages are shown without an AI comparison.")
+                raise GenerationUnavailable(
+                    "The AI model could not complete this comparison. Check the configured endpoint and retry."
+                ) from exc
+            analysis = generated.text
+            raw_model_output = generated.raw_output
+            provider_metadata = dict(generated.provider_metadata or {})
+            provider_metadata["generation_attempts"] = generation_attempts
+            generation_mode = "llm"
+            claim_anchor_validation = "passed"
+            warnings.append(
+                "AI comparison notes are drafts. Quote matching confirms only that excerpts appear in the cited passages; review the full judgment to assess their legal significance and current treatment."
+            )
         return CaseAnalysisResponse(
             analysis=analysis,
             precedents=precedents,
@@ -304,7 +326,7 @@ class RAGService:
                 "claim_anchor_validation": claim_anchor_validation,
                 "comparison_field_validation": claim_anchor_validation,
                 "provider_metadata": provider_metadata,
-                "generation_failure": generation_failure,
+                "generation_attempts": generation_attempts,
                 "human_support_review": "not-reviewed",
             },
             raw_model_output=raw_model_output if request.include_raw_output else None,

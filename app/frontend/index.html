@@ -89,8 +89,8 @@
                         <div class="field">
                             <label for="topK">Number of decisions</label>
                             <select id="topK">
-                                <option value="3">3 decisions</option>
-                                <option value="5" selected>5 decisions</option>
+                                <option value="3" selected>3 decisions</option>
+                                <option value="5">5 decisions</option>
                                 <option value="10">10 decisions</option>
                             </select>
                         </div>
@@ -100,14 +100,14 @@
             </details>
 
             <div class="form-footer">
-                <p>When available, AI comparisons use your query and retrieved passages. Do not enter confidential material.</p>
+                <p>AI comparison is requested for every search and returned only after evidence checks pass. If generation fails, the app reports an error instead of substituting an extractive result. Do not enter confidential material.</p>
                 <button id="analyzeButton" type="submit">Find comparable cases <span aria-hidden="true">→</span></button>
             </div>
         </form>
 
         <div id="loading" class="loading-state hidden" role="status" aria-live="polite">
             <span class="spinner" aria-hidden="true"></span>
-            <span>Searching the judgment collection…</span>
+            <span>Finding decisions and generating an evidence-linked comparison…</span>
         </div>
         <div id="requestError" class="request-error hidden" role="alert"></div>
 

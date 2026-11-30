@@ -19,7 +19,9 @@ cd "${SLURM_SUBMIT_DIR:-$HOME/legalai-Lora}"
 # Create one private, solver-managed environment with a matching Torch/vision pair.
 ENV_PREFIX="$HOME/.conda/envs/legalai-lora"
 if [[ ! -x "$ENV_PREFIX/bin/python" ]]; then
-    mamba env create --yes --file environment-sol-lora.yml
+    mamba create --yes --name legalai-lora --override-channels -c pytorch -c nvidia -c conda-forge \
+        python=3.12 pytorch=2.3.1 torchvision=0.18.1 pytorch-cuda=12.1 \
+        'transformers>=4.51,<5' 'peft>=0.13' 'accelerate>=1.0' 'safetensors>=0.4'
 fi
 source activate legalai-lora
 export PYTHONNOUSERSITE=1

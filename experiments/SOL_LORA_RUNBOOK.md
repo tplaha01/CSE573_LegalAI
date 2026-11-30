@@ -4,20 +4,19 @@ This pilot fine-tunes Qwen3-8B with LoRA on party-attributed arguments and TA-ge
 
 ## Copy files into Sol
 
-Upload `lora_data.zip`, `scripts/train_lora.py`, `scripts/train_lora.slurm`, and `environment-sol-lora.yml` into `~/legalai-Lora` using the Sol Web Portal Files view. Extract the archive there. Use the Mamba environment file for this cluster workflow; do not install its CUDA stack from pip requirements.
+Upload `lora_data.zip`, `scripts/train_lora.py`, and `scripts/train_lora.slurm` into `~/legalai-Lora` using the Sol Web Portal Files view. Extract the archive there. The Slurm script creates the named Mamba environment from the package specifications documented below; do not install its CUDA stack from pip requirements.
 
 ## Prepare environment on Sol
 
-The batch script creates a private Mamba environment from
-`environment-sol-lora.yml`, with a matching Torch/torchvision pair. It then
-validates imports and CUDA before loading the model. Do not use pip requirements
-to install Torch into the shared ASU environment.
+The batch script creates a private Mamba environment with a matching
+Torch/torchvision pair. It then validates imports and CUDA before loading the
+model. Do not install Torch into the shared ASU environment with pip.
 
 ```bash
 cd ~/legalai-Lora
 unzip lora_data.zip
 module load mamba/latest
-mamba env create --yes --file environment-sol-lora.yml
+mamba create --yes --name legalai-lora --override-channels -c pytorch -c nvidia -c conda-forge python=3.12 pytorch=2.3.1 torchvision=0.18.1 pytorch-cuda=12.1 "transformers>=4.51,<5" "peft>=0.13" "accelerate>=1.0" "safetensors>=0.4"
 source activate legalai-lora
 python -s -c "import torch, torchvision; print(torch.__version__, torchvision.__version__)"
 ```

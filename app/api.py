@@ -26,7 +26,7 @@ from app.services.dense_retriever import DenseRetriever
 from app.services.hybrid_retriever import HybridRetriever
 from app.services.graph_rag import GraphRAGService
 
-from app.services.rag import RAGService
+from app.services.rag import GenerationUnavailable, GenerationValidationFailed, RAGService
 from app.services.llm import MAX_OUTPUT_TOKENS, PROMPT_VERSION
 from app.services.issue_extractor import (
     IssueExtractionInvalidOutput,
@@ -221,9 +221,12 @@ def analyze(
     http_request: Request,
 ):
 
-    response = http_request.app.state.rag_service.analyze(
-        request
-    )
+    try:
+        response = http_request.app.state.rag_service.analyze(request)
+    except GenerationUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except GenerationValidationFailed as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     valid = validate_citations(
         response.citations,

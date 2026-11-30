@@ -4,8 +4,8 @@ Run scripts from the repository root. Check each script's `--help` and inspect l
 
 ## Build and validate
 
-- `run_pipeline.py` / `src/agentic_law_data.pipeline`: normalize source metadata, extract judgment text, create chunks/sentences, splits, and graph artifacts.
-- `validate_outputs.py`: validate a generated snapshot.
+- `scripts/run_pipeline.py` / `src/agentic_law_data.pipeline`: normalize source metadata, extract judgment text, create chunks/sentences, splits, and graph artifacts.
+- `scripts/validate_outputs.py`: validate a generated snapshot.
 - `scripts/prepare_supreme_court_dataset.py`: prepare the supplied judgment corpus for the pipeline.
 - `scripts/build_runtime_artifacts.py`: package the local runtime bundle.
 - `scripts/validate_citations.py`: validate citation artifact consistency.

@@ -20,7 +20,9 @@ cd "${SLURM_SUBMIT_DIR:-$HOME/legalai-Lora}"
 # then activate it so system Python/modules cannot shadow its packages.
 ENV_PREFIX="$HOME/.conda/envs/legalai-lora"
 if [[ ! -x "$ENV_PREFIX/bin/python" ]]; then
-    mamba env create --yes --file environment-sol-lora.yml
+    mamba create --yes --name legalai-lora --override-channels -c pytorch -c nvidia -c conda-forge \
+        python=3.12 pytorch=2.3.1 torchvision=0.18.1 pytorch-cuda=12.1 \
+        'transformers>=4.51,<5' 'peft>=0.13' 'accelerate>=1.0' 'safetensors>=0.4'
 fi
 ENV_PYTHON="$ENV_PREFIX/bin/python"
 if [[ ! -x "$ENV_PYTHON" ]]; then

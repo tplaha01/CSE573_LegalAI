@@ -6,7 +6,7 @@
 2. `app/services/query_builder.py` assembles a weighted retrieval query from the submitted fields. Manual issue entry remains available independently of issue extraction.
 3. `app/services/hybrid_retriever.py` combines available processed-chunk BM25, InLegalBERT/FAISS, and full-text corpus BM25 candidates using reciprocal-rank fusion. Temporal eligibility, deduplication, and source provenance are applied by the retrieval components.
 4. `app/services/graph_rag.py` may add bounded neighbors from the citation/reference graph. A graph edge means the source data reports a citation or mention; it does not establish that a court relied on the cited decision.
-5. `app/services/rag.py` builds case comparisons from retrieved decisions and passages. The existing full-answer model path is configured separately through `LEGAL_AI_LLM_MODEL` (example `qwen38-27b`). The generated answer is validated and can fall back to extractive evidence output when the model is unavailable or its answer fails validation.
+5. `app/services/rag.py` builds case comparisons from retrieved decisions and passages. The full-answer model path is configured separately through `LEGAL_AI_LLM_MODEL` (example `qwen38-27b`). Normal app searches request a generated comparison; schema or quote failures receive one repair attempt, and persistent failures return an error instead of silently switching to extractive output. An explicit extractive mode remains available to evaluation workflows.
 6. The API returns retrieval records, passage evidence, generation metadata, and validation details. The UI presents the results for review; the output is not a substitute for checking the full judgment and its later treatment.
 
 ## Issue extraction boundary

@@ -69,12 +69,15 @@ form.addEventListener("submit", async (event) => {
     loading.classList.remove("hidden");
     analyzeButton.disabled = true;
     analyzeButton.textContent = "Searching…";
+    const controller = new AbortController();
+    const requestTimeout = setTimeout(() => controller.abort(), 70000);
 
     try {
         const response = await fetch("/api/analyze", {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(request),
+            signal: controller.signal,
         });
         if (!response.ok) throw await readableError(response);
 
@@ -82,11 +85,14 @@ form.addEventListener("submit", async (event) => {
         if (!Array.isArray(data.precedents)) {
             throw new Error("The search service returned an unexpected result. Please try again.");
         }
-        renderResults(data, request);
+        renderResults(data);
         results.classList.remove("hidden");
     } catch (error) {
-        showError(error.message || "The search could not be completed. Please try again.");
+        showError(error.name === "AbortError"
+            ? "This search took longer than 70 seconds. Please try again with fewer or more focused case details."
+            : (error.message || "The search could not be completed. Please try again."));
     } finally {
+        clearTimeout(requestTimeout);
         loading.classList.add("hidden");
         analyzeButton.disabled = false;
         analyzeButton.innerHTML = 'Find comparable cases <span aria-hidden="true">→</span>';
@@ -272,7 +278,7 @@ async function readableError(response) {
     return new Error(message);
 }
 
-function renderResults(data, request) {
+function renderResults(data) {
     const items = data.precedents;
     const llmUsed = data.generation_mode === "llm";
     document.body.dataset.llmUsed = String(llmUsed);
@@ -284,9 +290,6 @@ function renderResults(data, request) {
     const notices = [];
     if (llmUsed) {
         notices.push("AI comparisons are unverified research leads. Confirm each statement and cited passage in the full judgment.");
-    } else if (request.use_llm && (data.run_metadata?.generation_failure
-        || serverWarnings.some((warning) => /AI drafting is (?:not configured|unavailable)|could not be validated/i.test(warning)))) {
-        notices.push("AI comparison is unavailable for this search. Retrieved decisions and source passages are shown below.");
     }
     if (serverWarnings.some((warning) => warning.includes("Citation-graph links"))) {
         notices.push("Citation links show a reported reference or mention; they do not prove that a court relied on that decision.");
