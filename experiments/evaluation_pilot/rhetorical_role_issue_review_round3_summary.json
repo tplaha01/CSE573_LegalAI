@@ -1,0 +1,20 @@
+{
+  "reviewer_id": "Codex",
+  "blinded_to": [
+    "silver labels",
+    "model predictions"
+  ],
+  "candidate_sentences": 30,
+  "reviewed_cases": 30,
+  "valid_labels": 28,
+  "excluded_ambiguous": 2,
+  "reviewed_label_counts": {
+    "ISSUE": 10,
+    "REASONING": 15,
+    "DECISION": 1,
+    "FACTS": 2
+  },
+  "selection": "One question-like sentence from each new development case, selected by text-pattern rules; not a random sample and not prevalence representative.",
+  "locked_case_overlap": 0,
+  "interpretation": "Single-reviewer source-based labels. Question wording alone does not imply ISSUE; many rhetorical, doctrinal, or evidentiary questions were labeled by function as REASONING or FACTS."
+}

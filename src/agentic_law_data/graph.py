@@ -1,4 +1,4 @@
-"""Provenance-preserving citation graph exports and dependency-free traversal.
+﻿"""Provenance-preserving citation graph exports and dependency-free traversal.
 
 Reference titles provide *silver* type hints only. Dataset membership, rather
 than a title heuristic, determines whether a judgment is corpus verified.
@@ -221,11 +221,11 @@ class Graph:
             return True
 
         seeds = {str(ident) for ident in seed_ids}
-        queue = deque((ident, 0) for ident in sorted(seeds, key=lambda x: (len(x), x)) if eligible(ident))
+        queue = deque((ident, 0, ident) for ident in sorted(seeds, key=lambda x: (len(x), x)) if eligible(ident))
         seen = set(seeds)
         result: list[dict] = []
         while queue and len(result) < max_nodes:
-            current, depth = queue.popleft()
+            current, depth, source_seed_id = queue.popleft()
             if depth >= hops:
                 continue
             neighbors: set[str] = set()
@@ -237,8 +237,8 @@ class Graph:
                 if ident in seen or not eligible(ident):
                     continue
                 seen.add(ident)
-                result.append({**self.nodes[ident], "hop": depth + 1})
-                queue.append((ident, depth + 1))
+                result.append({**self.nodes[ident], "hop": depth + 1, "source_seed_id": source_seed_id})
+                queue.append((ident, depth + 1, source_seed_id))
                 if len(result) >= max_nodes:
                     break
         return result

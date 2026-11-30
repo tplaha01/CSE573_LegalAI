@@ -1,0 +1,88 @@
+{
+  "interpretation": "Out-of-fold case-grouped classifier diagnostic on heading-derived silver labels; no locked project readiness cases used. Not human-reviewed gold.",
+  "system": "TF-IDF (15k unigrams+bigrams) + LinearSVC; comparison is class_weight=None vs balanced.",
+  "label_source": "explicit_heading_silver and valid rhetorical_role only; unlabeled rows excluded",
+  "split": "5-fold StratifiedGroupKFold; cases are the grouping unit; dominant per-case label used only to balance fold assignment",
+  "sentences": 21226,
+  "cases": 85,
+  "label_counts": {
+    "DECISION": 4922,
+    "REASONING": 3343,
+    "ISSUE": 4162,
+    "FACTS": 5462,
+    "ARGUMENTS": 3337
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_cases": 68,
+      "test_cases": 17
+    },
+    {
+      "fold": 2,
+      "train_cases": 64,
+      "test_cases": 21
+    },
+    {
+      "fold": 3,
+      "train_cases": 68,
+      "test_cases": 17
+    },
+    {
+      "fold": 4,
+      "train_cases": 73,
+      "test_cases": 12
+    },
+    {
+      "fold": 5,
+      "train_cases": 67,
+      "test_cases": 18
+    }
+  ],
+  "metrics": {
+    "unweighted": {
+      "accuracy": 0.218411382267031,
+      "balanced_accuracy": 0.20598068083118096,
+      "macro_f1": 0.2038669269599825,
+      "weighted_f1": 0.21313611593315404,
+      "per_class_f1": {
+        "ARGUMENTS": 0.1668459056690736,
+        "DECISION": 0.21823089700996678,
+        "FACTS": 0.30567059573112454,
+        "ISSUE": 0.1527350541661094,
+        "REASONING": 0.1758521822236381
+      },
+      "predicted_label_counts": {
+        "FACTS": 7094,
+        "DECISION": 4710,
+        "ISSUE": 3315,
+        "REASONING": 2935,
+        "ARGUMENTS": 3172
+      }
+    },
+    "balanced": {
+      "accuracy": 0.21982474323942336,
+      "balanced_accuracy": 0.21158532766572927,
+      "macro_f1": 0.2101535968283549,
+      "weighted_f1": 0.2176541522988217,
+      "per_class_f1": {
+        "ARGUMENTS": 0.1794798513861103,
+        "DECISION": 0.22418753329781566,
+        "FACTS": 0.2913359229859821,
+        "ISSUE": 0.16722052372723648,
+        "REASONING": 0.18854415274463007
+      },
+      "predicted_label_counts": {
+        "REASONING": 3361,
+        "FACTS": 6380,
+        "DECISION": 4463,
+        "ISSUE": 3361,
+        "ARGUMENTS": 3661
+      }
+    }
+  },
+  "provenance": {
+    "sentence_corpus_sha256": "0f59d301ba774e3907b1524b5192ceba1b82236d3fa3813db5d51a74cbd64768",
+    "locked_project_test_used": false
+  }
+}

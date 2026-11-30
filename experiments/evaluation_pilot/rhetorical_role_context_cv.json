@@ -1,0 +1,98 @@
+{
+  "interpretation": "Exploratory, case-grouped out-of-fold comparison on heading-derived silver labels. Development data only; not human-reviewed gold.",
+  "split": "5-fold StratifiedGroupKFold; document id is the group; dominant case label used only for fold balance.",
+  "cases": 85,
+  "sentences": 21226,
+  "label_counts": {
+    "DECISION": 4922,
+    "REASONING": 3343,
+    "ISSUE": 4162,
+    "FACTS": 5462,
+    "ARGUMENTS": 3337
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_cases": 68,
+      "test_cases": 17
+    },
+    {
+      "fold": 2,
+      "train_cases": 64,
+      "test_cases": 21
+    },
+    {
+      "fold": 3,
+      "train_cases": 68,
+      "test_cases": 17
+    },
+    {
+      "fold": 4,
+      "train_cases": 73,
+      "test_cases": 12
+    },
+    {
+      "fold": 5,
+      "train_cases": 67,
+      "test_cases": 18
+    }
+  ],
+  "metrics": {
+    "current_sentence_balanced": {
+      "accuracy": 0.21982474323942336,
+      "balanced_accuracy": 0.21158532766572927,
+      "macro_f1": 0.2101535968283549,
+      "weighted_f1": 0.2176541522988217,
+      "per_class_f1": {
+        "ARGUMENTS": 0.1794798513861103,
+        "DECISION": 0.22418753329781566,
+        "FACTS": 0.2913359229859821,
+        "ISSUE": 0.16722052372723648,
+        "REASONING": 0.18854415274463007
+      }
+    },
+    "neighbor_context_balanced": {
+      "accuracy": 0.2222745689249034,
+      "balanced_accuracy": 0.2114120583797027,
+      "macro_f1": 0.20916210237409358,
+      "weighted_f1": 0.21875895872947917,
+      "per_class_f1": {
+        "ARGUMENTS": 0.17277707543194268,
+        "DECISION": 0.2297513118868355,
+        "FACTS": 0.3123784834737524,
+        "ISSUE": 0.15086990392105948,
+        "REASONING": 0.1800337371568778
+      }
+    },
+    "context_word_char_balanced": {
+      "accuracy": 0.22934137378686517,
+      "balanced_accuracy": 0.21802903807798515,
+      "macro_f1": 0.21565708020137625,
+      "weighted_f1": 0.22531699916364414,
+      "per_class_f1": {
+        "ARGUMENTS": 0.16837666900913562,
+        "DECISION": 0.2251535137593814,
+        "FACTS": 0.32150012020193924,
+        "ISSUE": 0.17350993377483442,
+        "REASONING": 0.1897451642615904
+      }
+    },
+    "context_position_word_char_balanced": {
+      "accuracy": 0.23216809573164987,
+      "balanced_accuracy": 0.22164940578341147,
+      "macro_f1": 0.21875546110214464,
+      "weighted_f1": 0.22808541906242763,
+      "per_class_f1": {
+        "ARGUMENTS": 0.18389243514871656,
+        "DECISION": 0.17649025069637883,
+        "FACTS": 0.3462915175226838,
+        "ISSUE": 0.21181574582110502,
+        "REASONING": 0.1752873563218391
+      }
+    }
+  },
+  "provenance": {
+    "sentence_corpus_sha256": "0f59d301ba774e3907b1524b5192ceba1b82236d3fa3813db5d51a74cbd64768",
+    "locked_project_test_used": false
+  }
+}

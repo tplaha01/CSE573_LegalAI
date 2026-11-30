@@ -5,6 +5,11 @@ __pycache__/
 *.egg-info/
 data/raw/
 data/processed/
+vector_store/
 data/pdfs/
 neo4j/data/
 neo4j/logs/
+# Local runtime configuration and secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,136 @@
+{
+  "reviewer_id": "Codex",
+  "blinded_to": [
+    "silver labels",
+    "model predictions"
+  ],
+  "reviewed_sentences": 52,
+  "reviewed_cases": 10,
+  "locked_case_overlap": 0,
+  "silver_agreement": 0.6730769230769231,
+  "agreement_matrix_silver_rows_review_columns": {
+    "DECISION->DECISION": 10,
+    "FACTS->FACTS": 7,
+    "ISSUE->ISSUE": 4,
+    "REASONING->REASONING": 7,
+    "REASONING->FACTS": 3,
+    "ARGUMENTS->ARGUMENTS": 7,
+    "ISSUE->REASONING": 6,
+    "FACTS->ARGUMENTS": 3,
+    "ARGUMENTS->REASONING": 2,
+    "ARGUMENTS->DECISION": 2,
+    "ARGUMENTS->FACTS": 1
+  },
+  "disagreements": [
+    {
+      "sample_id": "100693898_s4e002813cb883cf2",
+      "silver_role": "REASONING",
+      "reviewed_role": "FACTS",
+      "note": "Describes documentary evidence produced by landowners."
+    },
+    {
+      "sample_id": "56824826_sd7c66d220d1d6332",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Applies statutory text and a precedent to the issue."
+    },
+    {
+      "sample_id": "56824826_s6ef75a2b10177384",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "States a legal standard for reviewing concurrent findings."
+    },
+    {
+      "sample_id": "879535_se1b957f2603513fd",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Interprets the scope of the constitutional legislative entry."
+    },
+    {
+      "sample_id": "879535_s94070c4c8d74be51",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Uses rhetorical questions to analyze the tax measure."
+    },
+    {
+      "sample_id": "73887298_sdf997f608aef4fce",
+      "silver_role": "FACTS",
+      "reviewed_role": "ARGUMENTS",
+      "note": "Explicitly attributes the claim to appellants."
+    },
+    {
+      "sample_id": "85317640_s0f76abda70acaf58",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "REASONING",
+      "note": "States the legal test for shared household."
+    },
+    {
+      "sample_id": "85317640_s54062380fafdc230",
+      "silver_role": "REASONING",
+      "reviewed_role": "FACTS",
+      "note": "Reports what the High Court noted."
+    },
+    {
+      "sample_id": "1210794_s9583d3ae5a1f9e96",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "DECISION",
+      "note": "States relief available to appellants and future suit."
+    },
+    {
+      "sample_id": "1210794_s22fc335fc41fec7f",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "DECISION",
+      "note": "States the Court's finding of connivance."
+    },
+    {
+      "sample_id": "231673_s60afeb60eb4c1703",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "FACTS",
+      "note": "Quotes a historical project correspondence."
+    },
+    {
+      "sample_id": "231673_s50a94523131dbb2e",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "REASONING",
+      "note": "Explains why the Court rejects an argument."
+    },
+    {
+      "sample_id": "187451124_s6df3e1e1fda4e9ec",
+      "silver_role": "FACTS",
+      "reviewed_role": "ARGUMENTS",
+      "note": "States a party's contention about the High Court."
+    },
+    {
+      "sample_id": "187451124_s0d0ec79855933864",
+      "silver_role": "FACTS",
+      "reviewed_role": "ARGUMENTS",
+      "note": "Explicitly attributes submissions to learned counsel."
+    },
+    {
+      "sample_id": "187451124_sd3cde5a1d9739448",
+      "silver_role": "REASONING",
+      "reviewed_role": "FACTS",
+      "note": "Reports the trial court's observations and record."
+    },
+    {
+      "sample_id": "1561222_s9034ab8aa6c41836",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Discusses procedural consequences and the governing ratio."
+    },
+    {
+      "sample_id": "1561222_sb2039e001abd8d61",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Explains the consequence of granting leave to withdraw."
+    }
+  ],
+  "reviewed_label_counts": {
+    "DECISION": 12,
+    "FACTS": 11,
+    "ISSUE": 4,
+    "REASONING": 15,
+    "ARGUMENTS": 10
+  },
+  "interpretation": "Stratified audit of heading-derived silver labels. This is reviewer-authored supervision, not independent second-reviewer adjudication; ambiguous labels were not forced."
+}

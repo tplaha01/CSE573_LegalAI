@@ -1,0 +1,57 @@
+{
+  "run_id": "175817e64ce249f7906bc1612a94e4b1",
+  "status": "complete",
+  "started_at_utc": "2026-11-30T04:15:43.247586+00:00",
+  "finished_at_utc": "2026-11-30T04:26:43.220780+00:00",
+  "query_set_sha256": "4f043bc30a876cf769ec5229bde5dacf8c3a55af8596f3172d768881e09367cd",
+  "requested_samples": 12,
+  "completed_samples": 12,
+  "request_failures": 0,
+  "use_llm": true,
+  "raw_output_enabled": true,
+  "app_health": {
+    "status": "ok",
+    "version": "0.2.0",
+    "retrieval": "hybrid-bm25-inlegalbert-fulltext-rrf",
+    "corpus_kind": "processed_chunks_plus_full_judgment_text",
+    "corpus_source": "chunks.jsonl",
+    "corpus_passages": 278478,
+    "corpus_sha256": "198859c175ce62f085f70477696f0fec2b657d81ed4a5be48e9f58cd23b92d9e",
+    "corpus_date_conflicted_cases": null,
+    "corpus_undated_cases": null,
+    "generation": "llm-configured-unverified",
+    "configured_model": "qwen38-27b",
+    "llm_configured": true,
+    "llm_client_installed": true,
+    "fine_tuned_adapter": "not-integrated",
+    "issue_extraction": {
+      "available": false,
+      "message": "Issue extraction is disabled. Configure the separate Qwen3-8B LoRA path to enable it; manual issue entry and case search remain available.",
+      "model": "Qwen/Qwen3-8B",
+      "review_required": true
+    },
+    "retrieval_components": {
+      "bm25_lexical": true,
+      "processed_chunk_bm25": true,
+      "full_text_bm25": true,
+      "inlegalbert_faiss": true,
+      "hybrid_rrf": true,
+      "citation_graph": true
+    },
+    "retrieval_component_errors": {},
+    "graph": {
+      "status": "configured",
+      "nodes": 6954,
+      "edges": 1209,
+      "edge_direction": "reported citation/mention; not proof of judicial reliance"
+    },
+    "prompt_version": "grounded-case-comparison-json-v8",
+    "max_output_tokens": 2400
+  },
+  "run_output": "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_issue_helper_on_run.jsonl",
+  "review_outputs": [
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_issue_helper_on_review.reviewer1.jsonl",
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_issue_helper_on_review.reviewer2.jsonl",
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_issue_helper_on_review.adjudication.jsonl"
+  ]
+}

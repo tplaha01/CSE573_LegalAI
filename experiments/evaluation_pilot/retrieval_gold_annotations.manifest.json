@@ -1,0 +1,10 @@
+{
+  "query_count": 60,
+  "development_count": 20,
+  "locked_test_count": 40,
+  "annotation_template_sha256": "885b956d4ec91af83dc4c24d5add626520816eb0bb4fc5904d888f9579db9958",
+  "development_query_sha256": "6c29fe73a602dc54fea5562da65472244947648e77a32bbabdb681448f347738",
+  "locked_test_query_sha256": "67413f4da7fff7103d98423e7a7ea6650a9965ccc2a68350ecc46e983cb5d79a",
+  "model_outputs_included": false,
+  "annotation_status": "blank; two source-based relevance reviews and adjudication required"
+}

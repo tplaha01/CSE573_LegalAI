@@ -1,0 +1,37 @@
+{
+  "run_id": "900d4ccc33b9453faab18a52f962c403",
+  "status": "complete",
+  "started_at_utc": "2026-11-29T23:26:17.803161+00:00",
+  "finished_at_utc": "2026-11-29T23:29:39.404193+00:00",
+  "query_set_sha256": "6c29fe73a602dc54fea5562da65472244947648e77a32bbabdb681448f347738",
+  "requested_samples": 20,
+  "completed_samples": 20,
+  "request_failures": 0,
+  "use_llm": true,
+  "raw_output_enabled": true,
+  "app_health": {
+    "status": "ok",
+    "version": "0.2.0",
+    "retrieval": "dataset-bm25",
+    "corpus_kind": "judgment_text",
+    "corpus_source": "case_years_with_text.csv",
+    "corpus_passages": 228442,
+    "corpus_sha256": "066c5531b3bb18baf1e868c736d18ca66f9b1d739c4d3ce7062fbb7ac4c5d62d",
+    "corpus_date_conflicted_cases": 10,
+    "corpus_undated_cases": 0,
+    "generation": "llm-configured-unverified",
+    "configured_model": "qwen38-27b",
+    "llm_configured": true,
+    "llm_client_installed": true,
+    "fine_tuned_adapter": "not-integrated",
+    "graph": "not-configured",
+    "prompt_version": "grounded-land-research-json-v4",
+    "max_output_tokens": 2400
+  },
+  "run_output": "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_qwen38-27b_run2_v4.jsonl",
+  "review_outputs": [
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_qwen38-27b_review2_v4.reviewer1.jsonl",
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_qwen38-27b_review2_v4.reviewer2.jsonl",
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_qwen38-27b_review2_v4.adjudication.jsonl"
+  ]
+}

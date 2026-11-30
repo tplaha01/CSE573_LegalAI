@@ -1,0 +1,147 @@
+{
+  "interpretation": "Operational and retrieval-parity diagnostics only. These do not measure legal correctness, claim support, issue F1, or retrieval relevance.",
+  "systems": {
+    "helper_off": {
+      "cases": 12,
+      "request_responses": 12,
+      "request_failures": 0,
+      "request_success_rate": 1.0,
+      "generation_modes": {
+        "llm": 10,
+        "extractive": 2
+      },
+      "llm_accepted_answers": 10,
+      "llm_accepted_rate_all_cases": 0.8333333333333334,
+      "llm_accepted_rate_wilson_ci_95": [
+        0.5519691377470266,
+        0.9530348578161463
+      ],
+      "llm_accepted_rate_returned_cases": 0.8333333333333334,
+      "extractive_or_other_fallbacks": 2,
+      "claim_anchor_validation_passed": 10,
+      "citation_metadata_validation_passed": 12,
+      "displayed_claim_bullets": 5,
+      "citation_records": 60,
+      "retrieved_precedent_records": 60,
+      "query_case_retrievals": [],
+      "dated_precedent_decisions": 60,
+      "future_precedent_decisions_after_query_date": 0,
+      "future_precedent_cases": [],
+      "provider_models": {
+        "qwen38-27b": 12
+      },
+      "finish_reasons": {
+        "stop": 12
+      },
+      "failure_reasons": {
+        "generation: Claim 1 quote does not occur in its cited passage": 2
+      },
+      "prompt_versions": [
+        "grounded-case-comparison-json-v8"
+      ],
+      "corpus_sha256_values": [
+        "198859c175ce62f085f70477696f0fec2b657d81ed4a5be48e9f58cd23b92d9e"
+      ],
+      "query_set_sha256_values": [
+        "bb2616fa3fd860d4aa3915c8db0a8ee42322795fc478f794ff60a75ca431c98e"
+      ]
+    },
+    "helper_on": {
+      "cases": 12,
+      "request_responses": 12,
+      "request_failures": 0,
+      "request_success_rate": 1.0,
+      "generation_modes": {
+        "llm": 5,
+        "extractive": 7
+      },
+      "llm_accepted_answers": 5,
+      "llm_accepted_rate_all_cases": 0.4166666666666667,
+      "llm_accepted_rate_wilson_ci_95": [
+        0.19326031365875665,
+        0.6804886874504503
+      ],
+      "llm_accepted_rate_returned_cases": 0.4166666666666667,
+      "extractive_or_other_fallbacks": 7,
+      "claim_anchor_validation_passed": 5,
+      "citation_metadata_validation_passed": 12,
+      "displayed_claim_bullets": 0,
+      "citation_records": 60,
+      "retrieved_precedent_records": 60,
+      "query_case_retrievals": [],
+      "dated_precedent_decisions": 60,
+      "future_precedent_decisions_after_query_date": 0,
+      "future_precedent_cases": [],
+      "provider_models": {
+        "qwen38-27b": 6
+      },
+      "finish_reasons": {
+        "stop": 6
+      },
+      "failure_reasons": {
+        "generation: Claim 1 quote does not occur in its cited passage": 1,
+        "generation: Connection error.": 6
+      },
+      "prompt_versions": [
+        "grounded-case-comparison-json-v8"
+      ],
+      "corpus_sha256_values": [
+        "198859c175ce62f085f70477696f0fec2b657d81ed4a5be48e9f58cd23b92d9e"
+      ],
+      "query_set_sha256_values": [
+        "4f043bc30a876cf769ec5229bde5dacf8c3a55af8596f3172d768881e09367cd"
+      ]
+    }
+  },
+  "paired_retrieval": {
+    "cases_with_both_responses": 12,
+    "identical_ordered_precedent_id_lists": 9,
+    "identical_ordered_retrieval_rate": 0.75,
+    "case_ids": [
+      "fresh-1173284",
+      "fresh-1182204",
+      "fresh-1319295",
+      "fresh-1424394",
+      "fresh-1448438",
+      "fresh-1730322",
+      "fresh-1966631",
+      "fresh-21852",
+      "fresh-622851",
+      "fresh-760665",
+      "fresh-82038",
+      "fresh-908801"
+    ]
+  },
+  "paired_operational_differences_left_minus_right": {
+    "labels": {
+      "left": "helper_off",
+      "right": "helper_on"
+    },
+    "request_success_rate": {
+      "n_paired_cases": 12,
+      "mean_difference": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "interval": "paired case-level percentile bootstrap",
+      "replicates": 10000,
+      "seed": 20261129
+    },
+    "accepted_generation_rate": {
+      "n_paired_cases": 12,
+      "mean_difference": 0.4166666666666667,
+      "ci_95": [
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "interval": "paired case-level percentile bootstrap",
+      "replicates": 10000,
+      "seed": 20261129
+    }
+  },
+  "artifacts": {
+    "qwen": "experiments\\evaluation_pilot\\dev_issue_helper_off_run.jsonl",
+    "helper_on": "experiments\\evaluation_pilot\\dev_issue_helper_on_run.jsonl"
+  }
+}

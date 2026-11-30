@@ -1,0 +1,124 @@
+{
+  "interpretation": "Case-held-out TF-IDF + LinearSVC diagnostic against heading-derived silver labels; not human-reviewed gold or legal-quality evidence.",
+  "system": "TF-IDF unigrams+bigrams (10,000 max features) + LinearSVC",
+  "label_source": "explicit_heading_silver only; UNKNOWN/unlabeled rows excluded",
+  "split": "data/processed/split_manifest.json",
+  "train_cases": 1569,
+  "test_cases_in_manifest": 182,
+  "scored_test_cases": 27,
+  "train_sentences": 14319,
+  "test_sentences": 6907,
+  "excluded_test_cases_without_labeled_sentences": 155,
+  "train_label_counts": {
+    "DECISION": 4368,
+    "REASONING": 814,
+    "ISSUE": 2495,
+    "FACTS": 4661,
+    "ARGUMENTS": 1981
+  },
+  "test_label_counts": {
+    "DECISION": 554,
+    "ISSUE": 1667,
+    "ARGUMENTS": 1356,
+    "REASONING": 2529,
+    "FACTS": 801
+  },
+  "metrics": {
+    "accuracy": 0.13927899232662516,
+    "balanced_accuracy": 0.2092946592210808,
+    "macro_precision": 0.23289048233643522,
+    "macro_recall": 0.2092946592210808,
+    "macro_f1": 0.13480704152729037,
+    "macro_f1_case_bootstrap_ci_95": [
+      0.08966352266501304,
+      0.16048806345406919
+    ],
+    "weighted_precision": 0.2964956975061312,
+    "weighted_recall": 0.13927899232662516,
+    "weighted_f1": 0.11809814154560744
+  },
+  "per_class": {
+    "ARGUMENTS": {
+      "precision": 0.24025974025974026,
+      "recall": 0.08185840707964602,
+      "f1": 0.12211221122112212,
+      "support": 1356
+    },
+    "DECISION": {
+      "precision": 0.09398686205154118,
+      "recall": 0.33574007220216606,
+      "f1": 0.14686142913541256,
+      "support": 554
+    },
+    "FACTS": {
+      "precision": 0.10633484162895927,
+      "recall": 0.46941323345817726,
+      "f1": 0.17339174544616093,
+      "support": 801
+    },
+    "ISSUE": {
+      "precision": 0.28516129032258064,
+      "recall": 0.13257348530293941,
+      "f1": 0.180999180999181,
+      "support": 1667
+    },
+    "REASONING": {
+      "precision": 0.43870967741935485,
+      "recall": 0.026888098062475288,
+      "f1": 0.05067064083457526,
+      "support": 2529
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "ARGUMENTS",
+      "DECISION",
+      "FACTS",
+      "ISSUE",
+      "REASONING"
+    ],
+    "rows_true_columns_predicted": [
+      [
+        111,
+        412,
+        719,
+        87,
+        27
+      ],
+      [
+        25,
+        186,
+        231,
+        96,
+        16
+      ],
+      [
+        54,
+        267,
+        376,
+        79,
+        25
+      ],
+      [
+        109,
+        460,
+        858,
+        221,
+        19
+      ],
+      [
+        163,
+        654,
+        1352,
+        292,
+        68
+      ]
+    ]
+  },
+  "provenance": {
+    "sentence_corpus_sha256": "0f59d301ba774e3907b1524b5192ceba1b82236d3fa3813db5d51a74cbd64768",
+    "split_manifest_sha256": "b08286d0731056ac82c5b9cc6abf0b904c15141152e7125f5d7e761de120f953",
+    "independent_label_review": false,
+    "locked_project_test_used": false
+  }
+}

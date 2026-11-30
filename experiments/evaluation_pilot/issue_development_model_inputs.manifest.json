@@ -1,0 +1,28 @@
+{
+  "split": "development_only",
+  "count": 12,
+  "sample_ids": [
+    "fresh-1448438",
+    "fresh-1182204",
+    "fresh-82038",
+    "fresh-760665",
+    "fresh-1424394",
+    "fresh-1730322",
+    "fresh-908801",
+    "fresh-1319295",
+    "fresh-1173284",
+    "fresh-21852",
+    "fresh-622851",
+    "fresh-1966631"
+  ],
+  "input_sha256": "6e8d3fa850ba6bbe7ec479e661df46b2d610e1d38aa2dd16308ce08ff19a6391",
+  "source_annotation_template_sha256": "726371d341fab275bfefd2a033ffb38af1af6d3ec0f9d9432fa989b44b526837",
+  "contains_model_outputs": false,
+  "contains_gold_issue_labels": false,
+  "model_input_policy": "case title plus party-attributed arguments only; judgment reasoning and court conclusion excluded",
+  "decode_settings": {
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "thinking_enabled": false
+  }
+}

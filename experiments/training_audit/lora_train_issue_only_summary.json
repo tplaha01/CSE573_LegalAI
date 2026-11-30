@@ -1,0 +1,17 @@
+{
+    "source":  "experiments/training_audit/lora_train.jsonl",
+    "output":  "experiments/training_audit/lora_train_issue_only.jsonl",
+    "split_used":  "train only",
+    "heldout_file_read_or_modified":  false,
+    "examples":  1224,
+    "issue_targets":  3744,
+    "target_schema":  [
+                          {
+                              "legal_issue":  "string"
+                          }
+                      ],
+    "median_target_characters":  529,
+    "heldout_sha256_before":  "95A93B967E1A368ADD4459B09DC3170424FB74187BD2572E9F7CAC888154FD6D",
+    "heldout_sha256_after":  "95A93B967E1A368ADD4459B09DC3170424FB74187BD2572E9F7CAC888154FD6D",
+    "heldout_unchanged":  true
+}

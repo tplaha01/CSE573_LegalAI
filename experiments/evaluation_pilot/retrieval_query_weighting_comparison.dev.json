@@ -1,0 +1,673 @@
+{
+  "interpretation": "Same app dataset retriever and top-10 candidate budget; field-weighting is a development candidate. The three labels are one-review citation-silver judgments, not complete relevance ground truth.",
+  "split": "development only; locked test untouched",
+  "query_count": 3,
+  "query_sha256": "6c29fe73a602dc54fea5562da65472244947648e77a32bbabdb681448f347738",
+  "corpus_sha256": "066c5531b3bb18baf1e868c736d18ca66f9b1d739c4d3ce7062fbb7ac4c5d62d",
+  "retrieval": "dataset-bm25",
+  "k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "systems": {
+    "full_query_bm25": {
+      "metrics": {
+        "recall@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "precision@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ndcg@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "precision@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ndcg@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall@5": {
+          "n": 3,
+          "macro_mean": 0.6666666666666666,
+          "case_bootstrap_ci_95": [
+            0.0,
+            1.0
+          ]
+        },
+        "precision@5": {
+          "n": 3,
+          "macro_mean": 0.13333333333333333,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.20000000000000004
+          ]
+        },
+        "mrr@5": {
+          "n": 3,
+          "macro_mean": 0.16666666666666666,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.25
+          ]
+        },
+        "ndcg@5": {
+          "n": 3,
+          "macro_mean": 0.28711770538226206,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.43067655807339306
+          ]
+        },
+        "recall@10": {
+          "n": 3,
+          "macro_mean": 1.0,
+          "case_bootstrap_ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "precision@10": {
+          "n": 3,
+          "macro_mean": 0.10000000000000002,
+          "case_bootstrap_ci_95": [
+            0.10000000000000002,
+            0.10000000000000002
+          ]
+        },
+        "mrr@10": {
+          "n": 3,
+          "macro_mean": 0.2222222222222222,
+          "case_bootstrap_ci_95": [
+            0.16666666666666666,
+            0.25
+          ]
+        },
+        "ndcg@10": {
+          "n": 3,
+          "macro_mean": 0.40585343441826943,
+          "case_bootstrap_ci_95": [
+            0.3562071871080222,
+            0.43067655807339306
+          ]
+        }
+      },
+      "per_case": {
+        "fresh-1173284": {
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "mrr@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "mrr@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.25,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "precision@10": 0.1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "relevant_ids": [
+            "403856"
+          ],
+          "retrieved_ids": [
+            "818453",
+            "1649431",
+            "519726",
+            "403856",
+            "963610",
+            "1326957",
+            "1681590",
+            "1878743",
+            "1827392",
+            "1684167"
+          ],
+          "retrieved_titles": [
+            "Tek Bahadur Bhujil vs Debi Singh Bhujil And Ors. on 26 February, 1965",
+            "Maturi Pullaiah And Anr. vs Maturi Narasimham And Ors. on 1 March, 1966",
+            "Mst. Rukhmabai vs Lala Laxminarayan And Others on 17 November, 1959",
+            "Nanni Bai And Others vs Gita Bai on 14 April, 1958",
+            "Chidambaraiyer And Others vs P. S. Renga Iyer And Others on 6 May, 1965",
+            "Kalwa Devadattam And Two Others vs The Union Of India And",
+            "Joint Family Of Udayan Chinubhai Etc vs Commissioner Of",
+            "Mallesappa Bandeppa Desai And Others vs Desai Mallappa And",
+            "Addanki Narayanappa & Anr vs Bhaskara Krishtappa And 13",
+            "Chinnathayi Alias Veeralakshmi vs Kulasekara Pandiya"
+          ]
+        },
+        "fresh-1622720": {
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "mrr@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "mrr@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.25,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "precision@10": 0.1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "relevant_ids": [
+            "1905495"
+          ],
+          "retrieved_ids": [
+            "1090707",
+            "1652416",
+            "996189",
+            "1905495",
+            "208761",
+            "1184690",
+            "1438487",
+            "456049",
+            "1622258",
+            "975141"
+          ],
+          "retrieved_titles": [
+            "Gurupad Khandappa Magdum vs Hirabai Khandappa Magdum",
+            "Angurbala Mullick vs Debabrata Mullick on 3 May, 1951",
+            "Shripad Gajanan Suthankar vs Dattaram Kashinath Suthankar",
+            "Thota Sesharathamma And Anr vs Thota Manikyamma (Dead)",
+            "Pavitri Devi And Anr. vs Darbari Singh And Ors. on 7 September, 1993",
+            "Kalawatibai vs Soiryabai And Others on 1 May, 1991",
+            "Ramji Dixit & Another vs Bhrigunath & Others on 12 January, 1968",
+            "Gogula Gurumurthy & Ors vs Kurimeti Ayyappa on 14 March, 1974",
+            "Lakshmana Nadar And Others vs R. Ramier on 14 April, 1953",
+            "Gopal Singh & Anr vs Dile Ram (Dead) By Lrs. & Ors on 6 October, 1987"
+          ]
+        },
+        "fresh-908801": {
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "mrr@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "mrr@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "mrr@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "precision@10": 0.1,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "relevant_ids": [
+            "647351"
+          ],
+          "retrieved_ids": [
+            "1431786",
+            "325729",
+            "865394",
+            "224976",
+            "1459796",
+            "647351",
+            "120358",
+            "1095477",
+            "1217538",
+            "1253855"
+          ],
+          "retrieved_titles": [
+            "Kavalappara Kottarathil Kochuni And ... vs The State Of Madras",
+            "Faqir Chand vs Harnam Kaur & Anr on 5 August, 1966",
+            "Purushothaman Nambudiri vs The State Of Kerala on 5 December, 1961",
+            "Dahya Lal And Others vs Rasul Mohammed Abdul Rahim on 3 May, 1962",
+            "Ahmad Hafiz Khan vs Mohammad Hasan Khan on 4 March, 1963",
+            "Rana Sheo Ambar Singh vs Allahabad Bank Ltd., Allahabad on 27 April, 1961",
+            "I. C. Golaknath & Ors vs State Of Punjab & Anrs.(With",
+            "R.B. Chaudhary Raghuraj Singh vs Murari Lal & Ors on 16 March, 1967",
+            "Shivashankar Prasad Shah & Ors vs Baikunth Nath Singh & Ors",
+            "State Of Bihar vs Rameshwar Pratap Narain Singhand ... on 25 April, 1961"
+          ]
+        }
+      }
+    },
+    "field_weighted_bm25": {
+      "metrics": {
+        "recall@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "precision@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ndcg@1": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "precision@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ndcg@3": {
+          "n": 3,
+          "macro_mean": 0.0,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall@5": {
+          "n": 3,
+          "macro_mean": 0.3333333333333333,
+          "case_bootstrap_ci_95": [
+            0.0,
+            1.0
+          ]
+        },
+        "precision@5": {
+          "n": 3,
+          "macro_mean": 0.06666666666666667,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.20000000000000004
+          ]
+        },
+        "mrr@5": {
+          "n": 3,
+          "macro_mean": 0.06666666666666667,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.20000000000000004
+          ]
+        },
+        "ndcg@5": {
+          "n": 3,
+          "macro_mean": 0.1289509357448472,
+          "case_bootstrap_ci_95": [
+            0.0,
+            0.38685280723454163
+          ]
+        },
+        "recall@10": {
+          "n": 3,
+          "macro_mean": 1.0,
+          "case_bootstrap_ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "precision@10": {
+          "n": 3,
+          "macro_mean": 0.10000000000000002,
+          "case_bootstrap_ci_95": [
+            0.10000000000000002,
+            0.10000000000000002
+          ]
+        },
+        "mrr@10": {
+          "n": 3,
+          "macro_mean": 0.15925925925925924,
+          "case_bootstrap_ci_95": [
+            0.1111111111111111,
+            0.20000000000000004
+          ]
+        },
+        "ndcg@10": {
+          "n": 3,
+          "macro_mean": 0.3480299966688483,
+          "case_bootstrap_ci_95": [
+            0.3010299956639812,
+            0.38685280723454163
+          ]
+        }
+      },
+      "per_case": {
+        "fresh-1173284": {
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "mrr@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "mrr@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "mrr@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "precision@10": 0.1,
+          "mrr@10": 0.1111111111111111,
+          "ndcg@10": 0.3010299956639812,
+          "relevant_ids": [
+            "403856"
+          ],
+          "retrieved_ids": [
+            "818453",
+            "963610",
+            "519726",
+            "1948089",
+            "963790",
+            "1649431",
+            "1582547",
+            "1326957",
+            "403856",
+            "1681590"
+          ],
+          "retrieved_titles": [
+            "Tek Bahadur Bhujil vs Debi Singh Bhujil And Ors. on 26 February, 1965",
+            "Chidambaraiyer And Others vs P. S. Renga Iyer And Others on 6 May, 1965",
+            "Mst. Rukhmabai vs Lala Laxminarayan And Others on 17 November, 1959",
+            "Firm Mukand Lal Veer Kumar & Anr vs Sri Purushottam Singh &",
+            "Shrimati Shantabai vs State Of Bombay & Others on 24 March, 1958",
+            "Maturi Pullaiah And Anr. vs Maturi Narasimham And Ors. on 1 March, 1966",
+            "Rachpal Mahraj vs Bhagwandas Darukaand Others on 5 May, 1950",
+            "Kalwa Devadattam And Two Others vs The Union Of India And",
+            "Nanni Bai And Others vs Gita Bai on 14 April, 1958",
+            "Joint Family Of Udayan Chinubhai Etc vs Commissioner Of"
+          ]
+        },
+        "fresh-1622720": {
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "mrr@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "mrr@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.2,
+          "ndcg@5": 0.38685280723454163,
+          "recall@10": 1.0,
+          "precision@10": 0.1,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.38685280723454163,
+          "relevant_ids": [
+            "1905495"
+          ],
+          "retrieved_ids": [
+            "1090707",
+            "1184690",
+            "1652416",
+            "975141",
+            "1905495",
+            "1622258",
+            "1138065",
+            "993554",
+            "485394",
+            "1095112"
+          ],
+          "retrieved_titles": [
+            "Gurupad Khandappa Magdum vs Hirabai Khandappa Magdum",
+            "Kalawatibai vs Soiryabai And Others on 1 May, 1991",
+            "Angurbala Mullick vs Debabrata Mullick on 3 May, 1951",
+            "Gopal Singh & Anr vs Dile Ram (Dead) By Lrs. & Ors on 6 October, 1987",
+            "Thota Sesharathamma And Anr vs Thota Manikyamma (Dead)",
+            "Lakshmana Nadar And Others vs R. Ramier on 14 April, 1953",
+            "Badri Pershad vs Smt. Kanso Devi on 26 August, 1969",
+            "Naraini Devi vs Smt. Ramo Devi And Ors on 18 December, 1975",
+            "V. Tulasamma & Ors vs V. Sesha Reddi (Dead) By L. Rs on 17 March, 1977",
+            "Kothi Satyanarayana vs Galla Sithayya & Others on 21 November, 1986"
+          ]
+        },
+        "fresh-908801": {
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "mrr@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "mrr@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "mrr@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "precision@10": 0.1,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "relevant_ids": [
+            "647351"
+          ],
+          "retrieved_ids": [
+            "1431786",
+            "865394",
+            "1459796",
+            "224976",
+            "1253855",
+            "647351",
+            "21266288",
+            "120358",
+            "49043",
+            "322589"
+          ],
+          "retrieved_titles": [
+            "Kavalappara Kottarathil Kochuni And ... vs The State Of Madras",
+            "Purushothaman Nambudiri vs The State Of Kerala on 5 December, 1961",
+            "Ahmad Hafiz Khan vs Mohammad Hasan Khan on 4 March, 1963",
+            "Dahya Lal And Others vs Rasul Mohammed Abdul Rahim on 3 May, 1962",
+            "State Of Bihar vs Rameshwar Pratap Narain Singhand ... on 25 April, 1961",
+            "Rana Sheo Ambar Singh vs Allahabad Bank Ltd., Allahabad on 27 April, 1961",
+            "I.C. Golak Nath And Ors. vs State Of Punjab And Anr. on 27 February, 1967",
+            "I. C. Golaknath & Ors vs State Of Punjab & Anrs.(With",
+            "The State Of Bihar vs Maharajadhiraja Sir Kameshwar Singh Of",
+            "Deputy Commissioner And Collector, ... vs Durga Nath Sarma on 15 September, 1967"
+          ]
+        }
+      }
+    }
+  },
+  "paired_differences": {
+    "recall@1": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "precision@1": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "mrr@1": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ndcg@1": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "recall@3": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "precision@3": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "mrr@3": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ndcg@3": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "recall@5": {
+      "mean_difference_weighted_minus_full": -0.3333333333333333,
+      "case_bootstrap_ci_95": [
+        -1.0,
+        0.0
+      ]
+    },
+    "precision@5": {
+      "mean_difference_weighted_minus_full": -0.06666666666666667,
+      "case_bootstrap_ci_95": [
+        -0.20000000000000004,
+        0.0
+      ]
+    },
+    "mrr@5": {
+      "mean_difference_weighted_minus_full": -0.09999999999999999,
+      "case_bootstrap_ci_95": [
+        -0.25,
+        0.0
+      ]
+    },
+    "ndcg@5": {
+      "mean_difference_weighted_minus_full": -0.15816676963741483,
+      "case_bootstrap_ci_95": [
+        -0.43067655807339306,
+        0.0
+      ]
+    },
+    "recall@10": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "precision@10": {
+      "mean_difference_weighted_minus_full": 0.0,
+      "case_bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "mrr@10": {
+      "mean_difference_weighted_minus_full": -0.06296296296296296,
+      "case_bootstrap_ci_95": [
+        -0.1388888888888889,
+        0.0
+      ]
+    },
+    "ndcg@10": {
+      "mean_difference_weighted_minus_full": -0.05782343774942109,
+      "case_bootstrap_ci_95": [
+        -0.12964656240941186,
+        0.0
+      ]
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261129,
+    "unit": "query case"
+  }
+}

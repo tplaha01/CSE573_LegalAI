@@ -1,0 +1,1108 @@
+{
+  "interpretation": "Exploratory nested case-grouped development evaluation on the existing single-reviewed labels.",
+  "metrics": {
+    "accuracy": 0.6837606837606838,
+    "balanced_accuracy": 0.6135222672064777,
+    "macro_f1": 0.6282765466153974,
+    "weighted_f1": 0.6752683625034028,
+    "per_class": {
+      "ARGUMENTS": {
+        "precision": 0.375,
+        "recall": 0.23076923076923078,
+        "f1": 0.2857142857142857,
+        "support": 13
+      },
+      "DECISION": {
+        "precision": 0.7777777777777778,
+        "recall": 0.7,
+        "f1": 0.7368421052631579,
+        "support": 20
+      },
+      "FACTS": {
+        "precision": 0.5833333333333334,
+        "recall": 0.7368421052631579,
+        "f1": 0.6511627906976745,
+        "support": 19
+      },
+      "ISSUE": {
+        "precision": 0.9,
+        "recall": 0.6,
+        "f1": 0.72,
+        "support": 15
+      },
+      "REASONING": {
+        "precision": 0.7017543859649122,
+        "recall": 0.8,
+        "f1": 0.7476635514018691,
+        "support": 50
+      }
+    }
+  },
+  "folds": [
+    {
+      "training_cases": [
+        "1114841",
+        "1136921",
+        "1181948",
+        "1210794",
+        "123036",
+        "1238129",
+        "12846086",
+        "130733451",
+        "1320487",
+        "1336616",
+        "1338872",
+        "137645444",
+        "137854586",
+        "1446894",
+        "1474119",
+        "1561222",
+        "1578200",
+        "159675077",
+        "159930938",
+        "1628280",
+        "163591852",
+        "1650872",
+        "167236031",
+        "1727920",
+        "1745889",
+        "179507118",
+        "1798508",
+        "187451124",
+        "1893329",
+        "226270",
+        "231673",
+        "42885821",
+        "44789",
+        "471083",
+        "513801",
+        "527065",
+        "56824826",
+        "622430",
+        "666909",
+        "67957702",
+        "706300",
+        "71246029",
+        "73887298",
+        "739751",
+        "859804",
+        "879535",
+        "880174",
+        "927323",
+        "92780964",
+        "969224"
+      ],
+      "evaluation_cases": [
+        "100693898",
+        "1101786",
+        "1141880",
+        "125531383",
+        "1351797",
+        "1378066",
+        "157807135",
+        "306336",
+        "358754",
+        "45932283",
+        "643909",
+        "85317640"
+      ],
+      "settings": {
+        "clf__C": "0.01",
+        "scale": "passthrough"
+      }
+    },
+    {
+      "training_cases": [
+        "100693898",
+        "1101786",
+        "1114841",
+        "1136921",
+        "1141880",
+        "1181948",
+        "1210794",
+        "123036",
+        "125531383",
+        "130733451",
+        "1336616",
+        "1338872",
+        "1351797",
+        "137645444",
+        "1378066",
+        "137854586",
+        "1446894",
+        "1474119",
+        "1561222",
+        "157807135",
+        "1578200",
+        "159930938",
+        "1628280",
+        "1650872",
+        "1727920",
+        "1745889",
+        "179507118",
+        "1798508",
+        "187451124",
+        "1893329",
+        "226270",
+        "306336",
+        "358754",
+        "42885821",
+        "44789",
+        "45932283",
+        "471083",
+        "513801",
+        "527065",
+        "56824826",
+        "643909",
+        "706300",
+        "71246029",
+        "73887298",
+        "85317640",
+        "880174",
+        "927323",
+        "969224"
+      ],
+      "evaluation_cases": [
+        "1238129",
+        "12846086",
+        "1320487",
+        "159675077",
+        "163591852",
+        "167236031",
+        "231673",
+        "622430",
+        "666909",
+        "67957702",
+        "739751",
+        "859804",
+        "879535",
+        "92780964"
+      ],
+      "settings": {
+        "clf__C": "0.01",
+        "scale": "passthrough"
+      }
+    },
+    {
+      "training_cases": [
+        "100693898",
+        "1101786",
+        "1136921",
+        "1141880",
+        "1181948",
+        "1210794",
+        "123036",
+        "1238129",
+        "125531383",
+        "12846086",
+        "130733451",
+        "1320487",
+        "1351797",
+        "137645444",
+        "1378066",
+        "1446894",
+        "157807135",
+        "1578200",
+        "159675077",
+        "1628280",
+        "163591852",
+        "167236031",
+        "1727920",
+        "1745889",
+        "179507118",
+        "1798508",
+        "187451124",
+        "1893329",
+        "226270",
+        "231673",
+        "306336",
+        "358754",
+        "44789",
+        "45932283",
+        "471083",
+        "513801",
+        "56824826",
+        "622430",
+        "643909",
+        "666909",
+        "67957702",
+        "706300",
+        "71246029",
+        "73887298",
+        "739751",
+        "85317640",
+        "859804",
+        "879535",
+        "92780964",
+        "969224"
+      ],
+      "evaluation_cases": [
+        "1114841",
+        "1336616",
+        "1338872",
+        "137854586",
+        "1474119",
+        "1561222",
+        "159930938",
+        "1650872",
+        "42885821",
+        "527065",
+        "880174",
+        "927323"
+      ],
+      "settings": {
+        "clf__C": "0.01",
+        "scale": "passthrough"
+      }
+    },
+    {
+      "training_cases": [
+        "100693898",
+        "1101786",
+        "1114841",
+        "1141880",
+        "1181948",
+        "1210794",
+        "1238129",
+        "125531383",
+        "12846086",
+        "1320487",
+        "1336616",
+        "1338872",
+        "1351797",
+        "1378066",
+        "137854586",
+        "1446894",
+        "1474119",
+        "1561222",
+        "157807135",
+        "1578200",
+        "159675077",
+        "159930938",
+        "163591852",
+        "1650872",
+        "167236031",
+        "1727920",
+        "1745889",
+        "1893329",
+        "226270",
+        "231673",
+        "306336",
+        "358754",
+        "42885821",
+        "44789",
+        "45932283",
+        "471083",
+        "527065",
+        "622430",
+        "643909",
+        "666909",
+        "67957702",
+        "73887298",
+        "739751",
+        "85317640",
+        "859804",
+        "879535",
+        "880174",
+        "927323",
+        "92780964"
+      ],
+      "evaluation_cases": [
+        "1136921",
+        "123036",
+        "130733451",
+        "137645444",
+        "1628280",
+        "179507118",
+        "1798508",
+        "187451124",
+        "513801",
+        "56824826",
+        "706300",
+        "71246029",
+        "969224"
+      ],
+      "settings": {
+        "clf__C": "0.1",
+        "scale": "passthrough"
+      }
+    },
+    {
+      "training_cases": [
+        "100693898",
+        "1101786",
+        "1114841",
+        "1136921",
+        "1141880",
+        "123036",
+        "1238129",
+        "125531383",
+        "12846086",
+        "130733451",
+        "1320487",
+        "1336616",
+        "1338872",
+        "1351797",
+        "137645444",
+        "1378066",
+        "137854586",
+        "1474119",
+        "1561222",
+        "157807135",
+        "159675077",
+        "159930938",
+        "1628280",
+        "163591852",
+        "1650872",
+        "167236031",
+        "179507118",
+        "1798508",
+        "187451124",
+        "231673",
+        "306336",
+        "358754",
+        "42885821",
+        "45932283",
+        "513801",
+        "527065",
+        "56824826",
+        "622430",
+        "643909",
+        "666909",
+        "67957702",
+        "706300",
+        "71246029",
+        "739751",
+        "85317640",
+        "859804",
+        "879535",
+        "880174",
+        "927323",
+        "92780964",
+        "969224"
+      ],
+      "evaluation_cases": [
+        "1181948",
+        "1210794",
+        "1446894",
+        "1578200",
+        "1727920",
+        "1745889",
+        "1893329",
+        "226270",
+        "44789",
+        "471083",
+        "73887298"
+      ],
+      "settings": {
+        "clf__C": "0.01",
+        "scale": "StandardScaler()"
+      }
+    }
+  ],
+  "locked_case_overlap": [],
+  "predictions": [
+    {
+      "sample_id": "44789_s81b61d6e870d42b6",
+      "doc_id": "44789",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "123036_s7e112fa4590c4a1b",
+      "doc_id": "123036",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "123036_s90dff9a41a54f897",
+      "doc_id": "123036",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "226270_s6dbd0b5d861b986c",
+      "doc_id": "226270",
+      "gold": "ARGUMENTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "226270_s1de4e80901eb4775",
+      "doc_id": "226270",
+      "gold": "REASONING",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "231673_s50a94523131dbb2e",
+      "doc_id": "231673",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "231673_s60afeb60eb4c1703",
+      "doc_id": "231673",
+      "gold": "FACTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "231673_s6e78122995d60e53",
+      "doc_id": "231673",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "231673_s4b51c1fcb83390c1",
+      "doc_id": "231673",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "306336_sf75eab5d329d1651",
+      "doc_id": "306336",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "358754_sf654a72577c0cf5b",
+      "doc_id": "358754",
+      "gold": "DECISION",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "471083_sa2a357be11bf42b1",
+      "doc_id": "471083",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "513801_s842a1f5f8f61856e",
+      "doc_id": "513801",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "527065_s3b105afde06dc89c",
+      "doc_id": "527065",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "527065_s8a755800590c29be",
+      "doc_id": "527065",
+      "gold": "ARGUMENTS",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "622430_s1d92eea5cc6bf5a0",
+      "doc_id": "622430",
+      "gold": "REASONING",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "643909_se657e7e9fa39b038",
+      "doc_id": "643909",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "643909_s4ef1c731db418c53",
+      "doc_id": "643909",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "666909_s817060d3ceb93a02",
+      "doc_id": "666909",
+      "gold": "REASONING",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "666909_s16fef5f3e1aa00ba",
+      "doc_id": "666909",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "706300_s7d364792d4a02a4e",
+      "doc_id": "706300",
+      "gold": "ISSUE",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "739751_s25f0bc6f694b4489",
+      "doc_id": "739751",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "859804_se94aeb3f74fe4645",
+      "doc_id": "859804",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "879535_s251c50059b4a3f4c",
+      "doc_id": "879535",
+      "gold": "ARGUMENTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "879535_se85592bf9cf8b69f",
+      "doc_id": "879535",
+      "gold": "ARGUMENTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "879535_se1b957f2603513fd",
+      "doc_id": "879535",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "879535_s94070c4c8d74be51",
+      "doc_id": "879535",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "879535_sea11f7b8ebcee725",
+      "doc_id": "879535",
+      "gold": "DECISION",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "879535_s3fefabe93daeef53",
+      "doc_id": "879535",
+      "gold": "DECISION",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "880174_s69c2b982e06436eb",
+      "doc_id": "880174",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "927323_s105ffe847ac4c5c4",
+      "doc_id": "927323",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "969224_s662879334633d780",
+      "doc_id": "969224",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1101786_s2dd214f1aa6af504",
+      "doc_id": "1101786",
+      "gold": "ISSUE",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1114841_sc5d12235efe9597c",
+      "doc_id": "1114841",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "1114841_s7c00f41bf063b094",
+      "doc_id": "1114841",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "1136921_sf417ce75a8ef2331",
+      "doc_id": "1136921",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1136921_s80f2fb26f86a11dc",
+      "doc_id": "1136921",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "1141880_s6afdad0bea67640c",
+      "doc_id": "1141880",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1181948_sd8cc1af69d80ffff",
+      "doc_id": "1181948",
+      "gold": "REASONING",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "1210794_sd28c33f416b43b8e",
+      "doc_id": "1210794",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "1210794_s6eea5cf4d19406c3",
+      "doc_id": "1210794",
+      "gold": "FACTS",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "1210794_s22fc335fc41fec7f",
+      "doc_id": "1210794",
+      "gold": "DECISION",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "1210794_s9583d3ae5a1f9e96",
+      "doc_id": "1210794",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "1238129_s3a7af91d8a2912dc",
+      "doc_id": "1238129",
+      "gold": "FACTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1320487_sa082e0eb3a9995a6",
+      "doc_id": "1320487",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "1336616_sc700c0e633b9cf2c",
+      "doc_id": "1336616",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1338872_s997b478e16a69b65",
+      "doc_id": "1338872",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1338872_s9e653b92ca5c98f9",
+      "doc_id": "1338872",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1351797_sd8a3dae2f025d83e",
+      "doc_id": "1351797",
+      "gold": "ARGUMENTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1351797_sab28cabb8b45ca22",
+      "doc_id": "1351797",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "1378066_s12eb7789e04d5bd4",
+      "doc_id": "1378066",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1446894_s38be24d554d2c882",
+      "doc_id": "1446894",
+      "gold": "REASONING",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "1474119_s75f5224d44fc6c03",
+      "doc_id": "1474119",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1561222_s177559965fb47caa",
+      "doc_id": "1561222",
+      "gold": "ARGUMENTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1561222_sea854fa892f99134",
+      "doc_id": "1561222",
+      "gold": "ARGUMENTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1561222_sb2039e001abd8d61",
+      "doc_id": "1561222",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1561222_s9034ab8aa6c41836",
+      "doc_id": "1561222",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1578200_s8b1c8425acebb314",
+      "doc_id": "1578200",
+      "gold": "ISSUE",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1628280_sa9316a8ab0d45225",
+      "doc_id": "1628280",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1650872_s91b1c78e91dd4f67",
+      "doc_id": "1650872",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1727920_s3356fc7424df6104",
+      "doc_id": "1727920",
+      "gold": "REASONING",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "1745889_s1945361ce4fb8b74",
+      "doc_id": "1745889",
+      "gold": "ISSUE",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "1798508_s65fe288cd594f4c9",
+      "doc_id": "1798508",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "1893329_sfca87f913506c23a",
+      "doc_id": "1893329",
+      "gold": "ISSUE",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "12846086_scb939417edfd8943",
+      "doc_id": "12846086",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "12846086_s36080c682b30b7d9",
+      "doc_id": "12846086",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "12846086_sad4f333f03fca330",
+      "doc_id": "12846086",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "42885821_s3c6927fd8f47f761",
+      "doc_id": "42885821",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "42885821_s0400ec5c9a892469",
+      "doc_id": "42885821",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "45932283_s75b0844010756506",
+      "doc_id": "45932283",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "56824826_s8d28f9238273ba2d",
+      "doc_id": "56824826",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "56824826_s9d4f5f55c3c845a6",
+      "doc_id": "56824826",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "56824826_s14a774a0124ce2b2",
+      "doc_id": "56824826",
+      "gold": "ARGUMENTS",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "56824826_s7128d607d652df48",
+      "doc_id": "56824826",
+      "gold": "ARGUMENTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "56824826_sd7c66d220d1d6332",
+      "doc_id": "56824826",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "56824826_s6ef75a2b10177384",
+      "doc_id": "56824826",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "67957702_sc7fe16533e75de47",
+      "doc_id": "67957702",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "71246029_sb2ffb6a5a3ebb83f",
+      "doc_id": "71246029",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "73887298_sdf997f608aef4fce",
+      "doc_id": "73887298",
+      "gold": "ARGUMENTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "73887298_s155fe8428c9018ba",
+      "doc_id": "73887298",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "73887298_s729d6a84d8a3ecfc",
+      "doc_id": "73887298",
+      "gold": "REASONING",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "73887298_saf0b37d3ba186e2e",
+      "doc_id": "73887298",
+      "gold": "REASONING",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "73887298_s23199b276bc75df3",
+      "doc_id": "73887298",
+      "gold": "DECISION",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "73887298_sce2d49803b54d45c",
+      "doc_id": "73887298",
+      "gold": "DECISION",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "85317640_sa094e085e8a63454",
+      "doc_id": "85317640",
+      "gold": "ARGUMENTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "85317640_s0f76abda70acaf58",
+      "doc_id": "85317640",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "85317640_s184d7f97f40e0f62",
+      "doc_id": "85317640",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "85317640_s54062380fafdc230",
+      "doc_id": "85317640",
+      "gold": "FACTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "92780964_s03949cb389e843dc",
+      "doc_id": "92780964",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "100693898_s3e9738ce6cc78871",
+      "doc_id": "100693898",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "100693898_s1241cce84bd73172",
+      "doc_id": "100693898",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "100693898_sa2d6f0bbd26fc820",
+      "doc_id": "100693898",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "100693898_s824fb8fa0505aa68",
+      "doc_id": "100693898",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "100693898_s4e002813cb883cf2",
+      "doc_id": "100693898",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "100693898_s2263dc60c99b5f90",
+      "doc_id": "100693898",
+      "gold": "REASONING",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "100693898_s5a17caf10ac8d474",
+      "doc_id": "100693898",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "100693898_s601445bb153903e4",
+      "doc_id": "100693898",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "125531383_s06ac753a6cfd75a6",
+      "doc_id": "125531383",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "130733451_s98f89197fb8edf4c",
+      "doc_id": "130733451",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "130733451_sfbbbd282b9860409",
+      "doc_id": "130733451",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "137645444_s6dedd978b23ee004",
+      "doc_id": "137645444",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "137854586_s3a436584ed55bede",
+      "doc_id": "137854586",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "137854586_s295848e54e18775f",
+      "doc_id": "137854586",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "137854586_sebf27a66a7536df7",
+      "doc_id": "137854586",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "137854586_sbdf4c1eb2710af20",
+      "doc_id": "137854586",
+      "gold": "REASONING",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "137854586_s55b5173a990112f8",
+      "doc_id": "137854586",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "137854586_s02b7f8845c2c9264",
+      "doc_id": "137854586",
+      "gold": "DECISION",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "157807135_sacda3f4a23b92954",
+      "doc_id": "157807135",
+      "gold": "ISSUE",
+      "prediction": "ISSUE"
+    },
+    {
+      "sample_id": "159675077_sd5bc830aa7492601",
+      "doc_id": "159675077",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "159930938_se3d01dff95b7562e",
+      "doc_id": "159930938",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "163591852_sa176307ff38f1be5",
+      "doc_id": "163591852",
+      "gold": "FACTS",
+      "prediction": "REASONING"
+    },
+    {
+      "sample_id": "167236031_sc02a990f5c85a32c",
+      "doc_id": "167236031",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "179507118_s847ae664df9a9b93",
+      "doc_id": "179507118",
+      "gold": "ISSUE",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "187451124_s0d0ec79855933864",
+      "doc_id": "187451124",
+      "gold": "ARGUMENTS",
+      "prediction": "ARGUMENTS"
+    },
+    {
+      "sample_id": "187451124_s6df3e1e1fda4e9ec",
+      "doc_id": "187451124",
+      "gold": "ARGUMENTS",
+      "prediction": "DECISION"
+    },
+    {
+      "sample_id": "187451124_sd3cde5a1d9739448",
+      "doc_id": "187451124",
+      "gold": "FACTS",
+      "prediction": "FACTS"
+    },
+    {
+      "sample_id": "187451124_sf349fa265a8faaff",
+      "doc_id": "187451124",
+      "gold": "REASONING",
+      "prediction": "REASONING"
+    }
+  ]
+}

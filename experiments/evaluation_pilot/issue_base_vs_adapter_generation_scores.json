@@ -1,0 +1,125 @@
+{
+  "interpretation": "Paired development-only generation diagnostics. Valid JSON is not issue correctness; no gold labels are included, so issue precision/recall/F1 are not computable.",
+  "systems": {
+    "base": {
+      "cases": 12,
+      "schema_valid": 12,
+      "schema_valid_rate": 1.0,
+      "token_limit_hits": 0,
+      "token_limit_hit_rate": 0.0,
+      "valid_issue_count": {
+        "n_valid_outputs": 12,
+        "total": 40,
+        "mean_per_valid_output": 3.3333333333333335
+      },
+      "valid_issue_string_uniqueness": {
+        "total_strings": 40,
+        "unique_normalized_strings": 40,
+        "duplicate_strings": 0,
+        "unique_ratio": 1.0
+      },
+      "latency_seconds": {
+        "mean": 2.6499916666666667,
+        "median": 2.24395,
+        "total": 31.7999
+      },
+      "new_tokens": {
+        "mean": 77.91666666666667,
+        "median": 70.0,
+        "total": 935
+      },
+      "invalid_reasons": {}
+    },
+    "adapter": {
+      "cases": 12,
+      "schema_valid": 3,
+      "schema_valid_rate": 0.25,
+      "token_limit_hits": 9,
+      "token_limit_hit_rate": 0.75,
+      "valid_issue_count": {
+        "n_valid_outputs": 3,
+        "total": 12,
+        "mean_per_valid_output": 4
+      },
+      "valid_issue_string_uniqueness": {
+        "total_strings": 12,
+        "unique_normalized_strings": 11,
+        "duplicate_strings": 1,
+        "unique_ratio": 0.9166666666666666
+      },
+      "latency_seconds": {
+        "mean": 47.40143333333334,
+        "median": 59.72485,
+        "total": 568.8172
+      },
+      "new_tokens": {
+        "mean": 812,
+        "median": 1024.0,
+        "total": 9744
+      },
+      "invalid_reasons": {
+        "invalid_json: Expecting value at char 4901": 1,
+        "invalid_json: Unterminated string starting at at char 5230": 1,
+        "invalid_json: Unterminated string starting at at char 5126": 1,
+        "invalid_json: Unterminated string starting at at char 5087": 1,
+        "invalid_json: Unterminated string starting at at char 5133": 1,
+        "invalid_json: Unterminated string starting at at char 4994": 1,
+        "invalid_json: Unterminated string starting at at char 4834": 1,
+        "invalid_json: Unterminated string starting at at char 4843": 1,
+        "invalid_json: Unterminated string starting at at char 4955": 1
+      }
+    }
+  },
+  "paired_adapter_minus_base": {
+    "schema_valid_rate_difference": {
+      "mean": -0.75,
+      "case_bootstrap_ci_95": [
+        -1.0,
+        -0.5
+      ]
+    },
+    "token_limit_hit_rate_difference": {
+      "mean": 0.75,
+      "case_bootstrap_ci_95": [
+        0.5,
+        1.0
+      ]
+    },
+    "latency_seconds_difference": {
+      "mean": 44.751441666666665,
+      "case_bootstrap_ci_95": [
+        31.9025,
+        56.73631666666666
+      ]
+    }
+  },
+  "run_metadata": {
+    "base": {
+      "mode": "base",
+      "model": "Qwen/Qwen3-8B",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "adapter_sha256": null,
+      "issue_prompt_version": "issue-only-json-v1",
+      "max_new_tokens": 1024,
+      "do_sample": false,
+      "thinking_enabled": false,
+      "input_sha256": "6e8d3fa850ba6bbe7ec479e661df46b2d610e1d38aa2dd16308ce08ff19a6391"
+    },
+    "adapter": {
+      "mode": "adapter",
+      "model": "Qwen/Qwen3-8B",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "adapter_sha256": "df866e70f4ba89226ace18fc1cd1435efb59d1d3cb925fc363ef85f2eba23bde",
+      "issue_prompt_version": "issue-only-json-v1",
+      "max_new_tokens": 1024,
+      "do_sample": false,
+      "thinking_enabled": false,
+      "input_sha256": "6e8d3fa850ba6bbe7ec479e661df46b2d610e1d38aa2dd16308ce08ff19a6391"
+    },
+    "input_sha256": "6e8d3fa850ba6bbe7ec479e661df46b2d610e1d38aa2dd16308ce08ff19a6391",
+    "base_output_sha256": "6b53e1953d3e16a971e57f091b6e972b55e58f81e599d0a7978f4d8178255fe2",
+    "adapter_output_sha256": "4af6850b3ccf5975132cf43d88f648932a3962c3684188cf776a91d6dfe05878"
+  },
+  "semantic_issue_precision_recall_f1": null,
+  "semantic_issue_score_reason": "Source-reviewed gold issue labels and blind adjudicated matches are not available for these 12 cases."
+}

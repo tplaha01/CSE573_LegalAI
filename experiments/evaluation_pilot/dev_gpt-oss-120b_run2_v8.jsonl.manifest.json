@@ -1,0 +1,37 @@
+{
+  "run_id": "42de615048654ef99aed93dc9b1cfaa5",
+  "status": "complete_with_request_failures",
+  "started_at_utc": "2026-11-30T00:57:20.513245+00:00",
+  "finished_at_utc": "2026-11-30T01:21:13.319050+00:00",
+  "query_set_sha256": "6c29fe73a602dc54fea5562da65472244947648e77a32bbabdb681448f347738",
+  "requested_samples": 20,
+  "completed_samples": 20,
+  "request_failures": 5,
+  "use_llm": true,
+  "raw_output_enabled": true,
+  "app_health": {
+    "status": "ok",
+    "version": "0.2.0",
+    "retrieval": "dataset-bm25",
+    "corpus_kind": "judgment_text",
+    "corpus_source": "case_years_with_text.csv",
+    "corpus_passages": 242445,
+    "corpus_sha256": "066c5531b3bb18baf1e868c736d18ca66f9b1d739c4d3ce7062fbb7ac4c5d62d",
+    "corpus_date_conflicted_cases": 10,
+    "corpus_undated_cases": 0,
+    "generation": "llm-configured-unverified",
+    "configured_model": "gpt-oss-120b",
+    "llm_configured": true,
+    "llm_client_installed": true,
+    "fine_tuned_adapter": "not-integrated",
+    "graph": "not-configured",
+    "prompt_version": "grounded-case-comparison-json-v8",
+    "max_output_tokens": 2400
+  },
+  "run_output": "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_gpt-oss-120b_run2_v8.jsonl",
+  "review_outputs": [
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_gpt-oss-120b_review2_v8.reviewer1.jsonl",
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_gpt-oss-120b_review2_v8.reviewer2.jsonl",
+    "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\.worktrees\\taran-main\\experiments\\evaluation_pilot\\dev_gpt-oss-120b_review2_v8.adjudication.jsonl"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "reviewer_id": "Codex",
+  "blinded_to": [
+    "silver labels",
+    "model predictions"
+  ],
+  "reviewed_cases": 25,
+  "candidate_sentences": 39,
+  "valid_reviewed_sentences": 37,
+  "review_required_count": 2,
+  "silver_agreement_on_valid_reviewed": 0.1891891891891892,
+  "reviewed_label_counts": {
+    "REASONING": 20,
+    "DECISION": 7,
+    "ARGUMENTS": 3,
+    "FACTS": 6,
+    "ISSUE": 1
+  },
+  "silver_disagreements": [
+    {
+      "sample_id": "1136921_sf417ce75a8ef2331",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "REASONING",
+      "note": "Summarizes and applies prior contract-limitation decisions."
+    },
+    {
+      "sample_id": "130733451_sfbbbd282b9860409",
+      "silver_role": "DECISION",
+      "reviewed_role": "REASONING",
+      "note": "Court's own appraisal of evidence and conclusion on conviction."
+    },
+    {
+      "sample_id": "130733451_s98f89197fb8edf4c",
+      "silver_role": "FACTS",
+      "reviewed_role": "REASONING",
+      "note": "Interprets the statutory meaning of gratification."
+    },
+    {
+      "sample_id": "12846086_scb939417edfd8943",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "States the Court's standard for condoning delay and abatement."
+    },
+    {
+      "sample_id": "12846086_s36080c682b30b7d9",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Introduces and quotes a prior legal proposition applied in analysis."
+    },
+    {
+      "sample_id": "1351797_sd8a3dae2f025d83e",
+      "silver_role": "REASONING",
+      "reviewed_role": "ARGUMENTS",
+      "note": "Attributes a legal contention to Mr. Nariman."
+    },
+    {
+      "sample_id": "643909_se657e7e9fa39b038",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "REASONING",
+      "note": "Sets out statutory powers relevant to the Court's analysis."
+    },
+    {
+      "sample_id": "643909_s4ef1c731db418c53",
+      "silver_role": "DECISION",
+      "reviewed_role": "FACTS",
+      "note": "Reports the company's procedural history and party status."
+    },
+    {
+      "sample_id": "739751_s25f0bc6f694b4489",
+      "silver_role": "DECISION",
+      "reviewed_role": "REASONING",
+      "note": "Quotes statutory revision powers relevant to the legal analysis."
+    },
+    {
+      "sample_id": "42885821_s0400ec5c9a892469",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Explains the constitutional meaning and reach of deprivation under Article 300-A."
+    },
+    {
+      "sample_id": "42885821_s3c6927fd8f47f761",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Uses a historical legal precedent to explain the doctrine of necessity."
+    },
+    {
+      "sample_id": "527065_s3b105afde06dc89c",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "DECISION",
+      "note": "Declares the Act invalid; states the outcome."
+    },
+    {
+      "sample_id": "527065_s8a755800590c29be",
+      "silver_role": "DECISION",
+      "reviewed_role": "ARGUMENTS",
+      "note": "Presents counsel's submission that the Act violates Article 26(c)."
+    },
+    {
+      "sample_id": "1338872_s997b478e16a69b65",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "REASONING",
+      "note": "Applies prior decisions to conclude the municipality's valuation authority is limited."
+    },
+    {
+      "sample_id": "1338872_s9e653b92ca5c98f9",
+      "silver_role": "DECISION",
+      "reviewed_role": "REASONING",
+      "note": "Interprets the phrase to let as part of statutory valuation analysis."
+    },
+    {
+      "sample_id": "1446894_s38be24d554d2c882",
+      "silver_role": "FACTS",
+      "reviewed_role": "REASONING",
+      "note": "Summarizes a precedent's legal holding as part of the Court's analysis."
+    },
+    {
+      "sample_id": "123036_s7e112fa4590c4a1b",
+      "silver_role": "ISSUE",
+      "reviewed_role": "DECISION",
+      "note": "Rejects interference and dismisses the appeal."
+    },
+    {
+      "sample_id": "123036_s90dff9a41a54f897",
+      "silver_role": "ISSUE",
+      "reviewed_role": "DECISION",
+      "note": "Dismisses appeal and issues costs direction."
+    },
+    {
+      "sample_id": "1114841_sc5d12235efe9597c",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "FACTS",
+      "note": "Describes factory occupancy and tax-demand notice chronology."
+    },
+    {
+      "sample_id": "1114841_s7c00f41bf063b094",
+      "silver_role": "DECISION",
+      "reviewed_role": "FACTS",
+      "note": "Procedural caption identifies the appeal and challenged High Court order."
+    },
+    {
+      "sample_id": "179507118_s847ae664df9a9b93",
+      "silver_role": "FACTS",
+      "reviewed_role": "ISSUE",
+      "note": "Frames a factual question for determination."
+    },
+    {
+      "sample_id": "226270_s1de4e80901eb4775",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "States a precedent-based rule on taking possession."
+    },
+    {
+      "sample_id": "226270_s6dbd0b5d861b986c",
+      "silver_role": "ISSUE",
+      "reviewed_role": "ARGUMENTS",
+      "note": "Explicitly attributes the constructive-res-judicata point to the Attorney General."
+    },
+    {
+      "sample_id": "137645444_s6dedd978b23ee004",
+      "silver_role": "FACTS",
+      "reviewed_role": "REASONING",
+      "note": "Court evaluates the plaintiff's failure to produce a registered document."
+    },
+    {
+      "sample_id": "159930938_se3d01dff95b7562e",
+      "silver_role": "REASONING",
+      "reviewed_role": "FACTS",
+      "note": "Describes the consumer forum's order and procedural history."
+    },
+    {
+      "sample_id": "666909_s16fef5f3e1aa00ba",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Explains why the opposing statutory interpretation overlooks the required proof."
+    },
+    {
+      "sample_id": "666909_s817060d3ceb93a02",
+      "silver_role": "ISSUE",
+      "reviewed_role": "REASONING",
+      "note": "Court applies waiver and contract-timing principles to the case."
+    },
+    {
+      "sample_id": "622430_s1d92eea5cc6bf5a0",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "REASONING",
+      "note": "Court weighs procedural conduct and applies its discretionary standard."
+    },
+    {
+      "sample_id": "44789_s81b61d6e870d42b6",
+      "silver_role": "REASONING",
+      "reviewed_role": "DECISION",
+      "note": "Operative disposition: appeals dismissed."
+    },
+    {
+      "sample_id": "167236031_sc02a990f5c85a32c",
+      "silver_role": "ARGUMENTS",
+      "reviewed_role": "FACTS",
+      "note": "Describes an earlier suit and the lower-court decree history."
+    }
+  ],
+  "locked_case_overlap": 0,
+  "interpretation": "Single-reviewer blind source review, not independent gold adjudication. REVIEW_REQUIRED snippets remain excluded from classification scoring and training."
+}

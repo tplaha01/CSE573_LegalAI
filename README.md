@@ -58,6 +58,25 @@ python -m pip install -r requirements.txt
 
 If PowerShell blocks environment activation, use `.venv\Scripts\python.exe` in place of `python`.
 
+## Run the local research app
+
+The app serves the browser UI and API from one local process. From the repository/worktree root in PowerShell, install the optional dense-retrieval dependencies and start the backend:
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-retrieval.txt
+Copy-Item .env.example .env   # only if you do not already have a local .env
+.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
+```
+
+Open <http://127.0.0.1:8000>. The runtime combines processed-chunk BM25, InLegalBERT/FAISS, full-text CSV BM25 when available, and citation-graph expansion. If dense dependencies are unavailable, the API reports that and continues with lexical retrieval. The UI requests AI comparison notes on each search; the query and retrieved passages are sent to the configured OpenAI-compatible endpoint when available. Use only public or synthetic material. Keep `.env` and local datasets out of Git.
+
+Optional legal-issue extraction is a separate Qwen3-8B LoRA feature and does not use the full-answer model. It remains disabled until local adapter weights and a compatible CUDA runtime are configured. See [`docs/ISSUE_EXTRACTION_SETUP.md`](docs/ISSUE_EXTRACTION_SETUP.md).
+
+On Windows, install the Microsoft Visual C++ 2015–2022 x64 Redistributable before enabling PyTorch dense retrieval. The app reports the active components at `/health` and keeps lexical and graph retrieval available if PyTorch cannot load.
+
+The `/health` endpoint reports which retrieval components loaded. Graph edges are derived reference matches and indicate a reported citation or mention, not proof of judicial reliance. Review quotations in linked full judgments; quote presence does not establish that an AI claim is legally supported. This system is for supervised research testing, not legal advice or public reliance.
+
 ## Run the data pipeline
 
 Place the approved citation and metadata inputs under `data/raw/`. Keep large or restricted PDF corpora outside Git. Point `--pdf-root` at the directory containing judgment PDFs; use `--pdf-manifest` when filenames cannot be matched through the normal mapping.

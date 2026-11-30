@@ -1,0 +1,336 @@
+{
+  "interpretation": "Provisional semantic issue extraction scores from one source-based annotator and one reviewer of model outputs. Not two-reviewer adjudicated; development split only; treat as pilot estimates.",
+  "scored_cases": 11,
+  "unscorable_cases": [
+    "fresh-1966631"
+  ],
+  "total_gold_issues": 33,
+  "systems": {
+    "base": {
+      "scoreable_cases": 11,
+      "schema_valid_outputs": 11,
+      "schema_valid_rate": 1.0,
+      "token_limit_hits": 0,
+      "token_limit_hit_rate": 0.0,
+      "prediction_count": 39,
+      "micro": {
+        "tp": 31,
+        "fp": 8,
+        "fn": 2,
+        "precision": 0.7948717948717948,
+        "recall": 0.9393939393939394,
+        "f1": 0.8611111111111112
+      },
+      "macro_case_precision": 0.8303030303030302,
+      "macro_case_recall": 0.9242424242424242,
+      "macro_case_f1": 0.8353535353535353,
+      "per_case": [
+        {
+          "sample_id": "fresh-1448438",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gold_issue_count": 5,
+          "prediction_count": 5
+        },
+        {
+          "sample_id": "fresh-1182204",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gold_issue_count": 4,
+          "prediction_count": 4
+        },
+        {
+          "sample_id": "fresh-82038",
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "gold_issue_count": 1,
+          "prediction_count": 3
+        },
+        {
+          "sample_id": "fresh-760665",
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gold_issue_count": 3,
+          "prediction_count": 3
+        },
+        {
+          "sample_id": "fresh-1424394",
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "gold_issue_count": 2,
+          "prediction_count": 4
+        },
+        {
+          "sample_id": "fresh-1730322",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gold_issue_count": 4,
+          "prediction_count": 4
+        },
+        {
+          "sample_id": "fresh-908801",
+          "tp": 3,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "gold_issue_count": 3,
+          "prediction_count": 6
+        },
+        {
+          "sample_id": "fresh-1319295",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gold_issue_count": 2,
+          "prediction_count": 2
+        },
+        {
+          "sample_id": "fresh-1173284",
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "gold_issue_count": 4,
+          "prediction_count": 5
+        },
+        {
+          "sample_id": "fresh-21852",
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "gold_issue_count": 3,
+          "prediction_count": 2
+        },
+        {
+          "sample_id": "fresh-622851",
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "gold_issue_count": 2,
+          "prediction_count": 1
+        }
+      ]
+    },
+    "adapter": {
+      "scoreable_cases": 11,
+      "schema_valid_outputs": 3,
+      "schema_valid_rate": 0.2727272727272727,
+      "token_limit_hits": 8,
+      "token_limit_hit_rate": 0.7272727272727273,
+      "prediction_count": 12,
+      "micro": {
+        "tp": 5,
+        "fp": 7,
+        "fn": 28,
+        "precision": 0.4166666666666667,
+        "recall": 0.15151515151515152,
+        "f1": 0.2222222222222222
+      },
+      "macro_case_precision": 0.13636363636363635,
+      "macro_case_recall": 0.2424242424242424,
+      "macro_case_f1": 0.15930735930735931,
+      "per_case": [
+        {
+          "sample_id": "fresh-1448438",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 5,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-1182204",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 4,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-82038",
+          "tp": 1,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1": 0.2857142857142857,
+          "gold_issue_count": 1,
+          "prediction_count": 6
+        },
+        {
+          "sample_id": "fresh-760665",
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 3,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-1424394",
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 2,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-1730322",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 4,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-908801",
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "gold_issue_count": 3,
+          "prediction_count": 3
+        },
+        {
+          "sample_id": "fresh-1319295",
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 2,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-1173284",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 4,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-21852",
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gold_issue_count": 3,
+          "prediction_count": 0
+        },
+        {
+          "sample_id": "fresh-622851",
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "gold_issue_count": 2,
+          "prediction_count": 3
+        }
+      ]
+    }
+  },
+  "micro_f1_case_bootstrap_ci_95": {
+    "base": [
+      0.7540983606557377,
+      0.9473684210526316
+    ],
+    "adapter": [
+      0.0,
+      0.4210526315789474
+    ]
+  },
+  "adapter_minus_base_macro_case_f1": {
+    "n_paired_cases": 11,
+    "mean_difference": -0.6760461760461761,
+    "case_bootstrap_ci_95": [
+      -0.9002886002886004,
+      -0.40606060606060607
+    ]
+  },
+  "matching_method": "Manual one-to-one semantic topical matches; invalid JSON counted as no predictions; repeated predictions count as false positives; topical matches do not certify correct legal outcomes.",
+  "task_compliance_review": {
+    "base_issue_form_predictions": 39,
+    "base_total_predictions": 40,
+    "adapter_issue_form_predictions": 0,
+    "adapter_total_predictions": 12,
+    "base_scoreable_issue_form_predictions": 38,
+    "base_scoreable_total_predictions": 39,
+    "adapter_strict_task_compliant_micro": {
+      "tp": 0,
+      "fp": 12,
+      "fn": 33,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "note": "Manual format review: adapter outputs are declarative rules/holdings, not issue formulations, even where one topical match is credited. Strict adapter score counts all 12 such statements as false positives and all gold issues as false negatives."
+  },
+  "annotation_sha256": "abbcab556476583e5910ed867c6e83eda0bd03246734b1731a99a0be8c850ed5",
+  "match_review_sha256": "c12d2e8a8ccf8843c4ca1d8dcca1b0dbddd9f23121396dcfce6b99c8def757bf",
+  "base_output_sha256": "6b53e1953d3e16a971e57f091b6e972b55e58f81e599d0a7978f4d8178255fe2",
+  "adapter_output_sha256": "4af6850b3ccf5975132cf43d88f648932a3962c3684188cf776a91d6dfe05878",
+  "independent_second_review": false,
+  "locked_test_used": false
+}

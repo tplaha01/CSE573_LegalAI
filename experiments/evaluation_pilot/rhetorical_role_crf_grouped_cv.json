@@ -1,0 +1,62 @@
+{
+  "interpretation": "Case-grouped 5-fold out-of-fold CRF diagnostic on heading-derived silver labels; not human-reviewed gold.",
+  "system": "Main-branch CRF design: TF-IDF term/context, relative position, text-shape, and neighbor similarity features.",
+  "cases": 85,
+  "sentences": 21226,
+  "label_counts": {
+    "FACTS": 5462,
+    "ISSUE": 4162,
+    "REASONING": 3343,
+    "DECISION": 4922,
+    "ARGUMENTS": 3337
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_cases": 68,
+      "test_cases": 17,
+      "scored_sentences": 5181
+    },
+    {
+      "fold": 2,
+      "train_cases": 64,
+      "test_cases": 21,
+      "scored_sentences": 4873
+    },
+    {
+      "fold": 3,
+      "train_cases": 68,
+      "test_cases": 17,
+      "scored_sentences": 4192
+    },
+    {
+      "fold": 4,
+      "train_cases": 73,
+      "test_cases": 12,
+      "scored_sentences": 3535
+    },
+    {
+      "fold": 5,
+      "train_cases": 67,
+      "test_cases": 18,
+      "scored_sentences": 3445
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.21742202958635637,
+    "balanced_accuracy": 0.2006910428300769,
+    "macro_f1": 0.18863731863616812,
+    "weighted_f1": 0.2030455201019185,
+    "per_class_f1": {
+      "ARGUMENTS": 0.2342253866928554,
+      "DECISION": 0.19718953501656575,
+      "FACTS": 0.390052561386993,
+      "ISSUE": 0.024777933613838243,
+      "REASONING": 0.09694117647058824
+    }
+  },
+  "provenance": {
+    "sentence_corpus_sha256": "0f59d301ba774e3907b1524b5192ceba1b82236d3fa3813db5d51a74cbd64768",
+    "locked_project_test_used": false
+  }
+}

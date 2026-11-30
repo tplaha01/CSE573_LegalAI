@@ -1,0 +1,75 @@
+{
+  "study_scope": "Paired development-only base-vs-issue-LoRA run; one-reviewer semantic annotation; locked test unused.",
+  "sample": {
+    "generation_cases": 12,
+    "scoreable_semantic_cases": 11,
+    "source_reviewed_gold_issues": 33
+  },
+  "paired_quality_delta_adapter_minus_base": {
+    "micro_precision": -0.37820512820512814,
+    "micro_recall": -0.787878787878788,
+    "micro_f1": -0.638888888888889,
+    "macro_case_f1": -0.676046176046176,
+    "macro_case_f1_case_bootstrap_ci_95": [
+      -0.9002886002886004,
+      -0.40606060606060607
+    ],
+    "schema_valid_rate": -0.75,
+    "token_limit_hit_rate": 0.75,
+    "latency_seconds_mean": 44.75144166666667
+  },
+  "failure_modes": {
+    "truncated_or_invalid_json": {
+      "adapter_generation_cases": 9,
+      "adapter_rate": 0.75,
+      "base_generation_cases": 0,
+      "base_rate": 0.0,
+      "scoreable_adapter_cases": 8,
+      "scoreable_adapter_rate": 0.7272727272727273
+    },
+    "issues_omitted": {
+      "adapter_fn": 28,
+      "adapter_fn_rate_of_gold_issues": 0.8484848484848485,
+      "base_fn": 2,
+      "base_fn_rate_of_gold_issues": 0.06060606060606061
+    },
+    "non_issue_form_outputs": {
+      "adapter_noncompliant_predictions": 12,
+      "adapter_total_predictions": 12,
+      "strict_issue_form_micro_f1": 0.0,
+      "base_issue_form_predictions": 39,
+      "base_scoreable_predictions": 39
+    },
+    "unsupported_or_extra_predictions_under_topical_matching": {
+      "adapter_fp": 7,
+      "base_fp": 8,
+      "adapter_exact_duplicate_strings": 1,
+      "adapter_cases_with_at_least_one_topical_match": 3,
+      "adapter_scoreable_cases": 11
+    },
+    "latency_and_length": {
+      "adapter_mean_seconds": 47.40143333333334,
+      "base_mean_seconds": 2.6499916666666667,
+      "latency_ratio": 17.88738958298611,
+      "adapter_mean_tokens": 812,
+      "base_mean_tokens": 77.91666666666667,
+      "token_ratio": 10.42139037433155
+    }
+  },
+  "improvements": {
+    "issue_extraction_quality": "No improvement measured; adapter is worse on every paired semantic and operational measure reported.",
+    "adapter_tp": 5,
+    "base_tp": 31,
+    "adapter_micro_f1": 0.2222222222222222,
+    "base_micro_f1": 0.8611111111111112,
+    "adapter_macro_case_f1": 0.15930735930735931,
+    "base_macro_case_f1": 0.8353535353535353
+  },
+  "limitations": [
+    "Semantic issue labels and one-to-one topical matches came from one reviewer; independent second review and adjudication were not performed.",
+    "Invalid/truncated generations count as no extractable predictions; semantic precision/recall are provisional.",
+    "Topical overlap can credit an adapter holding or rule statement even though it is the wrong task output; strict issue-form scoring is reported separately.",
+    "Small development pilot only. The 40-case locked test was not used.",
+    "The separate app helper A/B used sequential runs, adapter suggestions were available on only 3 cases, and provider errors clustered in the second run; do not infer a causal app-quality effect."
+  ]
+}

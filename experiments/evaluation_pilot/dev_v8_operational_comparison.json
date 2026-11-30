@@ -1,0 +1,152 @@
+{
+  "interpretation": "Operational and retrieval-parity diagnostics only. These do not measure legal correctness, claim support, issue F1, or retrieval relevance.",
+  "systems": {
+    "qwen": {
+      "cases": 20,
+      "request_responses": 20,
+      "request_failures": 0,
+      "request_success_rate": 1.0,
+      "generation_modes": {
+        "llm": 17,
+        "extractive": 3
+      },
+      "llm_accepted_answers": 17,
+      "llm_accepted_rate_all_cases": 0.85,
+      "llm_accepted_rate_wilson_ci_95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "llm_accepted_rate_returned_cases": 0.85,
+      "extractive_or_other_fallbacks": 3,
+      "claim_anchor_validation_passed": 17,
+      "citation_metadata_validation_passed": 20,
+      "displayed_claim_bullets": 41,
+      "citation_records": 100,
+      "retrieved_precedent_records": 100,
+      "query_case_retrievals": [],
+      "dated_precedent_decisions": 100,
+      "future_precedent_decisions_after_query_date": 0,
+      "future_precedent_cases": [],
+      "provider_models": {
+        "qwen38-27b": 20
+      },
+      "finish_reasons": {
+        "stop": 20
+      },
+      "failure_reasons": {
+        "generation: The model returned more than one comparison for a decision": 1,
+        "generation: Claim 3 quote does not occur in its cited passage": 2
+      },
+      "prompt_versions": [
+        "grounded-case-comparison-json-v8"
+      ],
+      "corpus_sha256_values": [
+        "066c5531b3bb18baf1e868c736d18ca66f9b1d739c4d3ce7062fbb7ac4c5d62d"
+      ],
+      "query_set_sha256_values": [
+        "6c29fe73a602dc54fea5562da65472244947648e77a32bbabdb681448f347738"
+      ]
+    },
+    "gpt_oss_120b": {
+      "cases": 20,
+      "request_responses": 15,
+      "request_failures": 5,
+      "request_success_rate": 0.75,
+      "generation_modes": {
+        "extractive": 11,
+        "llm": 4
+      },
+      "llm_accepted_answers": 4,
+      "llm_accepted_rate_all_cases": 0.2,
+      "llm_accepted_rate_wilson_ci_95": [
+        0.08065766257979806,
+        0.41601743225189364
+      ],
+      "llm_accepted_rate_returned_cases": 0.26666666666666666,
+      "extractive_or_other_fallbacks": 11,
+      "claim_anchor_validation_passed": 4,
+      "citation_metadata_validation_passed": 15,
+      "displayed_claim_bullets": 5,
+      "citation_records": 75,
+      "retrieved_precedent_records": 75,
+      "query_case_retrievals": [],
+      "dated_precedent_decisions": 75,
+      "future_precedent_decisions_after_query_date": 0,
+      "future_precedent_cases": [],
+      "provider_models": {
+        "gpt-oss-120b": 15
+      },
+      "finish_reasons": {
+        "stop": 14,
+        "length": 1
+      },
+      "failure_reasons": {
+        "request: TimeoutError": 5,
+        "generation: The model response was not valid JSON": 1,
+        "generation: Claim 3 quote does not occur in its cited passage": 2,
+        "generation: The model reached the output-token limit before completing its response": 1,
+        "generation: Claim 1 quote does not occur in its cited passage": 5,
+        "generation: Claim 2 quote does not occur in its cited passage": 2
+      },
+      "prompt_versions": [
+        "grounded-case-comparison-json-v8"
+      ],
+      "corpus_sha256_values": [
+        "066c5531b3bb18baf1e868c736d18ca66f9b1d739c4d3ce7062fbb7ac4c5d62d"
+      ],
+      "query_set_sha256_values": [
+        "6c29fe73a602dc54fea5562da65472244947648e77a32bbabdb681448f347738"
+      ]
+    }
+  },
+  "paired_retrieval": {
+    "cases_with_both_responses": 15,
+    "identical_ordered_precedent_id_lists": 15,
+    "identical_ordered_retrieval_rate": 1.0,
+    "case_ids": [
+      "fresh-1173284",
+      "fresh-1424394",
+      "fresh-1518379",
+      "fresh-1539874",
+      "fresh-1622720",
+      "fresh-1726678",
+      "fresh-1730322",
+      "fresh-1797739",
+      "fresh-1966631",
+      "fresh-622851",
+      "fresh-719435",
+      "fresh-760665",
+      "fresh-82038",
+      "fresh-908801",
+      "fresh-948575"
+    ]
+  },
+  "paired_operational_differences_qwen_minus_comparator": {
+    "request_success_rate": {
+      "n_paired_cases": 20,
+      "mean_difference": 0.25,
+      "ci_95": [
+        0.1,
+        0.45
+      ],
+      "interval": "paired case-level percentile bootstrap",
+      "replicates": 10000,
+      "seed": 20261129
+    },
+    "accepted_generation_rate": {
+      "n_paired_cases": 20,
+      "mean_difference": 0.65,
+      "ci_95": [
+        0.45,
+        0.85
+      ],
+      "interval": "paired case-level percentile bootstrap",
+      "replicates": 10000,
+      "seed": 20261129
+    }
+  },
+  "artifacts": {
+    "qwen": "experiments\\evaluation_pilot\\dev_qwen38-27b_run5_v8.jsonl",
+    "gpt_oss_120b": "experiments\\evaluation_pilot\\dev_gpt-oss-120b_run2_v8.jsonl"
+  }
+}

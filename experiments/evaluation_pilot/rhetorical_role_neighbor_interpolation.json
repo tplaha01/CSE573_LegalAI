@@ -1,0 +1,518 @@
+{
+  "interpretation": "Nested, five-fold, case-grouped evaluation on 52 one-reviewer labels. Inner case-grouped folds select k, distance temperature and interpolation weight; outer case groups are held out. Silver labels are used for training outside reviewed cases. The locked test set is untouched.",
+  "method_reference": "kNN probability interpolation as in Santosh et al., LREC-COLING 2024, applied here to word/character TF-IDF context with LinearSVC scores; this is a lightweight adaptation, not their BERT-BiLSTM-CRF implementation.",
+  "reviewed_cases": 10,
+  "reviewed_sentences": 52,
+  "reviewed_label_counts": {
+    "DECISION": 12,
+    "FACTS": 11,
+    "ISSUE": 4,
+    "REASONING": 15,
+    "ARGUMENTS": 10
+  },
+  "baseline_metrics": {
+    "accuracy": 0.3076923076923077,
+    "balanced_accuracy": 0.3090909090909091,
+    "macro_f1": 0.29059379217273956,
+    "weighted_f1": 0.3055421467870861,
+    "per_class": {
+      "ARGUMENTS": {
+        "precision": 0.375,
+        "recall": 0.3,
+        "f1": 0.3333333333333333,
+        "support": 10
+      },
+      "DECISION": {
+        "precision": 0.42857142857142855,
+        "recall": 0.25,
+        "f1": 0.3157894736842105,
+        "support": 12
+      },
+      "FACTS": {
+        "precision": 0.3157894736842105,
+        "recall": 0.5454545454545454,
+        "f1": 0.4,
+        "support": 11
+      },
+      "ISSUE": {
+        "precision": 0.1111111111111111,
+        "recall": 0.25,
+        "f1": 0.15384615384615385,
+        "support": 4
+      },
+      "REASONING": {
+        "precision": 0.3333333333333333,
+        "recall": 0.2,
+        "f1": 0.25,
+        "support": 15
+      }
+    }
+  },
+  "nested_knn_interpolation_metrics": {
+    "accuracy": 0.3076923076923077,
+    "balanced_accuracy": 0.3090909090909091,
+    "macro_f1": 0.2921160867530036,
+    "weighted_f1": 0.30570231765426026,
+    "per_class": {
+      "ARGUMENTS": {
+        "precision": 0.42857142857142855,
+        "recall": 0.3,
+        "f1": 0.35294117647058826,
+        "support": 10
+      },
+      "DECISION": {
+        "precision": 0.375,
+        "recall": 0.25,
+        "f1": 0.3,
+        "support": 12
+      },
+      "FACTS": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5454545454545454,
+        "f1": 0.41379310344827586,
+        "support": 11
+      },
+      "ISSUE": {
+        "precision": 0.1111111111111111,
+        "recall": 0.25,
+        "f1": 0.15384615384615385,
+        "support": 4
+      },
+      "REASONING": {
+        "precision": 0.3,
+        "recall": 0.2,
+        "f1": 0.24,
+        "support": 15
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_cases": 68,
+      "reviewed_inner_cases": 7,
+      "reviewed_test_cases": 3,
+      "selected_on_inner_cv": {
+        "k": 16,
+        "temperature": 0.1,
+        "lambda_baseline": 0.75,
+        "macro_f1": 0.2984373978424322
+      }
+    },
+    {
+      "fold": 2,
+      "train_cases": 64,
+      "reviewed_inner_cases": 9,
+      "reviewed_test_cases": 1,
+      "selected_on_inner_cv": {
+        "k": 16,
+        "temperature": 0.05,
+        "lambda_baseline": 0.75,
+        "macro_f1": 0.3215034149591871
+      }
+    },
+    {
+      "fold": 3,
+      "train_cases": 68,
+      "reviewed_inner_cases": 8,
+      "reviewed_test_cases": 2,
+      "selected_on_inner_cv": {
+        "k": 32,
+        "temperature": 0.05,
+        "lambda_baseline": 0.25,
+        "macro_f1": 0.27301587301587305
+      }
+    },
+    {
+      "fold": 4,
+      "train_cases": 73,
+      "reviewed_inner_cases": 7,
+      "reviewed_test_cases": 3,
+      "selected_on_inner_cv": {
+        "k": 32,
+        "temperature": 0.05,
+        "lambda_baseline": 0.5,
+        "macro_f1": 0.2571256038647343
+      }
+    },
+    {
+      "fold": 5,
+      "train_cases": 67,
+      "reviewed_inner_cases": 9,
+      "reviewed_test_cases": 1,
+      "selected_on_inner_cv": {
+        "k": 16,
+        "temperature": 0.05,
+        "lambda_baseline": 0.25,
+        "macro_f1": 0.3371146569288984
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "sample_id": "100693898_s601445bb153903e4",
+      "doc_id": "100693898",
+      "gold": "DECISION",
+      "baseline": "DECISION",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "100693898_s5a17caf10ac8d474",
+      "doc_id": "100693898",
+      "gold": "DECISION",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "100693898_s1241cce84bd73172",
+      "doc_id": "100693898",
+      "gold": "FACTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "100693898_s3e9738ce6cc78871",
+      "doc_id": "100693898",
+      "gold": "FACTS",
+      "baseline": "DECISION",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "100693898_sa2d6f0bbd26fc820",
+      "doc_id": "100693898",
+      "gold": "ISSUE",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "100693898_s824fb8fa0505aa68",
+      "doc_id": "100693898",
+      "gold": "ISSUE",
+      "baseline": "REASONING",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "100693898_s2263dc60c99b5f90",
+      "doc_id": "100693898",
+      "gold": "REASONING",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "100693898_s4e002813cb883cf2",
+      "doc_id": "100693898",
+      "gold": "FACTS",
+      "baseline": "REASONING",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "56824826_s7128d607d652df48",
+      "doc_id": "56824826",
+      "gold": "ARGUMENTS",
+      "baseline": "ARGUMENTS",
+      "interpolated": "ARGUMENTS"
+    },
+    {
+      "sample_id": "56824826_s14a774a0124ce2b2",
+      "doc_id": "56824826",
+      "gold": "ARGUMENTS",
+      "baseline": "FACTS",
+      "interpolated": "ARGUMENTS"
+    },
+    {
+      "sample_id": "56824826_s8d28f9238273ba2d",
+      "doc_id": "56824826",
+      "gold": "FACTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "56824826_s9d4f5f55c3c845a6",
+      "doc_id": "56824826",
+      "gold": "FACTS",
+      "baseline": "ARGUMENTS",
+      "interpolated": "ARGUMENTS"
+    },
+    {
+      "sample_id": "56824826_sd7c66d220d1d6332",
+      "doc_id": "56824826",
+      "gold": "REASONING",
+      "baseline": "REASONING",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "56824826_s6ef75a2b10177384",
+      "doc_id": "56824826",
+      "gold": "REASONING",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "137854586_s55b5173a990112f8",
+      "doc_id": "137854586",
+      "gold": "DECISION",
+      "baseline": "DECISION",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "137854586_s02b7f8845c2c9264",
+      "doc_id": "137854586",
+      "gold": "DECISION",
+      "baseline": "REASONING",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "137854586_s3a436584ed55bede",
+      "doc_id": "137854586",
+      "gold": "ISSUE",
+      "baseline": "FACTS",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "137854586_s295848e54e18775f",
+      "doc_id": "137854586",
+      "gold": "ISSUE",
+      "baseline": "FACTS",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "137854586_sbdf4c1eb2710af20",
+      "doc_id": "137854586",
+      "gold": "REASONING",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "137854586_sebf27a66a7536df7",
+      "doc_id": "137854586",
+      "gold": "REASONING",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "879535_s251c50059b4a3f4c",
+      "doc_id": "879535",
+      "gold": "ARGUMENTS",
+      "baseline": "REASONING",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "879535_se85592bf9cf8b69f",
+      "doc_id": "879535",
+      "gold": "ARGUMENTS",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "879535_sea11f7b8ebcee725",
+      "doc_id": "879535",
+      "gold": "DECISION",
+      "baseline": "REASONING",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "879535_s3fefabe93daeef53",
+      "doc_id": "879535",
+      "gold": "DECISION",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "879535_se1b957f2603513fd",
+      "doc_id": "879535",
+      "gold": "REASONING",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "879535_s94070c4c8d74be51",
+      "doc_id": "879535",
+      "gold": "REASONING",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "73887298_s23199b276bc75df3",
+      "doc_id": "73887298",
+      "gold": "DECISION",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "73887298_sce2d49803b54d45c",
+      "doc_id": "73887298",
+      "gold": "DECISION",
+      "baseline": "REASONING",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "73887298_sdf997f608aef4fce",
+      "doc_id": "73887298",
+      "gold": "ARGUMENTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "73887298_s155fe8428c9018ba",
+      "doc_id": "73887298",
+      "gold": "FACTS",
+      "baseline": "ARGUMENTS",
+      "interpolated": "ARGUMENTS"
+    },
+    {
+      "sample_id": "73887298_saf0b37d3ba186e2e",
+      "doc_id": "73887298",
+      "gold": "REASONING",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "73887298_s729d6a84d8a3ecfc",
+      "doc_id": "73887298",
+      "gold": "REASONING",
+      "baseline": "REASONING",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "85317640_sa094e085e8a63454",
+      "doc_id": "85317640",
+      "gold": "ARGUMENTS",
+      "baseline": "ISSUE",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "85317640_s0f76abda70acaf58",
+      "doc_id": "85317640",
+      "gold": "REASONING",
+      "baseline": "REASONING",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "85317640_s184d7f97f40e0f62",
+      "doc_id": "85317640",
+      "gold": "REASONING",
+      "baseline": "ARGUMENTS",
+      "interpolated": "REASONING"
+    },
+    {
+      "sample_id": "85317640_s54062380fafdc230",
+      "doc_id": "85317640",
+      "gold": "FACTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "1210794_s9583d3ae5a1f9e96",
+      "doc_id": "1210794",
+      "gold": "DECISION",
+      "baseline": "ARGUMENTS",
+      "interpolated": "ARGUMENTS"
+    },
+    {
+      "sample_id": "1210794_s22fc335fc41fec7f",
+      "doc_id": "1210794",
+      "gold": "DECISION",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "1210794_sd28c33f416b43b8e",
+      "doc_id": "1210794",
+      "gold": "FACTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "1210794_s6eea5cf4d19406c3",
+      "doc_id": "1210794",
+      "gold": "FACTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "231673_s60afeb60eb4c1703",
+      "doc_id": "231673",
+      "gold": "FACTS",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "231673_s50a94523131dbb2e",
+      "doc_id": "231673",
+      "gold": "REASONING",
+      "baseline": "DECISION",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "231673_s6e78122995d60e53",
+      "doc_id": "231673",
+      "gold": "DECISION",
+      "baseline": "ARGUMENTS",
+      "interpolated": "ARGUMENTS"
+    },
+    {
+      "sample_id": "231673_s4b51c1fcb83390c1",
+      "doc_id": "231673",
+      "gold": "DECISION",
+      "baseline": "DECISION",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "187451124_s6df3e1e1fda4e9ec",
+      "doc_id": "187451124",
+      "gold": "ARGUMENTS",
+      "baseline": "DECISION",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "187451124_s0d0ec79855933864",
+      "doc_id": "187451124",
+      "gold": "ARGUMENTS",
+      "baseline": "ARGUMENTS",
+      "interpolated": "ARGUMENTS"
+    },
+    {
+      "sample_id": "187451124_sf349fa265a8faaff",
+      "doc_id": "187451124",
+      "gold": "REASONING",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "187451124_sd3cde5a1d9739448",
+      "doc_id": "187451124",
+      "gold": "FACTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "1561222_sea854fa892f99134",
+      "doc_id": "1561222",
+      "gold": "ARGUMENTS",
+      "baseline": "ARGUMENTS",
+      "interpolated": "ISSUE"
+    },
+    {
+      "sample_id": "1561222_s177559965fb47caa",
+      "doc_id": "1561222",
+      "gold": "ARGUMENTS",
+      "baseline": "FACTS",
+      "interpolated": "FACTS"
+    },
+    {
+      "sample_id": "1561222_s9034ab8aa6c41836",
+      "doc_id": "1561222",
+      "gold": "REASONING",
+      "baseline": "DECISION",
+      "interpolated": "DECISION"
+    },
+    {
+      "sample_id": "1561222_sb2039e001abd8d61",
+      "doc_id": "1561222",
+      "gold": "REASONING",
+      "baseline": "ISSUE",
+      "interpolated": "ISSUE"
+    }
+  ],
+  "locked_case_overlap": []
+}

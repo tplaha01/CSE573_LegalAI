@@ -71,4 +71,7 @@ class LegalQueryBuilder:
             arguments_query=arguments_query,
             evidence_query=evidence,
             statutes_query=statutes,
+            question_query=question,
+            query_date=request.query_date,
+            query_doc_id=request.query_doc_id,
         )

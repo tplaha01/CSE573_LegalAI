@@ -1,0 +1,5 @@
+﻿# Jhon's InLegalBERT + FAISS runtime dependencies.
+torch>=2.8
+transformers>=4.45
+faiss-cpu>=1.13
+tqdm>=4.66

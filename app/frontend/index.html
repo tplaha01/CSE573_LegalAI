@@ -1,291 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Agentic Law</title>
-
-    <link
-        rel="stylesheet"
-        href="/static/style.css"
-    >
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <title>Legal AI</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
-
-
 <body>
-
-
-<header class="header">
-
-    <div class="header-inner">
-
-        <div>
-            <h1>Agentic Law</h1>
-
-            <p>
-                Logic-Aware Precedent Research
-                & Evidence-Grounded Analysis
-            </p>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/" aria-label="Legal AI home">Legal AI</a>
         </div>
+    </header>
 
-        <div class="prototype-badge">
-            Research Prototype
+    <main class="container">
+        <section class="page-intro">
+            <p class="eyebrow">CASE LAW SEARCH</p>
+            <h1>Find decisions relevant to your issue</h1>
+            <p>Enter the facts, legal issue, or research focus. Review potentially comparable decisions alongside the passages that surfaced them.</p>
+        </section>
+
+        <form id="caseForm" class="search-panel" novalidate>
+            <div class="primary-fields">
+                <div class="field">
+                    <label for="caseTitle">Case title <span class="optional-label">Optional</span></label>
+                    <input id="caseTitle" type="text" maxlength="500" placeholder="Party names or a short case title">
+                </div>
+                <div class="field">
+                    <label for="facts">Case facts</label>
+                    <textarea id="facts" rows="5" placeholder="Summarize the material facts, parties, property, and procedural posture"></textarea>
+                </div>
+                <div class="field issue-entry">
+                    <label for="issues">Legal issue</label>
+                    <textarea id="issues" rows="3" placeholder="What legal question or issue should the decisions address?"></textarea>
+                    <div class="issue-assist">
+                        <button id="suggestIssuesButton" class="secondary-button" type="button" disabled>Suggest issues from arguments</button>
+                        <p id="issueExtractorStatus" class="field-hint" role="status" aria-live="polite">Checking issue-extraction availability…</p>
+                    </div>
+                    <section id="issueSuggestions" class="issue-suggestions hidden" aria-live="polite">
+                        <h3>Suggested issues — verify before searching.</h3>
+                        <p class="issue-suggestions-note">Unverified suggestions from the case title and party arguments only. Edit, accept, or discard them; they are not added to the search until you accept.</p>
+                        <div id="issueSuggestionItems" class="issue-suggestion-items"></div>
+                        <button id="addSuggestedIssue" class="text-button" type="button">Add an issue</button>
+                        <div class="suggestion-actions">
+                            <button id="acceptSuggestedIssues" type="button">Accept and add to legal issues</button>
+                            <button id="discardSuggestedIssues" class="secondary-button" type="button">Discard</button>
+                        </div>
+                        <p id="issueSuggestionReviewStatus" class="field-hint" role="status"></p>
+                    </section>
+                </div>
+                <div class="field">
+                    <label for="question">Research focus <span class="optional-label">Optional</span></label>
+                    <input id="question" type="text" placeholder="For example: What facts did the Court consider material to adverse possession?">
+                </div>
+            </div>
+
+            <details class="additional-options">
+                <summary>Additional context and options</summary>
+                <div class="option-content">
+                    <div class="field">
+                        <label for="petitioner">Petitioner's arguments <span class="optional-label">Optional</span></label>
+                        <textarea id="petitioner" rows="3" placeholder="The position advanced by the petitioner"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="respondent">Respondent's arguments <span class="optional-label">Optional</span></label>
+                        <textarea id="respondent" rows="3" placeholder="The position advanced by the respondent"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="evidence">Evidence or documents <span class="optional-label">Optional</span></label>
+                        <textarea id="evidence" rows="3" placeholder="Documents or evidence relevant to the issue"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="statutes">Statutes or provisions <span class="optional-label">Optional</span></label>
+                        <input id="statutes" type="text" placeholder="Act, section, article, or rule">
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="queryDate">Research as of <span class="optional-label">Optional</span></label>
+                            <input id="queryDate" type="date">
+                            <p class="field-hint">Defaults to today. Only earlier decisions with usable dates are included.</p>
+                        </div>
+                        <div class="field">
+                            <label for="queryDocId">Exclude a case ID <span class="optional-label">Optional</span></label>
+                            <input id="queryDocId" type="text" inputmode="numeric" placeholder="Case document ID">
+                        </div>
+                        <div class="field">
+                            <label for="topK">Number of decisions</label>
+                            <select id="topK">
+                                <option value="3">3 decisions</option>
+                                <option value="5" selected>5 decisions</option>
+                                <option value="10">10 decisions</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+            </details>
+
+            <div class="form-footer">
+                <p>When available, AI comparisons use your query and retrieved passages. Do not enter confidential material.</p>
+                <button id="analyzeButton" type="submit">Find comparable cases <span aria-hidden="true">→</span></button>
+            </div>
+        </form>
+
+        <div id="loading" class="loading-state hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Searching the judgment collection…</span>
         </div>
-
-    </div>
-
-</header>
-
-
-<main class="container">
-
-
-<section class="intro">
-
-    <h2>Analyze a legal matter</h2>
-
-    <p>
-        Provide the facts, legal issues,
-        party arguments and available evidence.
-        The system searches for legally relevant
-        precedent and explains why each result
-        may be relevant.
-    </p>
-
-</section>
-
-
-<div class="workspace">
-
-
-<section class="case-form">
-
-
-    <div class="field">
-
-        <label for="facts">
-            Facts / Background
-        </label>
-
-        <textarea
-            id="facts"
-            placeholder="Describe the material facts of the dispute..."
-        ></textarea>
-
-    </div>
-
-
-    <div class="field">
-
-        <label for="issues">
-            Legal Issue(s)
-        </label>
-
-        <textarea
-            id="issues"
-            placeholder="What legal question must be resolved?"
-        ></textarea>
-
-    </div>
-
-
-    <div class="two-column">
-
-
-        <div class="field">
-
-            <label for="petitioner">
-                Petitioner's Claims / Arguments
-            </label>
-
-            <textarea
-                id="petitioner"
-                placeholder="What is the petitioner's legal position?"
-            ></textarea>
-
-        </div>
-
-
-        <div class="field">
-
-            <label for="respondent">
-                Respondent's Claims / Arguments
-            </label>
-
-            <textarea
-                id="respondent"
-                placeholder="What is the respondent's legal position?"
-            ></textarea>
-
-        </div>
-
-
-    </div>
-
-
-    <div class="field">
-
-        <label for="evidence">
-            Evidence / Material Documents
-        </label>
-
-        <textarea
-            id="evidence"
-            placeholder="Describe the evidence available to the parties..."
-        ></textarea>
-
-    </div>
-
-
-    <div class="field">
-
-        <label for="statutes">
-            Statutes / Constitutional Provisions
-        </label>
-
-        <input
-            id="statutes"
-            type="text"
-            placeholder="Example: Article 19(1)(a), Section 66 CPC"
-        >
-
-    </div>
-
-
-    <div class="field">
-
-        <label for="question">
-            Research Question
-        </label>
-
-        <textarea
-            id="question"
-            placeholder="What specifically should the system research?"
-        ></textarea>
-
-    </div>
-
-
-    <div class="action-row">
-
-        <label>
-
-            Results
-
-            <select id="topK">
-                <option value="3">
-                    3
-                </option>
-
-                <option
-                    value="5"
-                    selected
-                >
-                    5
-                </option>
-
-                <option value="10">
-                    10
-                </option>
-            </select>
-
-        </label>
-
-
-        <button id="analyzeButton">
-            Find Relevant Precedent
-        </button>
-
-    </div>
-
-
-</section>
-
-
-</div>
-
-
-<section
-    id="loading"
-    class="status hidden"
->
-
-    Analyzing legal issues
-    and retrieving precedent...
-
-</section>
-
-
-<section
-    id="results"
-    class="hidden"
->
-
-
-    <div class="results-header">
-
-        <h2>
-            Analysis
-        </h2>
-
-        <span id="retrievalMode"></span>
-
-    </div>
-
-
-    <div class="result-layout">
-
-
-        <article class="analysis-card">
-
-            <h3>
-                Evidence-Grounded Analysis
-            </h3>
-
-            <div id="analysis"></div>
-
-        </article>
-
-
-        <aside class="precedent-panel">
-
-            <h3>
-                Relevant Precedents
-            </h3>
-
-            <div id="precedents"></div>
-
-        </aside>
-
-
-    </div>
-
-
-</section>
-
-
-</main>
-
-
-<footer>
-
-    CSE 573 Agentic Law research prototype.
-    For research assistance only — not legal advice.
-
-</footer>
-
-
-<script src="/static/app.js"></script>
-
-
+        <div id="requestError" class="request-error hidden" role="alert"></div>
+
+        <section id="results" class="results-section hidden" aria-live="polite">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">SEARCH RESULTS</p>
+                    <h2>Potentially comparable decisions</h2>
+                    <p id="resultSummary" class="results-summary"></p>
+                </div>
+            </div>
+
+            <div id="systemWarnings" class="system-note hidden" role="status"></div>
+
+            <div id="precedents" class="case-list"></div>
+
+            <details id="runDetails" class="run-details hidden">
+                <summary>Run details</summary>
+                <p id="runMetadata"></p>
+            </details>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>Review the full judgment before relying on a comparison.</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
 </body>
-
 </html>

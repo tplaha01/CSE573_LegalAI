@@ -1,0 +1,554 @@
+{
+  "candidate_file": "experiments\\curated_readiness_candidates.jsonl",
+  "source_file": "C:\\Users\\tplaha\\Desktop\\Legal AI\\Legal AI\\supreme_court_judgments-20261128T034915Z-1-003\\supreme_court_judgments\\dataset_land_dispute\\land 2 (1).jsonl",
+  "counts": {
+    "candidate_cases": 60,
+    "source_record_present": 60,
+    "party_argument_input_available": 41,
+    "both_party_arguments_available": 13,
+    "issue_targets_present": 0
+  },
+  "case_coverage": [
+    {
+      "doc_id": "1448438",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "99069",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "719435",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "empty"
+    },
+    {
+      "doc_id": "1182204",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "82038",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "843083",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "760665",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1726678",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "23073731",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1424394",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1402360",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1730322",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "908801",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "782122",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1319295",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1355491",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1173284",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1539874",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "87147211",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1186098",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "336626",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "21852",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "622851",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1716456",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1016981",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "691833",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1622720",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1797739",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "empty"
+    },
+    {
+      "doc_id": "1966631",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "948575",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1864509",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "128833671",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1518379",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "489786",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "710942",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "792283",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1378577",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1313802",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "148752910",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "107557078",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1424462",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "639698",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "138335",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "730740",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "659511",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "empty"
+    },
+    {
+      "doc_id": "15115842",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "450236",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "149463126",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1946998",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1787598",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "217758",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "empty"
+    },
+    {
+      "doc_id": "95455039",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1514910",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1230877",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1578644",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "empty"
+    },
+    {
+      "doc_id": "807232",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "empty"
+    },
+    {
+      "doc_id": "1151521",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1757550",
+      "source_record_present": true,
+      "party_argument_input_available": false,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "1295007",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": true,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    },
+    {
+      "doc_id": "190336",
+      "source_record_present": true,
+      "party_argument_input_available": true,
+      "both_party_arguments_available": false,
+      "issue_targets_present": false,
+      "split_metadata": null,
+      "source_status": "ok"
+    }
+  ],
+  "interpretation": "Coverage only; any issue annotations found here remain unverified silver labels until source review."
+}

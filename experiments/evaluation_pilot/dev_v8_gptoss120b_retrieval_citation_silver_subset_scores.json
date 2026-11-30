@@ -1,0 +1,220 @@
+{
+  "interpretation": "Retrieval ranking against the supplied source-citation relevance labels; this subset is single-reviewer and citation-silver, not complete relevance ground truth. Not evidence of answer correctness or legal support.",
+  "run_query_set_sha256": "6c29fe73a602dc54fea5562da65472244947648e77a32bbabdb681448f347738",
+  "corpus_sha256": "066c5531b3bb18baf1e868c736d18ca66f9b1d739c4d3ce7062fbb7ac4c5d62d",
+  "retrieval": "dataset-bm25",
+  "scored_cases": 3,
+  "unscorable_cases": [],
+  "metrics": {
+    "recall@1": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "precision@1": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "mrr@1": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ndcg@1": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "recall@3": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "precision@3": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "mrr@3": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ndcg@3": {
+      "n": 3,
+      "macro_mean": 0.0,
+      "bootstrap_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "recall@5": {
+      "n": 3,
+      "macro_mean": 0.3333333333333333,
+      "bootstrap_ci_95": [
+        0.0,
+        1.0
+      ]
+    },
+    "precision@5": {
+      "n": 3,
+      "macro_mean": 0.06666666666666667,
+      "bootstrap_ci_95": [
+        0.0,
+        0.20000000000000004
+      ]
+    },
+    "mrr@5": {
+      "n": 3,
+      "macro_mean": 0.08333333333333333,
+      "bootstrap_ci_95": [
+        0.0,
+        0.25
+      ]
+    },
+    "ndcg@5": {
+      "n": 3,
+      "macro_mean": 0.14355885269113103,
+      "bootstrap_ci_95": [
+        0.0,
+        0.43067655807339306
+      ]
+    },
+    "recall@10": {
+      "n": 3,
+      "macro_mean": 0.3333333333333333,
+      "bootstrap_ci_95": [
+        0.0,
+        1.0
+      ]
+    },
+    "precision@10": {
+      "n": 3,
+      "macro_mean": 0.03333333333333333,
+      "bootstrap_ci_95": [
+        0.0,
+        0.10000000000000002
+      ]
+    },
+    "mrr@10": {
+      "n": 3,
+      "macro_mean": 0.08333333333333333,
+      "bootstrap_ci_95": [
+        0.0,
+        0.25
+      ]
+    },
+    "ndcg@10": {
+      "n": 3,
+      "macro_mean": 0.14355885269113103,
+      "bootstrap_ci_95": [
+        0.0,
+        0.43067655807339306
+      ]
+    }
+  },
+  "per_case": {
+    "fresh-1173284": {
+      "recall@1": 0.0,
+      "precision@1": 0.0,
+      "mrr@1": 0.0,
+      "ndcg@1": 0.0,
+      "recall@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "ndcg@3": 0.0,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "mrr@10": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "retrieved_doc_ids": [
+        "818453",
+        "1649431",
+        "519726",
+        "403856",
+        "963610"
+      ]
+    },
+    "fresh-1622720": {
+      "recall@1": 0.0,
+      "precision@1": 0.0,
+      "mrr@1": 0.0,
+      "ndcg@1": 0.0,
+      "recall@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "ndcg@3": 0.0,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "retrieved_doc_ids": [
+        "1090707",
+        "1652416",
+        "1184690",
+        "456049",
+        "1622258"
+      ]
+    },
+    "fresh-908801": {
+      "recall@1": 0.0,
+      "precision@1": 0.0,
+      "mrr@1": 0.0,
+      "ndcg@1": 0.0,
+      "recall@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "ndcg@3": 0.0,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "retrieved_doc_ids": [
+        "1431786",
+        "224976",
+        "865394",
+        "1459796",
+        "1308921"
+      ]
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261129,
+    "interval": "percentile 95% CI over case-level resamples"
+  }
+}

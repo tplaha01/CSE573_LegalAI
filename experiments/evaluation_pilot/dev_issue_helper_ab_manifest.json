@@ -1,0 +1,29 @@
+{
+  "design": "paired 12-case dev comparison; only legal_issues differs",
+  "split": "development_only",
+  "case_count": 12,
+  "adapter_run_sha256": "4af6850b3ccf5975132cf43d88f648932a3962c3684188cf776a91d6dfe05878",
+  "issue_helper_used_cases": 3,
+  "adapter_generation_failed_cases": [
+    "fresh-1448438",
+    "fresh-1182204",
+    "fresh-760665",
+    "fresh-1424394",
+    "fresh-1730322",
+    "fresh-1319295",
+    "fresh-1173284",
+    "fresh-21852",
+    "fresh-1966631"
+  ],
+  "helper_off_query_sha256": "bb2616fa3fd860d4aa3915c8db0a8ee42322795fc478f794ff60a75ca431c98e",
+  "helper_on_query_sha256": "4f043bc30a876cf769ec5229bde5dacf8c3a55af8596f3172d768881e09367cd",
+  "shared_settings": {
+    "model": "qwen38-27b",
+    "prompt": "grounded-case-comparison-json-v8",
+    "temperature": 0,
+    "max_output_tokens": 2400,
+    "top_k": 5,
+    "graph": false
+  },
+  "note": "The issue helper is evaluated as a query supplement. This is not a randomized user study. Source-gold relevance labels and blind review are still required for quality claims."
+}

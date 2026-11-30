@@ -1,0 +1,58 @@
+{
+  "review_design": "single reviewer (assistant) reading generated claims against the cited retrieved corpus excerpts",
+  "independent_second_review": false,
+  "current_law_validity_checked": false,
+  "locked_test_used": false,
+  "systems": {
+    "qwen38-27b": {
+      "cases": 20,
+      "accepted_llm_generations": 17,
+      "answered_cases_with_claims": 14,
+      "appropriate_abstentions": 3,
+      "claim_ratings": {
+        "supported": 39,
+        "partly_supported": 2,
+        "unsupported": 0,
+        "contradicted": 0,
+        "not_assessable": 0
+      },
+      "weighted_claim_support_score": 0.9756097561,
+      "issue_relevance": {
+        "relevant_answered_cases": 13,
+        "partly_relevant_answered_cases": 1,
+        "irrelevant_answered_cases": 0
+      },
+      "serious_errors_observed_in_this_review": 0,
+      "notes": [
+        "Two partly supported claims relied on excerpts that did not fully state the needed qualification or holding.",
+        "One answer on fresh-1448438 was only partly relevant to the query's levy-classification issue.",
+        "No current-law or subsequent-treatment check was performed."
+      ]
+    },
+    "gpt-oss-120b": {
+      "cases": 20,
+      "accepted_llm_generations": 4,
+      "answered_cases_with_claims": 2,
+      "appropriate_abstentions": 2,
+      "claim_ratings": {
+        "supported": 4,
+        "partly_supported": 1,
+        "unsupported": 0,
+        "contradicted": 0,
+        "not_assessable": 0
+      },
+      "weighted_claim_support_score": 0.9,
+      "issue_relevance": {
+        "relevant_answered_cases": 2,
+        "partly_relevant_answered_cases": 0,
+        "irrelevant_answered_cases": 0
+      },
+      "serious_errors_observed_in_this_review": 0,
+      "notes": [
+        "These claim ratings cover only two answered cases; five requests timed out and eleven additional cases fell back to extractive output.",
+        "No current-law or subsequent-treatment check was performed."
+      ]
+    }
+  },
+  "interpretation": "Descriptive single-reviewer development judgments only. Not independent double review, legal accuracy, current-law validation, or locked-test performance."
+}

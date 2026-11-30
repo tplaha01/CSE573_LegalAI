@@ -1,0 +1,696 @@
+{
+  "total_development_queries": 663,
+  "summary": {
+    "reviewed": {
+      "queries": 3,
+      "baseline": {
+        "recall@1": 0.3333333333333333,
+        "precision@1": 0.3333333333333333,
+        "mrr@1": 0.3333333333333333,
+        "ndcg@1": 0.3333333333333333,
+        "recall@3": 0.6666666666666666,
+        "precision@3": 0.2222222222222222,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.5436432511904858,
+        "recall@5": 0.6666666666666666,
+        "precision@5": 0.13333333333333333,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.5436432511904858,
+        "recall@10": 0.6666666666666666,
+        "precision@10": 0.06666666666666667,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.5436432511904858
+      },
+      "phrase": {
+        "recall@1": 0.3333333333333333,
+        "precision@1": 0.3333333333333333,
+        "mrr@1": 0.3333333333333333,
+        "ndcg@1": 0.3333333333333333,
+        "recall@3": 0.6666666666666666,
+        "precision@3": 0.2222222222222222,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.5436432511904858,
+        "recall@5": 0.6666666666666666,
+        "precision@5": 0.13333333333333333,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.5436432511904858,
+        "recall@10": 0.6666666666666666,
+        "precision@10": 0.06666666666666667,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.5436432511904858
+      }
+    },
+    "silver": {
+      "queries": 16,
+      "baseline": {
+        "recall@1": 0.34375,
+        "precision@1": 0.375,
+        "mrr@1": 0.375,
+        "ndcg@1": 0.375,
+        "recall@3": 0.6875,
+        "precision@3": 0.25,
+        "mrr@3": 0.5208333333333334,
+        "ndcg@3": 0.5639824383928644,
+        "recall@5": 0.7916666666666666,
+        "precision@5": 0.1875,
+        "mrr@5": 0.5520833333333334,
+        "ndcg@5": 0.6148777944623203,
+        "recall@10": 0.8541666666666666,
+        "precision@10": 0.1,
+        "mrr@10": 0.5625,
+        "ndcg@10": 0.6371407436565716
+      },
+      "phrase": {
+        "recall@1": 0.40625,
+        "precision@1": 0.4375,
+        "mrr@1": 0.4375,
+        "ndcg@1": 0.4375,
+        "recall@3": 0.6458333333333334,
+        "precision@3": 0.25,
+        "mrr@3": 0.5520833333333334,
+        "ndcg@3": 0.5704642889828594,
+        "recall@5": 0.8541666666666666,
+        "precision@5": 0.2,
+        "mrr@5": 0.5927083333333333,
+        "ndcg@5": 0.6570845368003487,
+        "recall@10": 0.9166666666666666,
+        "precision@10": 0.10625000000000001,
+        "mrr@10": 0.6016369047619048,
+        "ndcg@10": 0.6779178701336821
+      }
+    }
+  },
+  "rankings": [
+    {
+      "doc_id": "1173284",
+      "query": "Legal issues: When a partition document requires registration and how unpleaded custom or acquiescence may affect a property claim.\nMaterial facts: Family members disputed shares in inherited agricultural and residential property and relied on a document recording an earlier arrangement.\nResearch question: What precedents address registration and evidentiary use of a family partition document in a property dispute?",
+      "reviewed": [
+        "403856"
+      ],
+      "silver": [],
+      "baseline": [
+        "818453",
+        "403856",
+        "582191",
+        "67973",
+        "1684167",
+        "797439",
+        "175253",
+        "1797423",
+        "173516",
+        "1778243"
+      ],
+      "phrase": [
+        "818453",
+        "403856",
+        "582191",
+        "67973",
+        "173516",
+        "1684167",
+        "797439",
+        "175253",
+        "1797423",
+        "749757"
+      ]
+    },
+    {
+      "doc_id": "1622720",
+      "query": "Legal issues: How the Hindu Succession Act affects a widow's limited interest created by a will and her ability to transfer property.\nMaterial facts: A will gave a widow a life interest in property and named a daughter as the eventual beneficiary; the widow later made a separate testamentary disposition.\nResearch question: What precedents address a widow's testamentary life interest and a later transfer of the same property?",
+      "reviewed": [
+        "1905495"
+      ],
+      "silver": [],
+      "baseline": [
+        "1905495",
+        "983794",
+        "1184690",
+        "975141",
+        "231145",
+        "281123",
+        "1923018",
+        "977945",
+        "186765",
+        "1919617"
+      ],
+      "phrase": [
+        "1905495",
+        "1184690",
+        "975141",
+        "231145",
+        "983794",
+        "186765",
+        "1923018",
+        "977945",
+        "1919617",
+        "1309299"
+      ]
+    },
+    {
+      "doc_id": "908801",
+      "query": "Legal issues: How an earlier debt decree may reach land rights created or altered by land-reform legislation.\nMaterial facts: Creditors sought to execute an earlier decree against agricultural land after later land-reform legislation changed the rights held in the estate.\nResearch question: What precedents address execution of an older debt decree against agricultural rights created under later land-reform laws?",
+      "reviewed": [
+        "647351"
+      ],
+      "silver": [],
+      "baseline": [
+        "67973",
+        "1711193",
+        "1634289",
+        "224976",
+        "942900",
+        "975310",
+        "273497",
+        "264907",
+        "1815832",
+        "400509"
+      ],
+      "phrase": [
+        "1711193",
+        "67973",
+        "1634289",
+        "224976",
+        "942900",
+        "975310",
+        "273497",
+        "1815832",
+        "264907",
+        "400509"
+      ]
+    },
+    {
+      "doc_id": "288297",
+      "query": "Landlord-Tenant matter-Tamil Nadu Buildings (Lease and Rent Control) Act, 1960-Sections 14(1)(b), 16(2) and 30(ii)- Vires of-Challenged.",
+      "reviewed": [],
+      "silver": [
+        "1351547",
+        "411405",
+        "817716"
+      ],
+      "baseline": [
+        "504570",
+        "969224",
+        "167519",
+        "817716",
+        "1351547",
+        "123036",
+        "1220782",
+        "105509416",
+        "52016",
+        "900713"
+      ],
+      "phrase": [
+        "504570",
+        "969224",
+        "817716",
+        "167519",
+        "1351547",
+        "580380",
+        "1220782",
+        "900713",
+        "52016",
+        "123036"
+      ]
+    },
+    {
+      "doc_id": "527065",
+      "query": "Constitution of India, 1950-Article 26, 31 (2)-Right to compulsorily acquire, property of religious denomination--Scope of right under Article 26(c). Constitution of India, 1950-Article 31 A-Gujarat Devasthan Inams Abolition Act, 1969-If entitled to the protection of Article 31A.",
+      "reviewed": [],
+      "silver": [
+        "513801"
+      ],
+      "baseline": [
+        "513801",
+        "1913766",
+        "973363",
+        "1500251",
+        "41868",
+        "1681028",
+        "782593",
+        "511375",
+        "754207",
+        "49043"
+      ],
+      "phrase": [
+        "513801",
+        "1913766",
+        "973363",
+        "1500251",
+        "41868",
+        "511375",
+        "537047",
+        "286982",
+        "1634289",
+        "1681028"
+      ]
+    },
+    {
+      "doc_id": "575045",
+      "query": "Testamentary Will-Construction-Principles of-Term \"Malik\" used in a Will-Meaning of for the purposes of construction of the Will, whether it denotes vesting a \"life interest\" or an \"absolute interest\".",
+      "reviewed": [],
+      "silver": [
+        "146718",
+        "231145"
+      ],
+      "baseline": [
+        "231145",
+        "146718",
+        "1847257",
+        "983794",
+        "1634289",
+        "784942",
+        "1749025",
+        "973363",
+        "35662889",
+        "1148062"
+      ],
+      "phrase": [
+        "231145",
+        "146718",
+        "1847257",
+        "983794",
+        "784942",
+        "1634289",
+        "1749025",
+        "378583",
+        "973363",
+        "1619422"
+      ]
+    },
+    {
+      "doc_id": "699012",
+      "query": "Bihar Buildings (Lease, Rent and Eviction) Control Act, 1982: Section 13--`Defence against ejectment' striking off by court--when permissible--Failure to deposit rent within stipulated time--Delay--Explanation of--Acceptable to court- -Court must not strike out defence.",
+      "reviewed": [],
+      "silver": [
+        "197746"
+      ],
+      "baseline": [
+        "1000768",
+        "197746",
+        "1492054",
+        "648312",
+        "1857401",
+        "1528551",
+        "1869770",
+        "1954254",
+        "105509416",
+        "969224"
+      ],
+      "phrase": [
+        "197746",
+        "1857401",
+        "1000768",
+        "1492054",
+        "648312",
+        "1954254",
+        "1869770",
+        "1528551",
+        "969224",
+        "105509416"
+      ]
+    },
+    {
+      "doc_id": "1053321",
+      "query": "Karnataka Rent Control Act, 1961--Sections 21(4) and 50-Subletting without written constent of the landlord eviction of tenant-Written consent of landlord for sublet- ting--Whether enures to benefit of tenant during subsistence of statutory tenancy after expiry of contractual tenancy.",
+      "reviewed": [],
+      "silver": [
+        "1908519"
+      ],
+      "baseline": [
+        "504570",
+        "1141880",
+        "167519",
+        "895706",
+        "280457",
+        "394037",
+        "444449",
+        "933165",
+        "1516172",
+        "1954254"
+      ],
+      "phrase": [
+        "504570",
+        "167519",
+        "1141880",
+        "444449",
+        "280457",
+        "895706",
+        "1908519",
+        "1219878",
+        "1870868",
+        "1954254"
+      ]
+    },
+    {
+      "doc_id": "1062286",
+      "query": "West Bengal Estate Acquisition Act, 1953, s. 5A-Scope of.",
+      "reviewed": [],
+      "silver": [
+        "1343417"
+      ],
+      "baseline": [
+        "1343417",
+        "1681028",
+        "1658374",
+        "587565",
+        "973363",
+        "513801",
+        "721333",
+        "1648734",
+        "1999403",
+        "706300"
+      ],
+      "phrase": [
+        "1343417",
+        "1681028",
+        "587565",
+        "1658374",
+        "973363",
+        "513801",
+        "1999403",
+        "655045",
+        "721333",
+        "1648734"
+      ]
+    },
+    {
+      "doc_id": "1239058",
+      "query": "Haryana Urban [Control of Rent and Eviction] Act, 1973: Sections 1 [3] and 13 [1]-Exemption from applicability of Rent Control Act-Period of 'ten years' exemption-Expiring during pendency of eviction suit-Effect of-Once rights crystallise adjudication to be in accordance with law. % Statutory Constitution: Purposive interpretation in a social amelioration-An imperative of anything else. Words and Phrases:'Actus curiam neminem gravabit'- Meaning of.",
+      "reviewed": [],
+      "silver": [
+        "1732740"
+      ],
+      "baseline": [
+        "900713",
+        "1029334",
+        "88513",
+        "895706",
+        "182895",
+        "1732740",
+        "1528551",
+        "1355491",
+        "738746",
+        "806710"
+      ],
+      "phrase": [
+        "900713",
+        "88513",
+        "1029334",
+        "182895",
+        "1732740",
+        "895706",
+        "806710",
+        "738746",
+        "1296928",
+        "1472953"
+      ]
+    },
+    {
+      "doc_id": "1444367",
+      "query": "Criminal law--Practice and Procedure--Sentence of life imprisonment for murder, when may be granted.",
+      "reviewed": [],
+      "silver": [
+        "583730"
+      ],
+      "baseline": [
+        "746811",
+        "1046645",
+        "811142",
+        "583730",
+        "1340641",
+        "884859",
+        "249515",
+        "808611",
+        "1086707",
+        "6999"
+      ],
+      "phrase": [
+        "746811",
+        "1046645",
+        "1340641",
+        "811142",
+        "583730",
+        "884859",
+        "6999",
+        "249515",
+        "808611",
+        "1086707"
+      ]
+    },
+    {
+      "doc_id": "1527823",
+      "query": "Estates Abolition-'Estate', Meaning of-Estoppel by Judgment -Test-Respondent, if can rely on grounds not specified in his Statement of Case-Orissa Estates Abolition Act (Orissa Act I of 1952), Ss. 2 (g), 3 (1)-Supreme Court Rules, 0. XIX, r. 4.",
+      "reviewed": [],
+      "silver": [
+        "1392212"
+      ],
+      "baseline": [
+        "1392212",
+        "611752",
+        "258864",
+        "41868",
+        "49043",
+        "1750663",
+        "511375",
+        "1059860",
+        "200366",
+        "378583"
+      ],
+      "phrase": [
+        "1392212",
+        "611752",
+        "1750663",
+        "258864",
+        "41868",
+        "49043",
+        "511375",
+        "1059860",
+        "200366",
+        "378583"
+      ]
+    },
+    {
+      "doc_id": "1553951",
+      "query": "Civil Procedure Code, 1908: Order 21, Rules 30, 46, 46A, 46B, 46F, 50, 72A and Order 34, Rules 4 and 5 and Sections 47 and 151-Execution of Composite decree comprising a money decree personally against all defendants-judgment debtors, and also a mortgage decree against one of the partners in respect of shop mortgaged by him-Whether decree-holder can execute the decree first against the guarantor without proceeding against the mortgaged property-Whether guarantor can be sued without even suing the principal debtor-Guarantor's liability-Whether co-extensive with that of principal debtor-Whether executing court can go beyond the decree- Contract Act, 1872 : Section 128.",
+      "reviewed": [],
+      "silver": [
+        "801506"
+      ],
+      "baseline": [
+        "1902450",
+        "801506",
+        "400509",
+        "1190054",
+        "1559460",
+        "1307573",
+        "1224011",
+        "1571104",
+        "379438",
+        "195994"
+      ],
+      "phrase": [
+        "1902450",
+        "801506",
+        "400509",
+        "1190054",
+        "529217",
+        "1224011",
+        "1559460",
+        "1307573",
+        "811397",
+        "195994"
+      ]
+    },
+    {
+      "doc_id": "1560727",
+      "query": "Tamil Nadu Inam Estates (Abolition and Conversion into Ryotwari) Amendment Act, 1969 (Act 23 of 1969), constitutional validity of - Whether the legislation is covered and protected by Article 31A of the Constitution - Constitution of India, 1950, Articles 14, 19,31 and 31A.",
+      "reviewed": [],
+      "silver": [
+        "1500251"
+      ],
+      "baseline": [
+        "1500251",
+        "1634289",
+        "754207",
+        "611752",
+        "527065",
+        "1752505",
+        "513801",
+        "782593",
+        "75832",
+        "1628280"
+      ],
+      "phrase": [
+        "1500251",
+        "754207",
+        "1634289",
+        "611752",
+        "1752505",
+        "527065",
+        "513801",
+        "418360",
+        "693176",
+        "44789"
+      ]
+    },
+    {
+      "doc_id": "1781361",
+      "query": "Code of Civil Procedure, 1898: Section 148 and Order 20 rule 14---Mere filing of appeal does not suspend pre-emption decree--Only a stay order by appellate court can suspend it in the manner ordered therein--Non deposit of full decretal amount due to inadvertent arithmatical mistake whether time can be extended.",
+      "reviewed": [],
+      "silver": [
+        "197746"
+      ],
+      "baseline": [
+        "1349372",
+        "379438",
+        "483846",
+        "832385",
+        "461402",
+        "1190054",
+        "557898",
+        "105132",
+        "1294056",
+        "823088"
+      ],
+      "phrase": [
+        "1349372",
+        "379438",
+        "461402",
+        "483846",
+        "1294056",
+        "832385",
+        "1190054",
+        "190579",
+        "823088",
+        "406910"
+      ]
+    },
+    {
+      "doc_id": "1800034",
+      "query": "Hindu Law: Religious endowment--Temple-Whether public or private--Mixed question of--Fact and law--Dedication to public-What is--Whether worshippers are the beneficiaries. Bombay Public Trusts Act, 1950: Sections 2(13) and 2(17)-Temples of Shri Dwarakadhishji and Shri Trikamrayji at Patadi-Whether 'temples\"Public Trust'--Tests for determining whether temple is private or public.",
+      "reviewed": [],
+      "silver": [
+        "913050"
+      ],
+      "baseline": [
+        "913050",
+        "1913766",
+        "37505817",
+        "728886",
+        "223151",
+        "1179310",
+        "176102",
+        "706300",
+        "1731136",
+        "1510201"
+      ],
+      "phrase": [
+        "913050",
+        "1913766",
+        "223151",
+        "37505817",
+        "176102",
+        "728886",
+        "1179310",
+        "706300",
+        "1510201",
+        "1734320"
+      ]
+    },
+    {
+      "doc_id": "1847465",
+      "query": "Haryana Urban Rent Control Act, 1973--Section 13--Con- troller has exclusive jurisdiction to order eviction Civil Court inherently lacks jurisdiction to entertain suit for eviction. Code of Civil Procedure 1908: Section 11 and 47 Order 9, Rule 13--Jurisdiction determination of--Court without juris- diction passing decree-nullity ,and non est--Does not oper- ate as res judicata.",
+      "reviewed": [],
+      "silver": [
+        "1729819"
+      ],
+      "baseline": [
+        "1530984",
+        "1946601",
+        "1729819",
+        "1239058",
+        "1869770",
+        "837833",
+        "182895",
+        "1608703",
+        "1049163",
+        "738746"
+      ],
+      "phrase": [
+        "837833",
+        "1530984",
+        "1608703",
+        "1729819",
+        "595622",
+        "1239058",
+        "182895",
+        "663930",
+        "1139276",
+        "1946601"
+      ]
+    },
+    {
+      "doc_id": "1877176",
+      "query": "U.P. Zamindari Abolition and Land Reforms Act, 1950 : Section 20(b)(i)--Adhivasi rights--Khasra entry---Acceptance of--No enquiries into possession--Assumption as to correct- ness--Rebuttal--Burden of proof. Code of Civil Procedure 1908: Section 100--Circumstances under which High Court could reappreciate evidence and come to its own independent conclusion.",
+      "reviewed": [],
+      "silver": [
+        "1679483"
+      ],
+      "baseline": [
+        "1625376",
+        "1679483",
+        "781706",
+        "1139186",
+        "47007",
+        "819916",
+        "750958",
+        "548128",
+        "1309889",
+        "35662889"
+      ],
+      "phrase": [
+        "1625376",
+        "1679483",
+        "781706",
+        "1139186",
+        "750958",
+        "47007",
+        "819916",
+        "548128",
+        "1309889",
+        "35662889"
+      ]
+    },
+    {
+      "doc_id": "1905495",
+      "query": "Hindu Succession Act, 1956---Section 14(1), (2)--Appli- cation and object of--Whether life estate of a widow under a will becomes absolute estate. Hindu Succession Act, 1956--Section 14(1), (2)--Con- struction-Whether retrospective--Acquisition of property by female Hindu-Methods--Widow's estate--Legatee's entitlement---Whether restrictive convenant stands as impediment to section 14(1). Will--Widow's estate--Restrictions--Right to mainte- nance--Preexisting right over the property--'Res ad rem'--Obliteration of testamentary succession with restric- tive conditions w.e.f. 17.6.1956 by Hindu Succession Act, 1956--Effect of. C.A. 630 of 1981",
+      "reviewed": [],
+      "silver": [
+        "1184690"
+      ],
+      "baseline": [
+        "977945",
+        "1184690",
+        "975141",
+        "186765",
+        "873760",
+        "1919617",
+        "281123",
+        "1309299",
+        "1716905",
+        "5232"
+      ],
+      "phrase": [
+        "977945",
+        "1184690",
+        "975141",
+        "873760",
+        "1919617",
+        "281123",
+        "186765",
+        "1309299",
+        "1720830",
+        "1716905"
+      ]
+    }
+  ]
+}

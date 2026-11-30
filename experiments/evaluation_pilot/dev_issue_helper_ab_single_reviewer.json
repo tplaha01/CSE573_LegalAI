@@ -1,0 +1,55 @@
+{
+  "interpretation": "Single-reviewer excerpt-level assessment of displayed helper-off claims. This is provisional, not independent double review, full-judgment validation, or current-law review.",
+  "reviewer": "Codex",
+  "locked_test_used": false,
+  "helper_off": {
+    "answered_cases_with_claims": 3,
+    "claim_count": 5,
+    "claim_ratings": {
+      "supported": 1,
+      "partly_supported": 2,
+      "unsupported_by_cited_excerpt": 2,
+      "contradicted": 0,
+      "not_assessable": 0
+    },
+    "weighted_excerpt_support_score": 0.4,
+    "serious_error_review": "not assessed against full judgments",
+    "claims": [
+      {
+        "sample_id": "fresh-908801",
+        "claim_number": 1,
+        "rating": "supported",
+        "note": "The cited passage states that section 4(d) bars proceedings as to vested properties while allowing execution against portions not vested, matching the claim's central proposition and query." 
+      },
+      {
+        "sample_id": "fresh-1319295",
+        "claim_number": 1,
+        "rating": "unsupported_by_cited_excerpt",
+        "note": "The quoted passage says the plaintiff was withdrawn from proceedings on the hearing date. It does not establish the claimed participation irregularity, quashing, or direction for a fresh inquiry." 
+      },
+      {
+        "sample_id": "fresh-1319295",
+        "claim_number": 2,
+        "rating": "unsupported_by_cited_excerpt",
+        "note": "The quoted passage concerns lack of material to infer that land was recorded as shamilat deh. It does not support the claim about Banjar Qadim, vesting in a Gram Panchayat, or redistribution among proprietors." 
+      },
+      {
+        "sample_id": "fresh-1173284",
+        "claim_number": 1,
+        "rating": "partly_supported",
+        "note": "The quote supports that omission of the mother's statement did not itself invalidate an arrangement that could be oral. It does not establish the stated consent qualification or the registration contention's resolution." 
+      },
+      {
+        "sample_id": "fresh-1173284",
+        "claim_number": 2,
+        "rating": "partly_supported",
+        "note": "The quote supports that the court considered the nature of a partition evidenced by a registered instrument. It does not establish the claimed Pannalal distinction or the stated treatment of fraudulent versus valid partitions." 
+      }
+    ]
+  },
+  "helper_on": {
+    "displayed_claim_count": 0,
+    "claim_support_score": null,
+    "note": "No displayed claims were available to rate in this run."
+  }
+}
