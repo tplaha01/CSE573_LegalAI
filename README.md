@@ -95,6 +95,22 @@ Keep data quality, retrieval, issue extraction, generated-answer support, and en
 
 Do not tune on locked test queries or reviewer materials. Citation presence and quote matching are mechanical checks, not proof of legal support.
 
+### Issue-extraction pilot and research directions
+
+The current Qwen3-8B LoRA pilot regressed against the same model without fine-tuning: on **11 source-reviewed development cases** (33 reviewed issues, one reviewer), base Qwen3-8B scored **86.1% micro F1** and the adapter scored **22.2%**. The adapter also frequently hit the generation limit, omitted issues, or returned rules and holdings instead of issue statements. In the separate 12-case operational run, it hit the token limit on 9 cases and had 0/12 outputs judged to follow the required issue-question form. These are small-sample, development-only results with provisional single-reviewer semantic scoring; they do not show that fine-tuning or open-weight models generally fail. See the [scorecard](experiments/CURRENT_ALL_METRICS_SCORECARD.md) for confidence intervals, operational measures, and caveats.
+
+Legal issue extraction has prior work. [Piccioli et al. (2026)](https://arxiv.org/abs/2607.03325) describe structured issue extraction for Italian tax judgments with expert validation; [TriBench-Ko (2026)](https://arxiv.org/abs/2605.03792) includes issue extraction among judicial-workflow tasks. The contribution to investigate here is narrower: compare an open-weight model with its own base model on this Indian judgment corpus, under controlled conditions, and analyze why task-specific fine-tuning may regress.
+
+Useful next questions include:
+
+- **Task and label alignment:** Audit whether training targets consistently state legal issues or mix issues with rules, holdings, and conclusions.
+- **Input selection:** Compare party arguments, full judgments, and judge-authored passages selected by rhetorical role while keeping cases and targets fixed.
+- **Output structure:** Compare a simple schema or constrained decoding with the current format. Score schema validity separately from semantic precision, recall, and F1; [SLOT (EMNLP 2025)](https://aclanthology.org/2025.emnlp-industry.32/) explicitly evaluates schema accuracy and content fidelity as distinct dimensions.
+- **Data and training choices:** Vary independently reviewed training examples, target cleanup, loss masking, and LoRA settings one factor at a time.
+- **Robustness and usability:** Measure omissions, wrong issue types, unsupported additions, truncation, latency, performance across judgment styles and multi-issue cases, and annotator agreement.
+
+A follow-up should compare base, prompt-only, and revised-adapter systems on the same independently reviewed cases with the model, prompt, decoding, and schema held fixed. Audit training targets before training, report sample size and uncertainty, and keep the locked test set untouched until the evaluation is final.
+
 ## Checks
 
 ```powershell
