@@ -1,4 +1,5 @@
 import os
+import logging
 from datetime import date
 from datetime import datetime, timezone
 from uuid import uuid4
@@ -12,8 +13,36 @@ from app.schemas import (
 
 from app.services.query_builder import LegalQueryBuilder
 from app.services.retriever import Retriever
-from app.services.llm import GroundedLLM, MAX_OUTPUT_TOKENS, PROMPT_VERSION
+from app.services.llm import GroundedLLM, InvalidModelResponse, MAX_OUTPUT_TOKENS, PROMPT_VERSION
 from app.services.graph_rag import GraphRAGService
+
+
+logger = logging.getLogger(__name__)
+
+
+class GenerationUnavailable(RuntimeError):
+    """The configured AI provider could not complete a generation request."""
+
+
+class GenerationValidationFailed(RuntimeError):
+    """A generated response failed schema or quote validation."""
+
+
+def _provider_error_message(exc: Exception) -> str:
+    error_name = type(exc).__name__
+    status_code = getattr(exc, "status_code", None)
+    logger.warning(
+        "AI comparison provider request failed (error_type=%s, provider_status=%s)",
+        error_name,
+        status_code,
+    )
+    if "Timeout" in error_name:
+        return "The AI provider timed out while generating this comparison. Retry once; if it continues, check provider availability."
+    if "Connection" in error_name or "Connect" in error_name:
+        return "The app could not connect to the configured AI provider. Check the endpoint and network, then retry."
+    if status_code is not None:
+        return f"The AI provider returned HTTP {status_code}. Check the configured model and provider availability, then retry."
+    return f"The AI provider request failed ({error_name}). Check the configured endpoint and retry."
 
 
 class RAGService:
@@ -207,7 +236,11 @@ class RAGService:
         claim_anchor_validation = "not-requested" if not request.use_llm else "not-run"
         provider_metadata = {}
         generation_failure = None
-        if request.use_llm and self.llm.available:
+        if request.use_llm and not self.llm.configured:
+            raise GenerationUnavailable("AI comparison is required, but OPENAI_API_KEY is not configured.")
+        if request.use_llm and not self.llm.available:
+            raise GenerationUnavailable("AI comparison is required, but the OpenAI client library is unavailable.")
+        if request.use_llm:
             try:
                 generated = self.llm.answer(
                     legal_query.full_query,
@@ -221,19 +254,12 @@ class RAGService:
                 warnings.append(
                     "AI comparison notes are drafts. Quote matching confirms only that excerpts appear in the cited passages; review the full judgment to assess their legal significance and current treatment."
                 )
+            except InvalidModelResponse as exc:
+                raise GenerationValidationFailed(
+                    "The AI provider returned a response that failed format or source-quote validation. Please retry the search."
+                ) from exc
             except Exception as exc:
-                raw_model_output = getattr(exc, "raw_output", None)
-                provider_metadata = getattr(exc, "provider_metadata", {})
-                generation_failure = str(exc)
-                claim_anchor_validation = "failed"
-                warnings.append(
-                    "AI comparison notes could not be validated. The retrieved decisions and passages are shown without an AI comparison."
-                )
-        else:
-            if request.use_llm and self.llm.configured:
-                warnings.append("AI drafting is unavailable in this environment. The retrieved decisions and passages are shown without an AI comparison.")
-            elif request.use_llm:
-                warnings.append("AI drafting is not configured. The retrieved decisions and passages are shown without an AI comparison.")
+                raise GenerationUnavailable(_provider_error_message(exc)) from exc
         return CaseAnalysisResponse(
             analysis=analysis,
             precedents=precedents,

@@ -13,3 +13,15 @@ neo4j/logs/
 .env
 .env.*
 !.env.example
+
+# Course corpus is distributed separately and is too large for GitHub.
+/supreme_court_judgments-20261128T034915Z-1-003/
+/supreme_court_judgments-20261128T034915Z-1-003.zip
+
+# Local worktrees, temporary outputs, and retired handoff files.
+/.worktrees/
+/tmp/
+/SESSION_HANDOFF.html
+/handoff.html
+/PROJECT_PLAN.md
+*.out

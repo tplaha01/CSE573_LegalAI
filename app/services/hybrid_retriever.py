@@ -76,15 +76,16 @@ class HybridRetriever(Retriever):
         return output
 
     def retrieve(self, query: LegalQuery, top_k: int = 5) -> list[Passage]:
-        # BM25 ranked better at shallow depth on the development pilot; use the
-        # full hybrid candidate pool for broader research-result requests.
-        if top_k <= 5 and self.lexical:
+        # Keep shallow queries fast when only the processed lexical index is
+        # available. When the full-text corpus is loaded, always search it so
+        # the default 3/5-result UI cannot silently omit the teaching dataset.
+        if top_k <= 5 and self.lexical and not self.full_text:
             return self.lexical.retrieve(query, top_k)
         pool_size = max(top_k * 4, top_k)
         result_sets = []
         if self.lexical:
             result_sets.append(("BM25 chunks", self.lexical.retrieve(query, pool_size)))
-        if self.dense:
+        if self.dense and top_k > 5:
             result_sets.append(("InLegalBERT", self.dense.retrieve(query, pool_size)))
         if self.full_text:
             result_sets.append(("Full-text BM25", self.full_text.retrieve(query, pool_size)))

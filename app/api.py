@@ -18,14 +18,13 @@ from app.services.citation_validator import (
     validate_citations,
 )
 
-from app.services.mock_retriever import MockRetriever
 from app.services.dataset_retriever import configured_retriever
 from app.services.bm25_retriever import BM25Retriever
 from app.services.dense_retriever import DenseRetriever
 from app.services.hybrid_retriever import HybridRetriever
 from app.services.graph_rag import GraphRAGService
 
-from app.services.rag import RAGService
+from app.services.rag import GenerationUnavailable, GenerationValidationFailed, RAGService
 from app.services.llm import MAX_OUTPUT_TOKENS, PROMPT_VERSION
 from app.services.issue_extractor import (
     IssueExtractionInvalidOutput,
@@ -74,6 +73,12 @@ def _build_runtime_services():
     # Keep the full-text CSV as a third lexical source: the pipeline snapshot
     # contains extracted text for only a subset of the metadata cases.
     full_text = configured_retriever()
+    if full_text is None:
+        expected_corpus = root / "supreme_court_judgments-20261128T034915Z-1-003" / "supreme_court_judgments" / "dataset_land_dispute" / "case_years_with_text.csv"
+        raise RuntimeError(
+            "The full judgment-text corpus is required. Place the course dataset at "
+            f"{expected_corpus} or set LEGAL_AI_CORPUS_FILE to its case_years_with_text.csv."
+        )
     if sum(component is not None for component in (lexical, dense, full_text)) > 1:
         active_retriever = HybridRetriever(lexical, dense, full_text)
     else:
@@ -93,10 +98,7 @@ def _build_runtime_services():
     graph_rag_service = GraphRAGService(graph)
 
     if active_retriever is None:
-        allow_mock = os.getenv("LEGAL_AI_ALLOW_MOCK_RETRIEVER", "false").strip().lower() in {"1", "true", "yes"}
-        if not allow_mock:
-            raise RuntimeError("No judgment corpus or processed retrieval artifacts were loaded.")
-        active_retriever = MockRetriever()
+        raise RuntimeError("No judgment retriever could be initialized from the full-text corpus.")
     return active_retriever, graph_rag_service, component_errors
 
 
@@ -106,8 +108,8 @@ issue_extraction_service = build_issue_extraction_service(Path(__file__).resolve
 app = FastAPI(
     title="Legal AI",
     description=(
-        "Precedent retrieval and evidence-grounded case comparison for "
-        "Indian Supreme Court land and property judgments."
+        "Precedent retrieval and evidence-grounded case comparison across "
+        "Indian Supreme Court judgments."
     ),
     version="0.2.0",
 )
@@ -147,12 +149,23 @@ def home():
 @app.get("/health")
 def health():
 
+    full_text = getattr(retriever, "full_text", None)
+    if full_text is None and getattr(retriever, "corpus_kind", None) == "judgment_text":
+        full_text = retriever
+    full_text_passages = getattr(full_text, "passages", []) if full_text else []
+    full_text_case_ids = {passage.doc_id for passage in full_text_passages}
+    full_text_source = getattr(full_text, "source_path", None) if full_text else None
+    corpus_source = full_text_source or getattr(retriever, "source_path", None)
+
     return {
         "status": "ok",
         "version": "0.2.0",
         "retrieval": getattr(retriever, "retrieval_mode", retriever.__class__.__name__.replace("Retriever", "").lower()),
         "corpus_kind": getattr(retriever, "corpus_kind", "mock"),
-        "corpus_source": Path(getattr(retriever, "source_path", "")).name if getattr(retriever, "source_path", None) else None,
+        "corpus_source": Path(corpus_source).name if corpus_source else None,
+        "full_text_corpus_source": Path(full_text_source).name if full_text_source else None,
+        "full_text_corpus_documents": len(full_text_case_ids),
+        "full_text_corpus_passages": len(full_text_passages),
         "corpus_passages": (
             len(getattr(retriever, "passages", getattr(retriever, "rows", [])))
             if not hasattr(retriever, "lexical") else
@@ -213,9 +226,12 @@ def analyze(
     request: CaseAnalysisRequest,
 ):
 
-    response = rag_service.analyze(
-        request
-    )
+    try:
+        response = rag_service.analyze(request)
+    except GenerationUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except GenerationValidationFailed as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     valid = validate_citations(
         response.citations,

@@ -1,126 +1,102 @@
-# Legal AI: Evidence-Grounded Precedent Research
+# Legal AI: Evidence-Grounded Research on Supreme Court Judgments
 
-Course project for **CSE 573: Semantic Web Mining**. The project builds and evaluates a prototype that helps explore Indian Supreme Court land-dispute judgments by retrieving earlier, potentially relevant precedents and producing analysis grounded in passages from those judgments.
+Legal AI is a research prototype for finding potentially comparable Indian Supreme Court judgments across areas of law and drafting case comparisons tied to retrieved judgment passages. The project examines both the retrieval system and the behavior of open-weight language models used to summarize legal evidence. It is intended for supervised research and teaching; it is not legal advice.
 
-The system is a research prototype, not legal advice. Its purpose is to study retrieval, citation grounding, and the limits of automated legal analysis.
+## Recreate the application locally
 
-## Final project scope
+A fresh clone contains the application code, but not the course judgment corpus. The CSV is excluded from GitHub because of its size and must be obtained separately from the teaching team. A clone plus an API key alone is not sufficient: the corpus is required for startup and retrieval.
 
-The project uses the **6,954 land-dispute cases** identified by the second citation file shared in the course Canvas group discussion as its target case set. The citation file supplies case relationships and metadata; usable full-text judgments must be matched and verified separately. The target count is not the same as the number of cases available for text-based experiments.
+1. Clone the repository and obtain the course dataset bundle from the teaching team.
+2. Place the bundle beside the README so the CSV is at the path shown below. If it is stored elsewhere, set `LEGAL_AI_CORPUS_FILE` to the CSV's absolute path.
+3. Copy `.env.example` to `.env`. Add your own provider's API key and set `LEGAL_AI_LLM_MODEL` to a model available to that key. For an OpenAI-compatible provider other than OpenAI, set `OPENAI_BASE_URL` to that provider's API root. Leave it blank for the standard OpenAI API.
+4. Start the app using the Windows launcher or the commands for macOS/Linux below. The first run installs the packages in `requirements.txt` and needs internet access.
+5. Open <http://127.0.0.1:8000> and verify `/health` reports the expected corpus file and document count.
 
-The planned end-to-end workflow is:
+On Windows, run `run_app.cmd` from the repository root. It uses `uv` if installed, otherwise Python 3.13 and the `py` launcher.
 
-1. Validate case identifiers, citation records, dates, and available judgment PDFs.
-2. Extract and normalize judgment text while retaining case, page, and passage provenance.
-3. Build a citation knowledge graph and lexical and semantic retrieval indexes.
-4. Retrieve only precedents eligible as of the query judgment's date.
-5. Generate structured legal analysis grounded in retrieved passages, with citations attached to claims.
-6. Evaluate retrieval, citation validity and support, and legal-analysis quality using automatic checks and a small human-reviewed gold subset.
+On macOS or Linux, from the repository root:
 
-Indian Kanoon API data is an optional source for specific missing metadata. Any API-derived fields must retain source provenance. API access does not replace validation of the citation file or judgment-text matches.
-
-## Current implementation
-
-The repository includes a data-normalization and citation-graph pipeline, PDF text extraction and chunking, temporal benchmark preparation, validation utilities, and prototype model scripts:
-
-- `src/agentic_law_data/` — metadata normalization, text processing, graph construction, and benchmark preparation.
-- `run_pipeline.py` — build processed case, text, graph, and benchmark artifacts.
-- `validate_outputs.py` — validate a generated data snapshot and citation graph outputs.
-- `models/classical_model.py` — TF-IDF + Linear SVM and CRF rhetorical-role classification prototypes.
-- `models/deep_learning.py` — InLegalBERT chunk embeddings and FAISS semantic index prototype.
-- `models/bypass_classical_model.py` — plumbing-only experiment with synthetic labels; its metrics are not model-performance results and must not be reported as such.
-- `docs/` and `HANDOFF.md` — implementation notes, validation details, and integration guidance.
-
-These scripts are starting points for the final system, not proof that the end-to-end system or its evaluation is complete. In particular, classification is meaningful only if the sentence labels contain sufficient reviewed examples across multiple classes. The `UNKNOWN` label must be retained rather than replaced with invented targets.
-
-## Data and evaluation principles
-
-- Use the Canvas second citation file as the reference source for the 6,954-case land-dispute scope.
-- Preserve case IDs as strings and retain provenance when records are merged or metadata is supplemented.
-- Match PDFs to cases by authoritative case ID or an explicit mapping manifest; manually spot-check matches.
-- Report counts for cases with citation metadata, verified judgment text, and both. Never imply that all 6,954 cases have usable text without measuring it.
-- Split data by case, not by sentence or chunk, to prevent leakage between training and evaluation.
-- For historical queries, exclude the query judgment and any later cases from retrieval candidates.
-- Treat citation links as **partial silver relevance labels**: a cited case may be relevant, but uncited cases are not automatically irrelevant.
-- Validate a small sample with human reviewers. Report citation validity, citation support, and citation coverage separately.
-- Score legal analysis on the planned dimensions: relevance, correctness, evidence grounding, reasoning, argument quality, and counterargument quality. An LLM judge is supplementary and must be compared with human ratings.
-- Report component metrics separately; do not collapse them into one headline score.
-
-## Setup
-
-Use Python 3.11 or later. From the repository root:
-
-```powershell
-py -3 -m venv .venv
-.venv\Scripts\Activate.ps1
+```sh
+python3.13 -m venv .venv
+# Activate the environment: source .venv/bin/activate
 python -m pip install -r requirements.txt
+uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
-If PowerShell blocks environment activation, use `.venv\Scripts\python.exe` in place of `python`.
+Keep `.env` local; it contains credentials and is ignored by Git. The app's comparison-generation path requires a valid API key, model name, and provider configuration. Search and retrieval require the separately supplied judgment CSV. Optional dense retrieval and issue extraction require additional indexes or model files and are not needed for the standard teaching setup.
 
-## Run the local research app
+## Dataset and app scope
 
-The app serves the browser UI and API from one local process. From the repository/worktree root in PowerShell, install the optional dense-retrieval dependencies and start the backend:
-
-```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-retrieval.txt
-Copy-Item .env.example .env   # only if you do not already have a local .env
-.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
-```
-
-Open <http://127.0.0.1:8000>. The runtime combines processed-chunk BM25, InLegalBERT/FAISS, full-text CSV BM25 when available, and citation-graph expansion. If dense dependencies are unavailable, the API reports that and continues with lexical retrieval. The UI requests AI comparison notes on each search; the query and retrieved passages are sent to the configured OpenAI-compatible endpoint when available. Use only public or synthetic material. Keep `.env` and local datasets out of Git.
-
-Optional legal-issue extraction is a separate Qwen3-8B LoRA feature and does not use the full-answer model. It remains disabled until local adapter weights and a compatible CUDA runtime are configured. See [`docs/ISSUE_EXTRACTION_SETUP.md`](docs/ISSUE_EXTRACTION_SETUP.md).
-
-On Windows, install the Microsoft Visual C++ 2015–2022 x64 Redistributable before enabling PyTorch dense retrieval. The app reports the active components at `/health` and keeps lexical and graph retrieval available if PyTorch cannot load.
-
-The `/health` endpoint reports which retrieval components loaded. Graph edges are derived reference matches and indicate a reported citation or mention, not proof of judicial reliance. Review quotations in linked full judgments; quote presence does not establish that an AI claim is legally supported. This system is for supervised research testing, not legal advice or public reliance.
-
-## Run the data pipeline
-
-Place the approved citation and metadata inputs under `data/raw/`. Keep large or restricted PDF corpora outside Git. Point `--pdf-root` at the directory containing judgment PDFs; use `--pdf-manifest` when filenames cannot be matched through the normal mapping.
-
-```powershell
-python run_pipeline.py --raw-dir data/raw --out-dir data/processed --pdf-root "D:\datasets\supreme_court_judgments"
-python validate_outputs.py
-```
-
-The PDF root is optional for metadata and graph processing, but retrieval and text-based answer evaluation require usable judgment text. Review `data/processed/quality_report.json`, `split_manifest.json`, and `benchmark_queries.jsonl` before training or reporting results. Confirm that the pipeline is consuming the **second Canvas citation file** and that the selected snapshot corresponds to the intended 6,954-case scope.
-
-## Model prototypes
-
-Run model scripts from the repository root after checking their input paths and the generated label/split reports. The classical script trains a TF-IDF/SVM baseline and a CRF; the deep-learning script creates an InLegalBERT/FAISS index. Before using either in the final comparison:
-
-1. Verify that its paths point to the current `data/processed/` snapshot and split manifest.
-2. Confirm usable text and, for classification, valid multi-class labels.
-3. Keep every case wholly within one split and fit learned preprocessing only on training data.
-4. Save configurations, model versions, outputs, and evaluation results with the data/split version.
-
-The synthetic-label bypass script is for checking that code paths execute. Its predictions and scores do not measure classification quality.
-
-## Planned final evaluation
-
-| Component | Evaluation |
-|---|---|
-| Precedent retrieval | Recall@K, MRR, and nDCG@K against citation silver labels and a reviewed gold subset |
-| Optional rhetorical-role classification | Macro-F1, precision, recall, and confusion matrix, only if labels are usable |
-| Citation grounding | Citation validity, passage support, citation coverage, and unsupported-claim rate |
-| Legal analysis | Human ratings on the six rubric dimensions; report agreement for a double-scored subset |
-| End-to-end system | Reproducible held-out examples, component scorecard, and qualitative error analysis |
-
-Only report results reproduced from the frozen evaluation split. Document the actual text coverage, annotation limits, temporal-filtering policy, and failure cases in the final report.
-
-## Repository map
+The app uses the full-text CSV in the course dataset bundle. Although the file is stored in a folder named `dataset_land_dispute`, its 6,954 distinct case IDs cover multiple legal areas, including income-tax decisions and encroachment-related judgments. The CSV is deliberately kept out of GitHub because it is larger than GitHub's ordinary file limit. A clean clone therefore needs the dataset placed beside this README under the following path:
 
 ```text
-data/                 Raw inputs and processed snapshots
-docs/                 Project, implementation, and validation documentation
-models/               Classification and semantic-index prototypes
-neo4j/                Graph import and query resources
-src/agentic_law_data/  Data, text, graph, and benchmark pipeline
-tests/                Pipeline and component tests
-experiments/           Experiment outputs and analysis
+supreme_court_judgments-20261128T034915Z-1-003/
+└── supreme_court_judgments/
+    └── dataset_land_dispute/
+        └── case_years_with_text.csv
 ```
 
-See `PROJECT_PLAN.md` in the parent project folder for team sequencing and deliverables, and `HANDOFF.md` for data contracts and integration notes.
+The checked local export has **6,954 unique case IDs** and usable full text in all 6,954 CSV rows. All 6,954 IDs also appear in the IRAC index; the `irac issues` directory contains generated annotations for 1,740 of those same cases, not 1,740 additional judgments. The app searches the full judgment text across this set. It does not treat generated IRAC fields as legal evidence. The `Encroachment` directory contains classification instructions, not a separate case corpus or human-labeled encroachment set; encroachment-related judgments remain searchable by their full text, but the app does not return a separate encroachment classification. The surrounding bundle also contains 6,671 source PDFs; the app reads the full-text export, not those PDFs. The source path and corpus counts are exposed by `/health` after startup.
+
+The Windows launcher checks for the full-text CSV, installs application requirements, and starts the local server in CPU-only full-text BM25 mode. The dataset itself is not copied or uploaded by the launcher.
+
+Check the runtime source and counts at:
+
+```text
+http://127.0.0.1:8000/health
+```
+
+For a valid full-dataset run, `full_text_corpus_source` should be `case_years_with_text.csv`, and `full_text_corpus_documents` should be `6954` for the checked export.
+
+## Research question and system design
+
+The project asks when retrieval and evidence constraints help an LLM produce useful legal comparisons, and whether task-specific fine-tuning improves issue extraction over the same open-weight base model. The app separates these steps so a reviewer can inspect which source passages were retrieved before assessing the generated comparison. Its retrieval and answer prompt are not limited to land or property matters.
+
+The architecture uses full-judgment lexical retrieval as its complete-corpus baseline. Optional processed-chunk BM25 and InLegalBERT indexes can add candidates, while reciprocal-rank fusion combines the active sources. The full-text retriever remains in the shallow result path used by the default three- and five-case searches; a processed index cannot replace or silently narrow the 6,954-case corpus. Date filtering excludes later or undated decisions from historical queries. Citation-graph links are retrieval leads only: a reported reference does not establish that a court relied on the cited case.
+
+The answer model receives the user query and retrieved passages, and must return structured claims with exact source quotes. IRAC annotations are not used as source evidence; only retrieved judgment passages can support generated claims. The app validates response shape, citation identity, and quote presence. These checks establish traceability, not legal entailment or correctness. Human review of the judgment remains necessary.
+
+## Findings so far
+
+### Open-weight generation pilot
+
+In a 20-query development comparison using one prompt and decoding setup, Qwen3-8B-27B (configured as `qwen38-27b`) returned an accepted generation for 17/20 queries, compared with 4/20 for GPT-OSS-120B. The respective fallback counts were 3/20 and 11/20; GPT-OSS timed out on 5/20. A single-reviewer audit rated 39 of 41 Qwen claims as supported and 2 as partly supported. GPT-OSS produced only two substantive answers, containing 5 claims (4 supported and 1 partly supported). An earlier exploratory run also exposed unsupported claims and a serious source-attribution error. These are small development results, not a general model ranking or a legal-quality guarantee.
+
+### Fine-tuning did not improve issue extraction in the pilot
+
+On 11 source-reviewed development cases containing 33 reference issues, base Qwen3-8B scored **86.1% micro F1**; the LoRA adapter scored **22.2%**. The paired macro case-level difference was **−67.6 percentage points** (95% interval: −90.0 to −40.6). In a separate 12-case operational check, the base model produced schema-valid output on 12/12 cases with no truncations. The adapter produced valid output on 3/12, hit the token limit on 9/12, and returned no strictly issue-form output on 12/12. Median generation time was 2.65 seconds for the base model and 47.4 seconds for the adapter.
+
+This is a measured negative result for this adapter, data, and task definition. It does not show that LoRA or open-weight models generally fail. The reviewed adapter outputs often truncated, omitted issues, or generated rules and holdings instead of issue statements. Target alignment is a concrete hypothesis to audit, not a proven cause.
+
+### Retrieval and classifier pilots remain limited
+
+The development retrieval scorecard contains only three queries and uses citations as incomplete silver relevance labels: Recall@5 was 0.333, Precision@5 0.067, MRR 0.083, and nDCG@5 0.144. The available sample is too small to support a broad retrieval claim. A rhetorical-role classifier scored 13.5 macro-F1 against partial heading-derived silver labels; it is not used to classify app input. An issue-helper comparison also changed multiple factors at once and is not causal evidence.
+
+## Research gap and next experiments
+
+Prior work has studied structured legal issue extraction and judicial LLM workflows, including expert-validated extraction for Italian tax judgments and issue extraction in judicial benchmarks. The project does not claim to be the first to study legal issue extraction. Its narrower question is when parameter-efficient fine-tuning improves issue extraction over the same open-weight base model on this judgment corpus, and which data, task-definition, and output-format choices explain gains or regression.
+
+The most useful next experiments are:
+
+1. **Audit labels and task definition.** Verify that training targets are legal issues, consistently phrased as questions, and distinguish issues from rules, holdings, and conclusions.
+2. **Compare input selection.** Hold cases and targets fixed while comparing full judgments with judge-authored reasoning passages selected by rhetorical role.
+3. **Separate output validity from content quality.** Compare a simple schema and constrained decoding, reporting schema validity separately from issue precision, recall, omissions, and unsupported additions.
+4. **Change training factors one at a time.** Test more independently reviewed examples, target cleanup, loss masking, and LoRA settings against the unchanged base model.
+5. **Measure robustness and practical use.** Report performance across judgment styles and multiple-issue cases, along with truncation, wrong issue type, latency, and reviewer agreement.
+
+Keep the held-out cases, prompt, decoding, and output schema fixed for each paired comparison. Do not tune against the locked test set. Report the pilot size and uncertainty, and have independent reviewers create or validate the gold labels.
+
+## Repository contents
+
+| Path | Purpose |
+|---|---|
+| `app/` | Browser UI, API, retrieval, and grounded generation |
+| `run_app.ps1` | Windows setup and one-command local launch |
+| `src/agentic_law_data/` | Data normalization, text processing, graph, and benchmark pipeline |
+| `models/` | Classification and semantic retrieval prototypes |
+| `scripts/` | Dataset preparation, evaluation, and training utilities |
+| `experiments/` | Evaluation outputs and research analyses |
+| `docs/` | Technical notes and issue-extraction setup |
+| `tests/` | Unit and data-contract tests |
+
+The raw course dataset, `.env`, local model weights, and generated run outputs are ignored by Git. Only source, configuration templates, and reviewed documentation belong in the GitHub repository.

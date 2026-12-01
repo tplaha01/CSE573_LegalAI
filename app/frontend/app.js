@@ -300,7 +300,7 @@ function renderResults(data, request) {
     if (!items.length) {
         const empty = document.createElement("div");
         empty.className = "empty-results";
-        empty.innerHTML = "<strong>No matching passages found</strong>Try describing the property, legal issue, or procedural point with more specific terms.";
+        empty.innerHTML = "<strong>No matching passages found</strong>Try describing the facts, legal issue, statute, or procedural point with more specific terms.";
         precedents.appendChild(empty);
     } else {
         items.forEach((item, index) => precedents.appendChild(createCaseCard(item, index, comparisons.get(index + 1))));

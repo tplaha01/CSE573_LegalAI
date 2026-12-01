@@ -29,7 +29,7 @@
                 </div>
                 <div class="field">
                     <label for="facts">Case facts</label>
-                    <textarea id="facts" rows="5" placeholder="Summarize the material facts, parties, property, and procedural posture"></textarea>
+                    <textarea id="facts" rows="5" placeholder="Summarize the material facts, parties, dispute, and procedural posture"></textarea>
                 </div>
                 <div class="field issue-entry">
                     <label for="issues">Legal issue</label>
@@ -52,7 +52,7 @@
                 </div>
                 <div class="field">
                     <label for="question">Research focus <span class="optional-label">Optional</span></label>
-                    <input id="question" type="text" placeholder="For example: What facts did the Court consider material to adverse possession?">
+                    <input id="question" type="text" placeholder="For example: How did the Court interpret this statutory provision?">
                 </div>
             </div>
 
@@ -100,14 +100,14 @@
             </details>
 
             <div class="form-footer">
-                <p>When available, AI comparisons use your query and retrieved passages. Do not enter confidential material.</p>
+                <p>Every search requests an AI comparison grounded in retrieved judgment passages. Do not enter confidential material.</p>
                 <button id="analyzeButton" type="submit">Find comparable cases <span aria-hidden="true">→</span></button>
             </div>
         </form>
 
         <div id="loading" class="loading-state hidden" role="status" aria-live="polite">
             <span class="spinner" aria-hidden="true"></span>
-            <span>Searching the judgment collection…</span>
+            <span>Searching the full judgment collection and generating a comparison…</span>
         </div>
         <div id="requestError" class="request-error hidden" role="alert"></div>
 
@@ -135,6 +135,6 @@
         <span>Review the full judgment before relying on a comparison.</span>
     </footer>
 
-    <script src="/static/app.js?v=main-20261130"></script>
+    <script src="/static/app.js?v=full-corpus-all-areas-20261201"></script>
 </body>
 </html>
