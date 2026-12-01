@@ -4,10 +4,10 @@ Legal AI is a research prototype for finding potentially comparable Indian Supre
 
 ## Recreate the application locally
 
-A fresh clone contains the application code, but not the course judgment corpus. The CSV is excluded from GitHub because of its size and must be obtained separately from the teaching team. A clone plus an API key alone is not sufficient: the corpus is required for startup and retrieval.
+A fresh clone contains the application code, but not the course judgment corpus. The CSV is excluded from GitHub because of its size. Download the course dataset from the [Legal AI dataset folder on Google Drive](https://drive.google.com/drive/folders/1_omgPYIvnrn0WAd9yzkOA-m6iA4EnNX0). A clone plus an API key alone is not sufficient: the corpus is required for startup and retrieval.
 
-1. Clone the repository and obtain the course dataset bundle from the teaching team.
-2. Place the bundle beside the README so the CSV is at the path shown below. If it is stored elsewhere, set `LEGAL_AI_CORPUS_FILE` to the CSV's absolute path.
+1. Clone this repository and download the dataset folder from Google Drive. If Drive downloads it as a ZIP, extract it.
+2. Place the extracted `supreme_court_judgments-20261128T034915Z-1-003` folder in the repository root, beside this README. Confirm the CSV exists at the path shown below. If you store it elsewhere, set `LEGAL_AI_CORPUS_FILE` to the CSV's absolute path.
 3. Copy `.env.example` to `.env`. Add your own provider's API key and set `LEGAL_AI_LLM_MODEL` to a model available to that key. For an OpenAI-compatible provider other than OpenAI, set `OPENAI_BASE_URL` to that provider's API root. Leave it blank for the standard OpenAI API.
 4. Start the app using the Windows launcher or the commands for macOS/Linux below. The first run installs the packages in `requirements.txt` and needs internet access.
 5. Open <http://127.0.0.1:8000> and verify `/health` reports the expected corpus file and document count.
@@ -47,6 +47,14 @@ http://127.0.0.1:8000/health
 ```
 
 For a valid full-dataset run, `full_text_corpus_source` should be `case_years_with_text.csv`, and `full_text_corpus_documents` should be `6954` for the checked export.
+
+The checked CSV has SHA-256 `198859c175ce62f085f70477696f0fec2b657d81ed4a5be48e9f58cd23b92d9e`. Compare this with `corpus_sha256` from `/health` to confirm that you have the same corpus version. If the document count or checksum differs, record the actual values; do not assume the metrics below apply to a different dataset snapshot.
+
+## What is reproducible
+
+These instructions let a reviewer recreate the local application and its full-corpus retrieval setup, provided they have the linked dataset and a compatible API key. For comparisons generated through an API, record the provider, exact model identifier, date, prompt version, and decoding settings: providers may update models, and generation may vary between calls. Retrieval results can be checked against the code revision and corpus checksum above.
+
+The reported research pilots are not fully reproducible from a clone, dataset, and API key alone. In particular, the fine-tuned adapter, complete evaluation inputs and outputs, and all reviewer annotations are not distributed as a versioned, self-contained evaluation package here. Treat the scores below as reported pilot findings, not as results that this setup automatically regenerates. A fully repeatable research release would also need the exact model and adapter revisions, frozen case splits and prompts, de-identified predictions, gold labels, scoring code, and dependency versions, subject to data and model distribution permissions.
 
 ## Research question and system design
 
