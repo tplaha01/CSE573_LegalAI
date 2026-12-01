@@ -6,12 +6,10 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-import torch
 from sklearn.svm import LinearSVC
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from transformers import AutoModel, AutoTokenizer
 from models.role_cues import CUES, augment, resolve_role
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +24,11 @@ def make_context(previous: str, current: str, following: str) -> str:
 
 
 def encode_contexts(texts: list[str], model_path: Path = BASE_ENCODER, batch_size: int = 16) -> np.ndarray:
+    # Keep the lightweight classifier head usable without installing the optional
+    # transformer runtime (for example, in CI tests that use precomputed features).
+    import torch
+    from transformers import AutoModel, AutoTokenizer
+
     tokenizer = AutoTokenizer.from_pretrained(str(model_path), local_files_only=True)
     encoder = AutoModel.from_pretrained(str(model_path), local_files_only=True).eval()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
